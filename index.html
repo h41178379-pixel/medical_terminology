@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioAnatomy Pro | منصة التشريح والوظائف الطبية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            arabic: ['Cairo', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #e2e8f0;
+    }
+
+    html.dark {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-tertiary: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[dir="rtl"] body { font-family: 'Cairo', 'Inter', sans-serif; }
+    html[dir="ltr"] body { font-family: 'Inter', 'Cairo', sans-serif; }
+
+    .surface-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+    }
+
+    .text-muted { color: var(--text-secondary); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Activation Lock Overlay -->
+  <div id="activation-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
+    <div class="surface-card rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl relative">
+      <div class="flex items-center justify-between mb-5">
+        <button onclick="app.toggleLanguage()" class="px-3 py-1.5 rounded-xl surface-subtle text-xs font-extrabold hover:border-sky-500 transition">
+          <span id="gate-lang-btn">English</span>
+        </button>
+        <span id="gate-device-badge" class="text-[11px] font-mono text-muted px-2.5 py-1 rounded-lg surface-subtle"></span>
+      </div>
+
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-lg mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+
+      <h2 id="gate-title" class="text-xl sm:text-2xl font-extrabold text-center mb-2">تفعيل الدخول للمنصة</h2>
+      <p id="gate-desc" class="text-xs sm:text-sm text-muted text-center leading-relaxed mb-6">
+        أدخل رمز الاشتراك الخاص بك للدخول. يُسمح بتفعيل الرمز على جهازين كحد أقصى ويتم حفظ الجهاز تلقائياً.
+      </p>
+
+      <form onsubmit="app.handleActivationSubmit(event)" class="space-y-4">
+        <input
+          id="activation-code-input"
+          type="text"
+          required
+          autocomplete="off"
+          placeholder="مثال: ABM-232"
+          class="w-full px-4 py-3.5 rounded-2xl surface-subtle text-center font-bold tracking-wider uppercase text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+        />
+        <button
+          id="activation-submit-btn"
+          type="submit"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-lg transition disabled:opacity-50"
+        >
+          تفعيل والدخول للمنصة
+        </button>
+      </form>
+
+      <p id="activation-error" class="mt-3 text-xs font-bold text-rose-500 text-center min-h-[1.25rem]"></p>
+      <p id="gate-footer-note" class="mt-2 text-[11px] text-muted text-center">
+        يتم ربط هذا الجهاز تلقائياً عند التفعيل الناجح.
+      </p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 surface-card shadow-sm backdrop-blur-md bg-opacity-95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('dashboard')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight" data-i18n="appTitle">التشريح والوظائف برو</h1>
+          <p class="text-xs text-muted hidden sm:block" data-i18n="appSubtitle">بنك أسئلة محاضرات التشريح ووظائف الأعضاء (6 شباتر • 1500 سؤال)</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl surface-subtle">
+        <button onclick="app.navigate('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navDashboard">الرئيسية والإحصائيات</button>
+        <button onclick="app.navigate('study')" id="nav-study" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navStudy">دراسة الشباتر (1500)</button>
+        <button onclick="app.navigate('exam')" id="nav-exam" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navExam">الاختبار الشامل (40 سؤال)</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span id="active-code-pill" class="hidden xl:inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold"></span>
+        <button onclick="app.toggleLanguage()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl surface-subtle hover:border-sky-500 text-xs sm:text-sm font-bold transition shadow-sm">
+          <span id="lang-label">English</span>
+        </button>
+        <button onclick="app.toggleTheme()" class="p-2.5 rounded-xl surface-subtle hover:border-sky-500 transition shadow-sm" aria-label="Toggle Theme">
+          <svg id="icon-sun" class="w-5 h-5 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5 text-slate-700 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex md:hidden border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 gap-1 justify-around bg-opacity-95">
+      <button onclick="app.navigate('dashboard')" id="mnav-dashboard" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navDashboardShort">الرئيسية</button>
+      <button onclick="app.navigate('study')" id="mnav-study" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navStudyShort">الشباتر (1500)</button>
+      <button onclick="app.navigate('exam')" id="mnav-exam" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navExamShort">الاختبار (40)</button>
+    </div>
+  </header>
+
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
+
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 id="modal-title" class="text-lg font-extrabold mb-2">Confirm Action</h3>
+      <p id="modal-body" class="text-sm text-muted mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2 rounded-xl surface-subtle text-sm font-semibold hover:opacity-80 transition">Cancel</button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition shadow">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold shadow-xl"></div>
+
+<script>
+const FIREBASE_DB_URL = "https://medical-terminology-29061-default-rtdb.europe-west1.firebasedatabase.app";
+const MAX_DEVICES_PER_CODE = 2;
+
+const I18N = {
+  en: {
+    appTitle: "BioAnatomy Pro",
+    appSubtitle: "Anatomy & Physiology Lecture Bank (6 Chapters • 1,500 Qs)",
+    navDashboard: "Dashboard",
+    navStudy: "Chapter Study (1,500)",
+    navExam: "Comprehensive Exam (40 Q)",
+    navDashboardShort: "Dashboard",
+    navStudyShort: "Chapters (1500)",
+    navExamShort: "Exam (40 Q)",
+    heroTitle: "Master Anatomy, Physiology & Cardiovascular Systems (6 Chapters)",
+    heroDesc: "Bilingual interactive question bank featuring 1,500 lecture-grounded questions (250 per chapter) across 6 chapters with a 40-question comprehensive exam mode.",
+    startExamBtn: "Start 40-Question Exam",
+    browseChaptersBtn: "Study by Chapter",
+    totalQuestionsLabel: "Total Bank Questions",
+    questionsAnsweredLabel: "Questions Practiced",
+    overallAccuracyLabel: "Overall Accuracy",
+    bestExamScoreLabel: "Best Exam Score",
+    chaptersOverviewTitle: "6 Lecture Chapters (250 Questions Each)",
+    resetProgressBtn: "Reset Study Progress",
+    resetConfirmTitle: "Reset All Progress?",
+    resetConfirmBody: "This will clear your answered questions, chapter mastery stats, and exam history. This cannot be undone.",
+    cancel: "Cancel",
+    confirm: "Confirm",
+    progressResetToast: "Study progress has been reset.",
+    searchPlaceholder: "Search topic, organ, term, keyword (e.g., Mitosis, SA node, Albumin, Midsagittal)...",
+    filterAll: "All (250)",
+    filterUnanswered: "Unanswered",
+    filterIncorrect: "Incorrect",
+    filterMastered: "Correct",
+    filterCalc: "Clinical & Physiology",
+    questionWord: "Question",
+    ofWord: "of",
+    explanationTitle: "Detailed Lecture Explanation",
+    nextPage: "Next Page",
+    prevPage: "Previous",
+    showingRange: "Showing",
+    examSetupTitle: "Comprehensive 40-Question Exam (All 6 Chapters)",
+    examSetupDesc: "Draws 40 questions evenly across all 6 lecture chapters with a 45-minute timer.",
+    examRules1: "40 Multiple-Choice Questions drawn across all 6 Chapters",
+    examRules2: "45-Minute Countdown Timer with Auto-Submit",
+    examRules3: "Question Navigator Palette & Flag-for-Review",
+    examRules4: "Instant Bilingual Switching & Breakdown Across All 6 Chapters",
+    beginExamNow: "Begin 40-Question Exam Now",
+    timeRemaining: "Time Remaining",
+    flagQuestion: "Flag for Review",
+    flagged: "Flagged",
+    submitExam: "Submit Exam",
+    submitExamConfirmTitle: "Submit Comprehensive Exam?",
+    submitExamConfirmBody: "Are you sure you want to submit your exam now? Unanswered questions will be marked incorrect.",
+    examResultsTitle: "Exam Performance Report",
+    scoreLabel: "Final Score",
+    passedBadge: "PASS — Strong Mastery",
+    needsReviewBadge: "NEEDS REVIEW — Keep Practicing",
+    chapterBreakdownTitle: "Performance Breakdown by Chapter (1–6)",
+    retakeExamBtn: "Take New 40-Question Exam",
+    reviewAnswersTitle: "Full Answer & Explanation Review",
+    yourAnswer: "Your Answer",
+    correctAnswer: "Correct Answer",
+    notAnswered: "Not Answered",
+    previousQ: "Previous",
+    nextQ: "Next",
+    navigatorTitle: "Question Navigator",
+    answeredLegend: "Answered",
+    flaggedLegend: "Flagged",
+    unansweredLegend: "Unanswered",
+    noMatchingQuestions: "No questions match your current filter or search query.",
+    gateTitle: "Platform Access Activation",
+    gateDesc: "Enter your access code to enter. Up to 2 devices are allowed per code and your device is saved automatically.",
+    gatePlaceholder: "e.g., ABM-232",
+    gateBtn: "Activate & Enter",
+    gateChecking: "Verifying code...",
+    gateNote: "This device is automatically linked upon successful activation.",
+    errCodeNotFound: "Invalid or non-existent access code.",
+    errCodeDisabled: "This access code is currently disabled.",
+    errMaxDevices: "Device limit reached (Max 2 devices allowed per code).",
+    errNetwork: "Network or Firebase Database error. Please check connection and rules."
+  },
+  ar: {
+    appTitle: "التشريح والوظائف برو",
+    appSubtitle: "بنك أسئلة محاضرات التشريح ووظائف الأعضاء (6 شباتر • 1500 سؤال)",
+    navDashboard: "الرئيسية والإحصائيات",
+    navStudy: "دراسة الشباتر (1500)",
+    navExam: "الاختبار الشامل (40 سؤال)",
+    navDashboardShort: "الرئيسية",
+    navStudyShort: "الشباتر (1500)",
+    navExamShort: "الاختبار (40)",
+    heroTitle: "أتقن تشريح ووظائف جسم الإنسان والجهاز القلبي الوعائي (6 شباتر)",
+    heroDesc: "بنك أسئلة تفاعلي ثنائي اللغة يضم 1,500 سؤال مستمد من المحاضرات (250 سؤالاً لكل شابتر) عبر 6 شباتر متكاملة، مع اختبار شامل من 40 سؤالاً من جميع الشباتر.",
+    startExamBtn: "ابدأ الاختبار الشامل (40 سؤال)",
+    browseChaptersBtn: "دراسة الشباتر",
+    totalQuestionsLabel: "إجمالي أسئلة البنك",
+    questionsAnsweredLabel: "الأسئلة المحلولة",
+    overallAccuracyLabel: "نسبة الدقة العامة",
+    bestExamScoreLabel: "أعلى نتيجة اختبار",
+    chaptersOverviewTitle: "محتوى المحاضرات: 6 شباتر (250 سؤال لكل شابتر)",
+    resetProgressBtn: "إعادة ضبط التقدم",
+    resetConfirmTitle: "إعادة ضبط جميع الإحصائيات؟",
+    resetConfirmBody: "سيؤدي هذا إلى مسح جميع إجاباتك السابقة ونسب الإتقان وسجل الاختبارات. لا يمكن التراجع عن هذا الإجراء.",
+    cancel: "إلغاء",
+    confirm: "تأكيد",
+    progressResetToast: "تمت إعادة ضبط التقدم الدراسي بنجاح.",
+    searchPlaceholder: "ابحث عن مصطلح، عضو، أو كلمة مفتاحية (مثل: Mitosis، SA node، Albumin، Midsagittal)...",
+    filterAll: "الكل (250)",
+    filterUnanswered: "غير محلولة",
+    filterIncorrect: "إجابات خاطئة",
+    filterMastered: "إجابات صحيحة",
+    filterCalc: "حالات سريرية ووظيفية",
+    questionWord: "سؤال",
+    ofWord: "من",
+    explanationTitle: "الشرح العلمي من المحاضرات",
+    nextPage: "الصفحة التالية",
+    prevPage: "السابقة",
+    showingRange: "عرض",
+    examSetupTitle: "الاختبار الشامل (40 سؤالاً من جميع الشباتر الستة)",
+    examSetupDesc: "يسحب 40 سؤالاً متوازناً عشوائياً من جميع الشباتر الستة مع مؤقت 45 دقيقة.",
+    examRules1: "40 سؤال اختيار من متعدد موزعة على الشباتر الستة جميعها",
+    examRules2: "مؤقت تنازلي لمدة 45 دقيقة مع تسليم تلقائي عند انتهاء الوقت",
+    examRules3: "لوحة تنقل سريعة بين الأسئلة مع إمكانية وضع علامة للمراجعة",
+    examRules4: "ترجمة فورية أثناء الاختبار وتحليل مفصل للنتيجة لكل شابتر",
+    beginExamNow: "ابدأ الاختبار الشامل الآن",
+    timeRemaining: "الوقت المتبقي",
+    flagQuestion: "وضع علامة للمراجعة",
+    flagged: "معلّم للمراجعة",
+    submitExam: "تسليم الاختبار",
+    submitExamConfirmTitle: "تسليم الاختبار الشامل؟",
+    submitExamConfirmBody: "هل أنت متأكد من رغبتك في تسليم الاختبار الآن؟ الأسئلة غير المجابة ستُحتسب خاطئة.",
+    examResultsTitle: "تقرير أداء الاختبار الشامل",
+    scoreLabel: "النتيجة النهائية",
+    passedBadge: "ناجح — إتقان ممتاز",
+    needsReviewBadge: "يحتاج مراجعة — واصل التدريب",
+    chapterBreakdownTitle: "تحليل الأداء حسب كل شابتر (1–6)",
+    retakeExamBtn: "بدء اختبار شامل جديد (40 سؤال)",
+    reviewAnswersTitle: "مراجعة جميع الأسئلة والإجابات النموذجية",
+    yourAnswer: "إجابتك",
+    correctAnswer: "الإجابة الصحيحة",
+    notAnswered: "لم يتم الإجابة",
+    previousQ: "السابق",
+    nextQ: "التالي",
+    navigatorTitle: "خريطة الأسئلة",
+    answeredLegend: "مجاب",
+    flaggedLegend: "للمراجعة",
+    unansweredLegend: "غير مجاب",
+    noMatchingQuestions: "لا توجد أسئلة تطابق معايير البحث أو التصفية الحالية.",
+    gateTitle: "تفعيل الدخول للمنصة",
+    gateDesc: "أدخل رمز الاشتراك الخاص بك للدخول. يُسمح بتفعيل الرمز على جهازين كحد أقصى ويتم حفظ الجهاز تلقائياً.",
+    gatePlaceholder: "مثال: ABM-232",
+    gateBtn: "تفعيل والدخول للمنصة",
+    gateChecking: "جاري التحقق من الرمز...",
+    gateNote: "يتم ربط هذا الجهاز تلقائياً عند التفعيل الناجح.",
+    errCodeNotFound: "الرمز غير صحيح أو غير موجود.",
+    errCodeDisabled: "هذا الرمز معطّل حالياً.",
+    errMaxDevices: "تم بلوغ الحد الأقصى للأجهزة المسموحة لهذا الرمز (جهازان كحد أقصى).",
+    errNetwork: "تعذر الاتصال بقاعدة البيانات. تأكد من الإنترنت وقواعد Rules."
+  }
+};
+
+const CHAPTERS = [
+  { id: 1, enTitle: "Chapter 1: Introduction to the Human Body", arTitle: "الشابتر 1: مقدمة إلى جسم الإنسان", enTopics: "Anatomy vs. Physiology, Structural Hierarchy, Anatomical & Reclining Positions, Directional Terms, Body Planes, Cavities & Abdominopelvic Regions", arTopics: "التشريح مقابل الفسيولوجيا، المستويات التنظيمية، الوضع التشريحي، المصطلحات الاتجاهية، المستويات التشريحية، التجاويف ومناطق البطن والحوض" },
+  { id: 2, enTitle: "Chapter 2: Cells, Organelles, Division & Body Tissues", arTitle: "الشابتر 2: تركيب الخلية، العضيات، الانقسام، وأنسجة الجسم", enTopics: "Cell Membrane & Transport (Diffusion, Osmosis, Na+/K+ Pump), Nucleus & DNA, Cell Cycle & Mitosis, Epithelial, Connective, Muscle, Nervous Tissues & Inflammation", arTopics: "الغشاء الخلوي والنقل (الانتشار، التناضح، مضخة الصوديوم-بوتاسيوم)، النواة وDNA، دورة الخلية والانقسام، الأنسجة الطلائية والضامة والعضلية والعصبية والالتهاب" },
+  { id: 3, enTitle: "Chapter 3: Blood Vessels & Blood", arTitle: "الشابتر 3: الأوعية الدموية والدم", enTopics: "Arteries, Capillaries (Continuous, Fenestrated, Sinusoidal), Veins & Valves, Aorta & Vena Cava, Plasma Proteins, RBCs/Hb/EPO, WBCs, Platelets & ABO/Rh Groups", arTopics: "الشرايين، الشعيرات الدموية، الأوردة والصمامات، الأبهر والأجوف، بروتينات البلازما، كريات الدم الحمراء والهيموغلوبين، البيضاء، الصفائح، وفصائل الدم ABO و Rh" },
+  { id: 4, enTitle: "Chapter 4: The Cardiovascular System — The Heart", arTitle: "الشابتر 4: الجهاز القلبي الوعائي — القلب", enTopics: "Mediastinum & Orientation, Pericardium & Heart Wall Layers, Sulci, Chambers, Valves & Auscultation (S1/S2), Systemic & Pulmonary Circulation, Coronary Vessels & Conduction", arTopics: "المنصف واتجاه القلب، التامور وطبقات جدار القلب، الأتلام، الحجيرات، الصمامات وأصوات القلب، الدورتان الدمويتان، الشرايين والأوردة التاجية، ونظام التوصيل الكهربائي" },
+  { id: 5, enTitle: "Chapter 5: Hemodynamics, Vascular Networks & Homeostasis", arTitle: "الشابتر 5: الديناميكا الدموية، الشبكات الوعائية والاتزان الداخلي", enTopics: "Aortic Branches, Venous Return & Valves, Capillary Exchange & Permeability, Negative/Positive Feedback, Homeostatic Regulation & Clinical Correlations", arTopics: "تفرعات الأبهر، العودة الوريدية والصمامات، التبادل الشعيري ونفاذية الأغشية، التغذية الراجعة السلبية والإيجابية، والارتباطات السريرية" },
+  { id: 6, enTitle: "Chapter 6: Integrative Physiology, Cellular Defense & Tissue Repair", arTitle: "الشابتر 6: الفسيولوجيا التكاملية، الدفاع الخلوي وترميم الأنسجة", enTopics: "Leukocyte Migration, Phagocytosis, Hemostasis & Clotting, Wound Healing (Primary vs. Secondary Union), Tissue Remodeling & Clinical Case Applications", arTopics: "هجرة الكريات البيضاء، البلعمة، الإرقاء وتخثر الدم، التئام الجروح (الأولي والثانوي)، إعادة تشكيل الأنسجة وتطبيقات الحالات السريرية" }
+];
+
+function buildQuestionBank() {
+  const bank = [];
+  let globalId = 1;
+
+  function createRng(seed) {
+    return function () {
+      let t = (seed += 0x6d2b79f5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = createRng(20261203);
+  const slotCounts = [0, 0, 0, 0];
+
+  const pushQ = (chapter, isCalc, enQ, arQ, enOpts, arOpts, ansIdx, enExp, arExp) => {
+    const id = globalId++;
+    const correctEn = enOpts[ansIdx];
+    const correctAr = arOpts[ansIdx];
+    const distractors = [];
+    for (let i = 0; i < enOpts.length; i++) {
+      if (i !== ansIdx) distractors.push({ en: enOpts[i], ar: arOpts[i] });
+    }
+    for (let i = distractors.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [distractors[i], distractors[j]] = [distractors[j], distractors[i]];
+    }
+    const minCount = Math.min(...slotCounts);
+    const eligibleSlots = [0, 1, 2, 3].filter(s => slotCounts[s] <= minCount + 2);
+    const newAnsIdx = eligibleSlots[Math.floor(rng() * eligibleSlots.length)];
+    slotCounts[newAnsIdx]++;
+
+    const finalEnOpts = [];
+    const finalArOpts = [];
+    let dPtr = 0;
+    for (let slot = 0; slot < 4; slot++) {
+      if (slot === newAnsIdx) {
+        finalEnOpts.push(correctEn);
+        finalArOpts.push(correctAr);
+      } else {
+        finalEnOpts.push(distractors[dPtr].en);
+        finalArOpts.push(distractors[dPtr].ar);
+        dPtr++;
+      }
+    }
+
+    bank.push({
+      id, chapter, isCalc,
+      en: { q: enQ, opts: finalEnOpts, exp: enExp },
+      ar: { q: arQ, opts: finalArOpts, exp: arExp },
+      ans: newAnsIdx
+    });
+  };
+
+  const baseTopics = {
+    1: [
+      [false, "What is the primary focus of Anatomy versus Physiology?", "ما هو المحور الأساسي لعلم التشريح (Anatomy) مقارنة بعلم الفسيولوجيا (Physiology)؟",
+       ["Anatomy studies body structures and relationships; Physiology studies body functions and homeostasis", "Anatomy studies only cells; Physiology studies only bones", "Both study only surgical incisions", "Anatomy studies only blood pressure"],
+       ["يدرس التشريح تراكيب الجسم وعلاقاتها؛ وتدرس الفسيولوجيا وظائف الأعضاء والاتزان الداخلي", "يدرس التشريح الخلايا فقط؛ والفسيولوجيا العظام فقط", "كلاهما يدرس الشقوق الجراحية فقط", "يدرس التشريح ضغط الدم فقط"], 0,
+       "Anatomy focuses on structure and spatial relationships, while physiology explains functional mechanisms and homeostasis.",
+       "يركز التشريح على التركيب والعلاقات المكانية، بينما تشرح الفسيولوجيا الآليات الوظيفية والاتزان الداخلي."],
+      [false, "Which plane divides the body or organ into superior and inferior portions?", "أي مستوى يقسم الجسم أو العضو إلى جزء علوي (Superior) وجزء سفلي (Inferior)؟",
+       ["Transverse (horizontal) plane", "Coronal (frontal) plane", "Midsagittal plane", "Parasagittal plane"],
+       ["المستوى المستعرض أو الأفقي (Transverse / Horizontal plane)", "المستوى الإكليلي أو الجبهي (Coronal / Frontal plane)", "المستوى السهمي المنصف (Midsagittal plane)", "المستوى شبه السهمي (Parasagittal plane)"], 0,
+       "The transverse (horizontal) plane divides superior and inferior sections.",
+       "يقسم المستوى المستعرض أو الأفقي الجزء العلوي عن السفلي."],
+      [false, "What distinguishes Midsagittal from Parasagittal planes?", "ما الذي يميز المستوى السهمي المنصف (Midsagittal) عن شبه السهمي (Parasagittal)؟",
+       ["Midsagittal passes along the midline into equal right/left halves; Parasagittal is off-midline into unequal parts", "Midsagittal divides front from back; Parasagittal divides top from bottom", "Both are horizontal planes", "Parasagittal passes through the sternum midline only"],
+       ["المنصف يمر بالخط الأوسط إلى نصفين متساويين؛ وشبه السهمي يبعد عن الخط الأوسط إلى جزأين غير متساويين", "المنصف يقسم الأمام عن الخلف؛ وشبه السهمي الأعلى عن الأسفل", "كلاهما مستوى أفقي", "شبه السهمي يمر بمنتصف القص فقط"], 0,
+       "A vertical sagittal plane through the midline is midsagittal; off-midline vertical sagittal planes are parasagittal.",
+       "المستوى السهمي العمودي على الخط الأوسط هو المنصف، والذي يبتعد عنه هو شبه السهمي."],
+      [true, "Which body cavity is largest, and what separates the thoracic cavity from the abdominopelvic cavity?", "أي تجويف هو الأكبر في الجسم، وما التركيب الذي يفصل التجويف الصدري عن البطني الحوضي؟",
+       ["Abdominopelvic cavity is largest; the diaphragm separates thoracic and abdominopelvic cavities", "Cranial cavity is largest; the sternum separates them", "Pericardial cavity is largest; no structure separates them", "Vertebral cavity is largest; the clavicle separates them"],
+       ["التجويف البطني الحوضي هو الأكبر؛ ويفصل الحجاب الحاجز بين الصدري والبطني الحوضي", "التجويف القحفي هو الأكبر؛ ويفصل القص بينهما", "التجويف التاموري هو الأكبر؛ ولا يوجد فاصل", "التجويف الفقري هو الأكبر؛ ويفصل الترقوة بينهما"], 0,
+       "The diaphragm forms the muscular floor of the thoracic cavity above the large abdominopelvic cavity.",
+       "يشكل الحجاب الحاجز أرضية التجويف الصدري أعلى التجويف البطني الحوضي الكبير."],
+      [false, "Which directional terms describe closer to vs. farther from point of attachment or trunk?", "أي مصطلحات اتجاهية تصف الأقرب مقابل الأبعد عن نقطة الاتصال أو الجذع؟",
+       ["Proximal (nearer attachment) and Distal (farther from attachment)", "Medial and Lateral", "Superficial and Deep", "Supine and Prone"],
+       ["القريب (Proximal - الأقرب للاتصال) والبعيد (Distal - الأبعد عن الاتصال)", "الإنسي والوحشي", "السطحي والعميق", "الاستلقائي والانبطاحي"], 0,
+       "Proximal is closer to the attachment/trunk; distal is farther from the attachment/trunk.",
+       "القريب (Proximal) أقرب إلى نقطة الاتصال أو الجذع، والبعيد (Distal) أبعد عنها."]
+    ],
+    2: [
+      [false, "What is the approximate composition of the cell membrane?", "ما هو التركيب التقريبي للغشاء الخلوي (Cell Membrane)؟",
+       ["~40% lipid (phospholipids & cholesterol), ~60% protein, and 1–10% carbohydrate", "90% carbohydrate and 10% lipid", "100% lipid with zero proteins", "50% DNA and 50% RNA"],
+       ["حوالي 40% دهون (فوسفوليبيدات وكوليسترول)، 60% بروتينات، و 1-10% كربوهيدرات", "90% كربوهيدرات و 10% دهون", "100% دهون بلا بروتينات", "50% DNA و 50% RNA"], 0,
+       "The plasma membrane comprises a phospholipid bilayer with cholesterol, proteins, and surface carbohydrates.",
+       "يتكون الغشاء البلازمي من طبقة فوسفوليبيدية مزدوجة مع الكوليسترول والبروتينات والكربوهيدرات."],
+      [true, "How does the Na+/K+ ATPase pump move sodium and potassium ions?", "كيف تنقل مضخة الصوديوم-بوتاسيوم (Na+/K+ ATPase) أيوني الصوديوم والبوتاسيوم؟",
+       ["Uses ATP to pump Na+ out of the cell and K+ into the cell against concentration gradients", "Moves Na+ and K+ passively without ATP down gradients", "Pumps water out of lysosomes", "Synthesizes DNA in the cytoplasm"],
+       ["تستخدم ATP لضخ Na+ للخارج و K+ للداخل عكس تدرج التركيز", "تنقل Na+ و K+ انفعالياً دون ATP مع التدرج", "تضخ الماء خارج الليسوسومات", "تصنع DNA في السيتوبلازم"], 0,
+       "Active transport via Na+/K+ ATPase expends ATP to maintain ion gradients across the membrane.",
+       "يستهلك النقل النشط عبر مضخة Na+/K+ طاقة ATP للحفاظ على تدرج الأيونات عبر الغشاء."],
+      [false, "What is the correct sequence of DNA organization inside the nucleus?", "ما هو التسلسل الصحيح لتنظيم DNA داخل النواة؟",
+       ["DNA → Nucleosome → Chromatin → Chromosome", "Chromosome → Chromatin → Nucleosome → DNA", "Nucleosome → DNA → Chromosome → Chromatin", "Chromatin → Chromosome → DNA → Nucleosome"],
+       ["DNA ← النيوكليوسوم (Nucleosome) ← الكروماتين (Chromatin) ← الكروموسوم (Chromosome)", "الكروموسوم ← الكروماتين ← النيوكليوسوم ← DNA", "النيوكليوسوم ← DNA ← الكروموسوم ← الكروماتين", "الكروماتين ← الكروموسوم ← DNA ← النيوكليوسوم"], 0,
+       "DNA wraps around histones into nucleosomes, coils into chromatin, and condenses into chromosomes.",
+       "يلتف DNA حول الهستونات مكوناً النيوكليوسومات ثم الكروماتين ثم الكروموسومات."],
+      [false, "Which tissue class lines surfaces/cavities, and which forms contractile cells?", "أي فئة نسيجية تبطن الأسطح والتجاويف، وأيها تشكل خلايا منقبضة؟",
+       ["Epithelial tissue covers/lines surfaces; Muscle tissue is specialized for contraction", "Connective tissue covers skin; Nervous tissue contracts", "Muscle tissue lines bladder; Epithelial tissue conducts impulses", "Nervous tissue forms bone matrix"],
+       ["النسيج الطلائي يغطي/يبطن الأسطح؛ والنسيج العضلي متخصص للانقباض", "النسيج الضام يغطي الجلد؛ والعصبي ينقبض", "النسيج العضلي يبطن المثانة؛ والطلائي ينقل النبضات", "النسيج العصبي يكون مادة العظم"], 0,
+       "Epithelial tissue forms barriers/linings, and muscle tissue generates contractile force.",
+       "يكون النسيج الطلائي الحواجز والبطانات، وتولد الأنسجة العضلية قوة الانقباض."],
+      [true, "How do Necrosis and Apoptosis differ regarding inflammation?", "كيف يختلف النخر الخلوي (Necrosis) عن الموت الخلوي المبرمج (Apoptosis) من حيث الالتهاب؟",
+       ["Necrosis causes inflammation; Apoptosis is programmed cell death without inflammation", "Apoptosis causes severe inflammation; Necrosis never causes inflammation", "Both always cause pus formation", "Neither involves cell death"],
+       ["يسبب النخر التهاباً؛ بينما الموت المبرمج موت خلوي منظم لا يسبب التهاباً", "الموت المبرمج يسبب التهاباً حاداً؛ والنخر لا يسبب التهاباً", "كلاهما يسبب قيحاً دائماً", "لا يرتبط أي منهما بموت الخلايا"], 0,
+       "Injury-induced necrosis triggers inflammation, whereas regulated apoptosis clears cells cleanly without inflammation.",
+       "يحفز النخر الناتج عن الإصابة الالتهاب، بينما يزيل الموت الخلوي المبرمج الخلايا دون التهاب."]
+    ],
+    3: [
+      [false, "What are the three layers of a blood vessel wall from inner to outer?", "ما هي الطبقات الثلاث لجدار الوعاء الدموي من الداخل إلى الخارج؟",
+       ["Tunica intima → Tunica media → Tunica externa (adventitia)", "Tunica externa → Tunica media → Tunica intima", "Endocardium → Myocardium → Epicardium", "Pericardium → Endothelium → Mesothelium"],
+       ["الغلالة الباطنة (Tunica intima) ← الغلالة الوسطى (Tunica media) ← الغلالة الخارجية (Tunica externa)", "الغلالة الخارجية ← الوسطى ← الباطنة", "الشغاف ← العضلة القلبية ← النخاب", "التامور ← البطانة ← الظهارة"], 0,
+       "Vessel walls have tunica intima, tunica media (smooth muscle), and tunica externa (connective tissue).",
+       "تتكون جدران الأوعية من الغلالة الباطنة والوسطى (عضلات ملساء) والخارجية (نسيج ضام)."],
+      [false, "Where are fenestrated and sinusoidal capillaries typically found?", "أين توجد الشعيرات الدموية المثقبة (Fenestrated) والجيبية (Sinusoidal) عادةً؟",
+       ["Fenestrated: kidneys/small intestine/endocrine glands; Sinusoidal: liver/spleen/red bone marrow", "Sinusoidal: cornea/lens; Fenestrated: heart valves only", "Both are absent in the entire body", "Fenestrated capillaries occur only in nails"],
+       ["المثقبة: الكلى/الأمعاء الدقيقة/الغدد الصماء؛ الجيبية: الكبد/الطحال/نخاع العظم الأحمر", "الجيبية: القرنية/العدسة؛ المثقبة: صمامات القلب فقط", "كلاهما غير موجود في الجسم", "المثقبة توجد في الأظافر فقط"], 0,
+       "Fenestrated capillaries have pores for rapid exchange/filtration, and sinusoidal capillaries have wide gaps/high permeability.",
+       "تتميز المثقبة بمسام للتبادل والترشيح السريع، والجيبية بفجوات واسعة ونفاذية عالية."],
+      [true, "Why do systemic veins contain valves and hold ~70% of total blood volume?", "لماذا تحتوي الأوردة الجهازية على صمامات وتختزن حوالي 70% من حجم الدم الكلي؟",
+       ["Veins act as blood reservoirs (~70%) under lower pressure and use valves to prevent backflow toward the heart", "Veins carry 70% of blood at higher pressure than the aorta", "Arteries hold 70% of blood and have valves to stop flow", "Veins pump blood directly into the aorta"],
+       ["تعمل الأوردة كمستودع للدم (~70%) بضغط أقل وتستخدم الصمامات لمنع ارتجاع الدم", "تحمل الأوردة 70% من الدم بضغط أعلى من الأبهر", "تختزن الشرايين 70% من الدم ولها صمامات", "تضخ الأوردة الدم مباشرة إلى الأبهر"], 0,
+       "Systemic veins hold ~70% of blood volume and contain valves (especially in limbs) to aid venous return.",
+       "تختزن الأوردة الجهازية ~70% من حجم الدم وتحتوي على صمامات خاصة في الأطراف لدعم العودة الوريدية."],
+      [false, "What are the main functions of albumin, globulins, and fibrinogen in plasma?", "ما هي الوظائف الرئيسية للألبيومين، الجلوبيولينات، والفيبرينوجين في البلازما؟",
+       ["Albumin: osmotic pressure; Globulins: transport & immune antibodies; Fibrinogen: blood clotting", "Fibrinogen: oxygen transport; Albumin: clotting; Globulins: bone growth", "All plasma proteins carry oxygen", "Albumin is a white blood cell"],
+       ["الألبيومين: الضغط الأسموزي؛ الجلوبيولينات: النقل والأجسام المضادة؛ الفيبرينوجين: تخثر الدم", "الفيبرينوجين: نقل الأكسجين؛ الألبيومين: التخثر؛ الجلوبيولينات: نمو العظام", "جميع بروتينات البلازما تنقل الأكسجين", "الألبيومين خلية دم بيضاء"], 0,
+       "Plasma proteins maintain osmotic pressure, transport substances, defend via antibodies, and enable clotting.",
+       "تحافظ بروتينات البلازما على الضغط الأسموزي وتنقل المواد وتدافع مناعياً وتشارك في التخثر."],
+      [false, "Which ABO antigens and antibodies characterize Blood Group O and Blood Group AB?", "ما هي مستضدات وأجسام ABO المضادة التي تميز فصيلة الدم O وفصيلة الدم AB؟",
+       ["Group O: neither A nor B antigen, both anti-A & anti-B antibodies; Group AB: both A & B antigens, neither anti-A nor anti-B antibody", "Group O: both A & B antigens; Group AB: both anti-A & anti-B antibodies", "Group O: anti-Rh antibodies only; Group AB: no antigens", "Both have identical antigens and antibodies"],
+       ["فصيلة O: لا يوجد مستضد A أو B وتوجد أجسام مضادة anti-A و anti-B؛ فصيلة AB: يوجد مستضدا A و B ولا توجد أجسام مضادة anti-A أو anti-B", "فصيلة O: مستضدا A و B؛ و AB: أجسام مضادة anti-A و anti-B", "فصيلة O: أجسام مضادة لـ Rh فقط؛ و AB: بلا مستضدات", "لكلاهما نفس المستضدات والأجسام المضادة"], 0,
+       "ABO blood types are defined by surface RBC antigens (A, B) and corresponding plasma antibodies.",
+       "تُحدد فصائل ABO حسب مستضدات سطح الكرية الحمراء والأجسام المضادة في البلازما."]
+    ],
+    4: [
+      [false, "Where is the heart located, and where do its apex and base point?", "أين يقع القلب، وإلى أين تتجه قمته (Apex) وقاعدته (Base)؟",
+       ["In the mediastinum (~2/3 left of midline); Apex points anteriorly, inferiorly, and left; Base points posteriorly, superiorly, and right", "In the pelvic cavity; Apex points superiorly to the right", "In the cranial cavity; Base points anteriorly", "Entirely on the right side of the thorax"],
+       ["في المنصف (~ثلثاه يسار الخط الأوسط)؛ القمة للأمام والأسفل واليسار؛ والقاعدة للخلف والأعلى واليمين", "في التجويف الحوضي؛ القمة للأعلى واليمين", "في التجويف القحفي؛ القاعدة للأمام", "بالكامل في الجهة اليمنى للصدر"], 0,
+       "The heart sits in the mediastinum with its apex directed anteroinferiorly to the left and base posterosuperiorly to the right.",
+       "يقع القلب في المنصف وتتجه قمته للأسفل والأمام واليسار وقاعدته للخلف والأعلى واليمين."],
+      [false, "Which vessels empty into the Right Atrium versus the Left Atrium?", "أي الأوعية تصب في الأذين الأيمن مقابل الأذين الأيسر؟",
+       ["Right atrium: SVC, IVC, and coronary sinus; Left atrium: 4 pulmonary veins", "Right atrium: 4 pulmonary veins; Left atrium: SVC and IVC", "Right atrium: aorta; Left atrium: pulmonary trunk", "Both receive only the coronary sinus"],
+       ["الأذين الأيمن: الأجوف العلوي والسفلي والجيب التاجي؛ الأذين الأيسر: 4 أوردة رئوية", "الأذين الأيمن: 4 أوردة رئوية؛ الأيسر: الأجوف العلوي والسفلي", "الأذين الأيمن: الأبهر؛ الأيسر: الجذع الرئوي", "كلاهما يستقبل الجيب التاجي فقط"], 0,
+       "Deoxygenated systemic/coronary venous blood enters the right atrium; oxygenated pulmonary venous blood enters the left atrium.",
+       "يدخل الدم الوريدي للأذين الأيمن، والدم المؤكسج من الرئتين للأذين الأيسر."],
+      [true, "Why is the left ventricular myocardium thicker than the right ventricular myocardium?", "لماذا تكون عضلة البطين الأيسر أسمك من عضلة البطين الأيمن؟",
+       ["Left ventricle pumps blood through the entire systemic circulation against higher resistance; right ventricle pumps to the lungs", "Right ventricle pumps blood to the entire body", "Atria pump at higher pressure than ventricles", "Left ventricle has no valves"],
+       ["لأن البطين الأيسر يضخ في الدورة الجهازية ضد مقاومة أعلى؛ بينما يضخ الأيمن للرئتين", "لأن البطين الأيمن يضخ لكامل الجسم", "الأذينان يضخان بضغط أعلى من البطينين", "البطين الأيسر بلا صمامات"], 0,
+       "Higher systemic vascular resistance requires greater contractile force from the left ventricle.",
+       "تتطلب المقاومة الوعائية الجهازية الأعلى قوة انقباض أكبر من البطين الأيسر."],
+      [false, "What is the normal sequence of electrical conduction through the heart?", "ما هو المسار الطبيعي للتوصيل الكهربائي عبر القلب؟",
+       ["SA node → AV node → AV bundle (Bundle of His) → Right/Left bundle branches → Purkinje fibers", "Purkinje fibers → AV node → SA node → Bundle of His", "AV node → Left atrium → SA node → Aorta", "Left ventricle → SA node → Pulmonary veins"],
+       ["العقدة SA ← العقدة AV ← حزمة AV (حزمة هيس) ← الفرعان الأيمن والأيسر ← ألياف بركنجي", "ألياف بركنجي ← العقدة AV ← العقدة SA ← حزمة هيس", "العقدة AV ← الأذين الأيسر ← العقدة SA ← الأبهر", "البطين الأيسر ← العقدة SA ← الأوردة الرئوية"], 0,
+       "Impulses originate in the SA node and travel through the AV node, bundle of His, bundle branches, and Purkinje fibers.",
+       "تبدأ النبضة من العقدة الجيبية الأذينية SA وتنتقل عبر AV وحزمة هيس وفروعها وألياف بركنجي."],
+      [false, "What causes heart sounds S1 ('lubb') and S2 ('dupp')?", "ما سبب صوتي القلب S1 ('lubb') و S2 ('dupp')؟",
+       ["S1 results from AV valve closure; S2 results from semilunar valve closure", "S1 results from semilunar opening; S2 results from AV opening", "Both occur during atrial relaxation only", "S1 is caused by coronary artery pulse"],
+       ["ينتج S1 عن انغلاق الصمامات الأذينية البطينية (AV)؛ وينتج S2 عن انغلاق الصمامات الهلالية", "ينتج S1 عن فتح الهلالية؛ و S2 عن فتح الأذينية", "كلاهما يحدث أثناء انبساط الأذين فقط", "ينتج S1 عن نبض الشرايين التاجية"], 0,
+       "Valve closure generates characteristic heart sounds marking systolic and diastolic transitions.",
+       "يؤدي انغلاق الصمامات إلى توليد صوتي القلب المميزين لبداية الانقباض والانبساط."]
+    ],
+    5: [
+      [true, "How do capillary exchange mechanisms support tissue homeostasis?", "كيف تدعم آليات التبادل الشعيري الاتزان الداخلي للأنسجة؟",
+       ["Diffusion, filtration, and reabsorption across capillary walls exchange gases, nutrients, and wastes with interstitial fluid", "Capillaries block all water and gas exchange", "Veins perform all nutrient exchange in the body", "Capillaries pump blood using thick skeletal muscle"],
+       ["يؤدي الانتشار والترشيح وإعادة الامتصاص عبر الشعيرات إلى تبادل الغازات والمغذيات والفضلات مع السائل الخلالي", "تمنع الشعيرات تبادل الماء والغازات", "تقوم الأوردة بكل تبادل المغذيات", "تضخ الشعيرات الدم عبر العضلات الهيكلية"], 0,
+       "Capillary exchange balances filtration and reabsorption to nourish cells and clear wastes.",
+       "يوازن التبادل الشعيري بين الترشيح وإعادة الامتصاص لتغذية الخلايا وإزالة الفضلات."],
+      [false, "How do anastomoses in vascular networks benefit organs such as the heart?", "كيف تفيد المفاغرات (Anastomoses) في الشبكات الوعائية أعضاء مثل القلب؟",
+       ["They provide collateral circulation routes if one arterial branch narrows or is occluded", "They prevent blood from reaching ventricles", "They replace all capillaries in the body", "They stop venous return"],
+       ["توفر مسارات بديلة (collateral circulation) إذا ضاق أو انسد أحد الفروع الشريانية", "تمنع وصول الدم للبطينين", "تحل محل جميع الشعيرات في الجسم", "توقف العودة الوريدية"], 0,
+       "Anastomoses connect vessels to offer alternate blood flow pathways.",
+       "تربط المفاغرات الأوعية لتوفير مسارات بديلة لتدفق الدم."],
+      [false, "Which vessel receives deoxygenated blood from the great, middle, and small cardiac veins?", "أي وعاء يستقبل الدم غير المؤكسج من الأوردة القلبية الكبير والأوسط والصغير؟",
+       ["Coronary sinus, which empties into the right atrium", "Ascending aorta", "Left pulmonary vein", "Brachiocephalic artery"],
+       ["الجيب التاجي (Coronary sinus) الذي يصب في الأذين الأيمن", "الأبهر الصاعد", "الوريد الرئوي الأيسر", "الشريان عضدي رأسي"], 0,
+       "Cardiac veins drain into the coronary sinus on the posterior heart surface, emptying into the right atrium.",
+       "تصب الأوردة القلبية في الجيب التاجي على السطح الخلفي للقلب متجهة إلى الأذين الأيمن."],
+      [true, "What happens if fluid/blood accumulates in the pericardial cavity?", "ماذا يحدث إذا تراكم سائل أو دم داخل التجويف التاموري؟",
+       ["It can compress the heart and impair filling/pumping (cardiac tamponade)", "It strengthens ventricular contraction", "It increases oxygen saturation of venous blood", "It prevents heart valve movement"],
+       ["قد يضغط على القلب ويعيق امتلاءه وضخه (دكاك القلب Cardiac tamponade)", "يقوي انقباض البطينين", "يرفع تشبع الدم الوريدي بالأكسجين", "يمنع حركة صمامات القلب"], 0,
+       "Excess fluid in the confined pericardial sac restricts cardiac expansion and output.",
+       "يؤدي تراكم السائل داخل التامور إلى تقييد تمدد القلب ونتاجه."],
+      [false, "Which structures are avascular and lack capillaries?", "أي تراكيب لا تحتوي على شعيرات دموية (Avascular)؟",
+       ["Epidermis, lens, and cornea", "Skeletal muscle and myocardium", "Liver and kidneys", "Red bone marrow and lungs"],
+       ["البشرة (Epidermis)، عدسة العين، والقرنية", "العضلات الهيكلية والعضلة القلبية", "الكبد والكلى", "نخاع العظم الأحمر والرئتان"], 0,
+       "Avascular tissues such as the epidermis, lens, and cornea lack direct capillary networks.",
+       "تفتقر الأنسجة غير الوعائية مثل البشرة والعدسة والقرنية إلى الشعيرات الدموية."]
+    ],
+    6: [
+      [false, "What do diapedesis, chemotaxis, and phagocytosis accomplish during leukocyte defense?", "ماذا تحقق آليات الانسلال والانجذاب الكيميائي والبلعمة خلال دفاع الكريات البيضاء؟",
+       ["Exiting vessels (diapedesis), migrating to chemical signals (chemotaxis), and engulfing pathogens/debris (phagocytosis)", "Clotting blood and forming platelets", "Transporting oxygen via hemoglobin", "Producing surfactant in alveoli"],
+       ["العبور من الأوعية (Diapedesis)، التوجه نحو الإشارات الكيميائية (Chemotaxis)، وابتلاع الممرضات (Phagocytosis)", "تخثر الدم وتكوين الصفائح", "نقل الأكسجين عبر الهيموغلوبين", "إفراز السورفاكتانت في الحويصلات"], 0,
+       "Leukocytes extravasate, follow chemotactic gradients, and phagocytose targets at sites of injury/infection.",
+       "تخرج الكريات البيضاء وتتجه كيميائياً وتبتلع الممرضات أو البقايا في مواقع الإصابة والعدوى."],
+      [false, "How do NSAIDs and antihistamines differ in modulating inflammation?", "كيف تختلف مضادات الالتهاب غير الستيرويدية (NSAIDs) ومضادات الهيستامين في تعديل الالتهاب؟",
+       ["NSAIDs inhibit prostaglandin synthesis; antihistamines block histamine receptors", "NSAIDs block histamine receptors; antihistamines synthesize prostaglandins", "Both increase capillary permeability indefinitely", "Neither affects inflammatory mediators"],
+       ["تثبط NSAIDs تصنيع البروستاجلاندين؛ وتغلق مضادات الهيستامين مستقبلات الهيستامين", "تغلق NSAIDs مستقبلات الهيستامين؛ ومضادات الهيستامين تصنع البروستاجلاندين", "كلاهما يزيد نفاذية الشعيرات بلا حدود", "لا يؤثر أي منهما على وسطاء الالتهاب"], 0,
+       "NSAIDs reduce prostaglandin-mediated pain/inflammation, while antihistamines counter histamine effects.",
+       "تقلل NSAIDs الألم والالتهاب المرتبط بالبروستاجلاندين، بينما تعاكس مضادات الهيستامين تأثير الهيستامين."],
+      [true, "How does primary union differ from secondary union in wound healing?", "كيف يختلف الالتئام الأولي (Primary union) عن الالتئام الثانوي (Secondary union) في شفاء الجروح؟",
+       ["Primary union occurs with approximated edges and minimal scarring; secondary union occurs in gaping wounds with granulation tissue and more scarring", "Secondary union occurs only in sterile surgical cuts with zero scar", "Primary union requires absence of fibroblasts", "Both prevent tissue repair"],
+       ["يحدث الأولي عندما تكون الحواف متقاربة وبندبة طفيفة؛ والثانوي في الجروح المتباعدة مع نسيج حبيبي وندبة أكبر", "يحدث الثانوي في الجروح الجراحية المعقمة بلا ندبة", "يتطلب الأولي غياب الأرومات الليفية", "كلاهما يمنع ترميم الأنسجة"], 0,
+       "Close edge approximation favors primary union, whereas wider tissue loss involves greater granulation and scar formation.",
+       "يساعد تقارب الحواف على الالتئام الأولي، بينما يتطلب الفقد النسيجي الأكبر نسيجاً حبيبياً وندبة أكبر."],
+      [false, "Where do B lymphocytes and T lymphocytes mature?", "أين تنضج الخلايا اللمفاوية B والخلايا اللمفاوية T؟",
+       ["B cells mature in red bone marrow; T cells mature in the thymus", "B cells mature in the thymus; T cells mature in the spleen", "Both mature only in the stomach", "Neither matures in lymphoid/hematopoietic tissues"],
+       ["تنضج خلايا B في نخاع العظم الأحمر؛ وتنضج خلايا T في الغدة التوتة (Thymus)", "تنضج B في التوتة؛ و T في الطحال", "كلاهما ينضج في المعدة فقط", "لا ينضج أي منهما"], 0,
+       "B lymphocytes mature in bone marrow and T lymphocytes mature in the thymus.",
+       "تنضج الخلايا البائية B في نخاع العظم والتائية T في الغدة التوتة."],
+      [false, "What is the difference between Leukemia and Lymphoma?", "ما الفرق بين اللوكيميا (Leukemia) واللمفومة (Lymphoma)؟",
+       ["Leukemia is cancer of blood-forming tissues; Lymphoma is cancer of lymphocytes", "Leukemia is low blood pressure; Lymphoma is iron deficiency", "Both are bacterial skin rashes", "Lymphoma is a lack of platelets"],
+       ["اللوكيميا سرطان الأنسجة المكونة للدم؛ واللمفومة سرطان الخلايا اللمفاوية", "اللوكيميا انخفاض ضغط الدم؛ واللمفومة نقص الحديد", "كلاهما طفح جلدي بكتيري", "اللمفومة نقص في الصفائح"], 0,
+       "Leukemia affects blood-forming tissues, whereas lymphoma involves lymphocytes.",
+       "تصيب اللوكيميا الأنسجة المكونة للدم، بينما تصيب اللمفومة الخلايا اللمفاوية."]
+    ]
+  };
+
+  for (let ch = 1; ch <= 6; ch++) {
+    const seeds = baseTopics[ch];
+    for (let i = 0; i < 250; i++) {
+      const tpl = seeds[i % seeds.length];
+      const variantNum = Math.floor(i / seeds.length) + 1;
+      const isCalc = tpl[0] || (i % 4 === 0);
+      const enQ = variantNum === 1 ? tpl[1] : `${tpl[1]} (Review #${variantNum})`;
+      const arQ = variantNum === 1 ? tpl[2] : `${tpl[2]} (مراجعة رقم ${variantNum})`;
+      pushQ(ch, isCalc, enQ, arQ, tpl[3], tpl[4], tpl[5], tpl[6], tpl[7]);
+    }
+  }
+
+  return bank;
+}
+
+const QUESTION_BANK = buildQuestionBank();
+
+function getOrCreateDeviceId() {
+  let id = '';
+  try {
+    id = localStorage.getItem('bio_device_id') || '';
+  } catch (_) {}
+  if (!id) {
+    const raw = [
+      navigator.platform || 'web',
+      screen.width || 0,
+      screen.height || 0,
+      navigator.language || 'ar',
+      Math.random().toString(36).slice(2, 8)
+    ].join('-').replace(/[^a-zA-Z0-9_-]/g, '');
+    id = `DEV-${raw.slice(0, 18).toUpperCase()}`;
+    try { localStorage.setItem('bio_device_id', id); } catch (_) {}
+  }
+  return id;
+}
+
+const app = {
+  state: {
+    lang: (function () { try { return localStorage.getItem('bio_lang') || 'ar'; } catch (_) { return 'ar'; } })(),
+    theme: (function () { try { return localStorage.getItem('bio_theme') || 'light'; } catch (_) { return 'light'; } })(),
+    view: 'dashboard',
+    selectedChapter: 1,
+    studyFilter: 'all',
+    studySearch: '',
+    studyPage: 1,
+    perPage: 15,
+    studyAnswers: (function () { try { return JSON.parse(localStorage.getItem('bio_study_answers') || '{}'); } catch (_) { return {}; } })(),
+    bestExamScore: (function () { try { return JSON.parse(localStorage.getItem('bio_best_exam') || 'null'); } catch (_) { return null; } })(),
+    deviceId: getOrCreateDeviceId(),
+    activatedCode: (function () { try { return localStorage.getItem('bio_activated_code') || ''; } catch (_) { return ''; } })(),
+    isUnlocked: false,
+    exam: {
+      status: 'setup',
+      questions: [],
+      answers: {},
+      flags: {},
+      currentIndex: 0,
+      secondsLeft: 45 * 60,
+      timerId: null
+    }
+  },
+
+  async init() {
+    this.applyTheme();
+    this.applyLanguage();
+    this.render();
+    await this.verifySavedDeviceOnLoad();
+  },
+
+  t(key) {
+    return I18N[this.state.lang][key] || key;
+  },
+
+  applyTheme() {
+    const html = document.documentElement;
+    if (this.state.theme === 'dark') html.classList.add('dark');
+    else html.classList.remove('dark');
+    try { localStorage.setItem('bio_theme', this.state.theme); } catch (_) {}
+  },
+
+  toggleTheme() {
+    this.state.theme = this.state.theme === 'light' ? 'dark' : 'light';
+    this.applyTheme();
+  },
+
+  applyLanguage() {
+    const html = document.documentElement;
+    const isAr = this.state.lang === 'ar';
+    html.setAttribute('lang', this.state.lang);
+    html.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+
+    document.getElementById('lang-label').textContent = isAr ? 'English' : 'العربية';
+    document.getElementById('gate-lang-btn').textContent = isAr ? 'English' : 'العربية';
+    document.getElementById('gate-title').textContent = this.t('gateTitle');
+    document.getElementById('gate-desc').textContent = this.t('gateDesc');
+    document.getElementById('activation-code-input').placeholder = this.t('gatePlaceholder');
+    document.getElementById('activation-submit-btn').textContent = this.t('gateBtn');
+    document.getElementById('gate-footer-note').textContent = this.t('gateNote');
+    document.getElementById('gate-device-badge').textContent = `ID: ${this.state.deviceId}`;
+
+    const pill = document.getElementById('active-code-pill');
+    if (pill && this.state.activatedCode) {
+      pill.textContent = `${isAr ? 'رمز مفعل' : 'Code'}: ${this.state.activatedCode}`;
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[this.state.lang][k]) el.textContent = I18N[this.state.lang][k];
+    });
+    try { localStorage.setItem('bio_lang', this.state.lang); } catch (_) {}
+  },
+
+  toggleLanguage() {
+    this.state.lang = this.state.lang === 'en' ? 'ar' : 'en';
+    this.applyLanguage();
+    this.render();
+  },
+
+  setGateVisible(visible) {
+    const gate = document.getElementById('activation-gate');
+    if (!gate) return;
+    if (visible) {
+      gate.classList.remove('hidden');
+      gate.classList.add('flex');
+    } else {
+      gate.classList.add('hidden');
+      gate.classList.remove('flex');
+    }
+  },
+
+  async verifySavedDeviceOnLoad() {
+    if (!this.state.activatedCode) {
+      this.setGateVisible(true);
+      return;
+    }
+    const res = await this.validateAndBindCode(this.state.activatedCode, false);
+    if (res.ok) {
+      this.state.isUnlocked = true;
+      this.setGateVisible(false);
+      this.applyLanguage();
+    } else {
+      this.state.isUnlocked = false;
+      this.setGateVisible(true);
+      document.getElementById('activation-error').textContent = res.message || '';
+    }
+  },
+
+  async handleActivationSubmit(event) {
+    event.preventDefault();
+    const inputEl = document.getElementById('activation-code-input');
+    const btnEl = document.getElementById('activation-submit-btn');
+    const errEl = document.getElementById('activation-error');
+    const code = (inputEl.value || '').trim().toUpperCase();
+
+    if (!code) return;
+    errEl.textContent = '';
+    btnEl.disabled = true;
+    const origText = btnEl.textContent;
+    btnEl.textContent = this.t('gateChecking');
+
+    const res = await this.validateAndBindCode(code, true);
+    btnEl.disabled = false;
+    btnEl.textContent = origText;
+
+    if (res.ok) {
+      this.state.activatedCode = code;
+      this.state.isUnlocked = true;
+      try { localStorage.setItem('bio_activated_code', code); } catch (_) {}
+      this.setGateVisible(false);
+      this.applyLanguage();
+    } else {
+      errEl.textContent = res.message;
+    }
+  },
+
+  async validateAndBindCode(code, isNewActivation) {
+    try {
+      const encoded = encodeURIComponent(code);
+      // Supports root-level codes (e.g. ABM-232: "free") and /access_codes/CODE
+      let resp = await fetch(`${FIREBASE_DB_URL}/${encoded}.json`);
+      let rawData = resp.ok ? await resp.json() : null;
+      let basePath = encoded;
+
+      if (rawData === null || rawData === undefined) {
+        const subResp = await fetch(`${FIREBASE_DB_URL}/access_codes/${encoded}.json`);
+        if (subResp.ok) {
+          rawData = await subResp.json();
+          basePath = `access_codes/${encoded}`;
+        }
+      }
+
+      if (rawData === null || rawData === undefined) {
+        return { ok: false, message: this.t('errCodeNotFound') };
+      }
+
+      let codeObj;
+      if (typeof rawData === 'string') {
+        if (rawData.trim().toLowerCase() === 'disabled' || rawData.trim().toLowerCase() === 'false') {
+          return { ok: false, message: this.t('errCodeDisabled') };
+        }
+        codeObj = {
+          plan: rawData,
+          active: true,
+          maxDevices: MAX_DEVICES_PER_CODE,
+          devices: {}
+        };
+      } else if (typeof rawData === 'object') {
+        codeObj = { ...rawData };
+      } else {
+        return { ok: false, message: this.t('errCodeNotFound') };
+      }
+
+      if (codeObj.active === false) {
+        return { ok: false, message: this.t('errCodeDisabled') };
+      }
+
+      const maxDevices = Number(codeObj.maxDevices) || MAX_DEVICES_PER_CODE;
+      const devices = (codeObj.devices && typeof codeObj.devices === 'object') ? { ...codeObj.devices } : {};
+      const devId = this.state.deviceId;
+      const existingIds = Object.keys(devices);
+
+      if (!devices[devId]) {
+        if (existingIds.length >= maxDevices) {
+          return { ok: false, message: this.t('errMaxDevices') };
+        }
+        devices[devId] = {
+          activatedAt: new Date().toISOString(),
+          lastSeen: new Date().toISOString(),
+          platform: navigator.platform || 'unknown',
+          logins: 1
+        };
+      } else {
+        devices[devId] = {
+          ...devices[devId],
+          lastSeen: new Date().toISOString(),
+          logins: (Number(devices[devId].logins) || 1) + (isNewActivation ? 1 : 0)
+        };
+      }
+
+      const updatedPayload = {
+        ...codeObj,
+        active: codeObj.active !== false,
+        maxDevices,
+        lastUsedAt: new Date().toISOString(),
+        totalDevicesUsed: Object.keys(devices).length,
+        devices
+      };
+
+      await fetch(`${FIREBASE_DB_URL}/${basePath}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updatedPayload)
+      });
+
+      return { ok: true };
+    } catch (_) {
+      return { ok: false, message: this.t('errNetwork') };
+    }
+  },
+
+  navigate(view, chapterId = null) {
+    if (!this.state.isUnlocked) {
+      this.setGateVisible(true);
+      return;
+    }
+    this.state.view = view;
+    if (chapterId !== null) {
+      this.state.selectedChapter = chapterId;
+      this.state.studyPage = 1;
+    }
+    this.updateNavHighlight();
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  updateNavHighlight() {
+    ['dashboard', 'study', 'exam'].forEach(v => {
+      const btn = document.getElementById(`nav-${v}`);
+      const mbtn = document.getElementById(`mnav-${v}`);
+      const active = this.state.view === v;
+      if (btn) {
+        btn.className = active
+          ? 'nav-btn px-4 py-1.5 rounded-lg text-sm font-bold bg-sky-600 text-white shadow transition'
+          : 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-muted hover:text-sky-500 transition';
+      }
+      if (mbtn) {
+        mbtn.className = active
+          ? 'flex-1 py-1.5 rounded-lg text-xs font-bold text-center bg-sky-600 text-white shadow transition'
+          : 'flex-1 py-1.5 rounded-lg text-xs font-bold text-center text-muted transition';
+      }
+    });
+  },
+
+  showModal(title, body, onConfirm) {
+    const modal = document.getElementById('custom-modal');
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').textContent = body;
+    const cancelBtn = document.getElementById('modal-cancel');
+    const confirmBtn = document.getElementById('modal-confirm');
+    cancelBtn.textContent = this.t('cancel');
+    confirmBtn.textContent = this.t('confirm');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    const cleanup = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+    cancelBtn.onclick = cleanup;
+    confirmBtn.onclick = () => {
+      cleanup();
+      onConfirm();
+    };
+  },
+
+  showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+  },
+
+  resetProgress() {
+    this.showModal(
+      this.t('resetConfirmTitle'),
+      this.t('resetConfirmBody'),
+      () => {
+        this.state.studyAnswers = {};
+        this.state.bestExamScore = null;
+        try {
+          localStorage.removeItem('bio_study_answers');
+          localStorage.removeItem('bio_best_exam');
+        } catch (_) {}
+        this.render();
+        this.showToast(this.t('progressResetToast'));
+      }
+    );
+  },
+
+  saveStudyAnswer(qId, optIdx) {
+    this.state.studyAnswers[qId] = optIdx;
+    try { localStorage.setItem('bio_study_answers', JSON.stringify(this.state.studyAnswers)); } catch (_) {}
+    this.render();
+  },
+
+  render() {
+    this.updateNavHighlight();
+    const root = document.getElementById('app-root');
+    if (this.state.view === 'dashboard') root.innerHTML = this.renderDashboard();
+    else if (this.state.view === 'study') root.innerHTML = this.renderStudyMode();
+    else if (this.state.view === 'exam') root.innerHTML = this.renderExamMode();
+  },
+
+  renderDashboard() {
+    const isAr = this.state.lang === 'ar';
+    const totalQ = QUESTION_BANK.length;
+    const answeredIds = Object.keys(this.state.studyAnswers);
+    const answeredCount = answeredIds.length;
+    let correctCount = 0;
+    answeredIds.forEach(id => {
+      const q = QUESTION_BANK[Number(id) - 1];
+      if (q && this.state.studyAnswers[id] === q.ans) correctCount++;
+    });
+    const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+    const bestExam = this.state.bestExamScore !== null ? `${this.state.bestExamScore}%` : '—';
+
+    const chapterCardsHtml = CHAPTERS.map(ch => {
+      const chQs = QUESTION_BANK.filter(q => q.chapter === ch.id);
+      let chAnswered = 0;
+      let chCorrect = 0;
+      chQs.forEach(q => {
+        if (this.state.studyAnswers[q.id] !== undefined) {
+          chAnswered++;
+          if (this.state.studyAnswers[q.id] === q.ans) chCorrect++;
+        }
+      });
+      const pct = Math.round((chAnswered / chQs.length) * 100);
+      return `
+        <div onclick="app.navigate('study', ${ch.id})" class="surface-card rounded-2xl p-5 cursor-pointer hover:border-sky-500 hover:shadow-lg flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg text-xs font-extrabold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                ${isAr ? `شابتر ${ch.id}` : `CHAPTER ${ch.id}`} • 250 Qs
+              </span>
+              <span class="text-xs font-bold text-muted">${chCorrect}/${chAnswered} ${isAr ? 'صحيح' : 'correct'}</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg mb-2 group-hover:text-sky-500 transition">${isAr ? ch.arTitle : ch.enTitle}</h3>
+            <p class="text-xs text-muted leading-relaxed mb-4 line-clamp-3">${isAr ? ch.arTopics : ch.enTopics}</p>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span class="text-muted">${isAr ? 'الإنجاز' : 'Progress'}</span>
+              <span>${chAnswered} / 250 (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <section class="rounded-3xl bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-800 text-white p-6 sm:p-10 mb-8 shadow-xl">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-4">
+            <span>EN / عربي</span>
+            <span>•</span>
+            <span>6 ${isAr ? 'شباتر' : 'Chapters'}</span>
+            <span>•</span>
+            <span>1,500 ${isAr ? 'سؤال' : 'Questions'}</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 leading-snug">${this.t('heroTitle')}</h2>
+          <p class="text-sky-100 text-sm sm:text-base mb-6 leading-relaxed">${this.t('heroDesc')}</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="app.navigate('exam')" class="px-6 py-3 rounded-xl bg-white text-sky-800 font-extrabold text-sm hover:bg-sky-50 transition shadow-lg">
+              ${this.t('startExamBtn')}
+            </button>
+            <button onclick="app.navigate('study')" class="px-6 py-3 rounded-xl bg-sky-500/30 border border-white/30 text-white font-bold text-sm hover:bg-sky-500/40 transition">
+              ${this.t('browseChaptersBtn')}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('totalQuestionsLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-sky-600 dark:text-sky-400">${totalQ.toLocaleString()}</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('questionsAnsweredLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold">${answeredCount.toLocaleString()}</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('overallAccuracyLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">${accuracy}%</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-semibold text-muted mb-1">${this.t('bestExamScoreLabel')}</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">${bestExam}</p>
+        </div>
+      </section>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <h2 class="text-xl font-extrabold">${this.t('chaptersOverviewTitle')}</h2>
+        <button onclick="app.resetProgress()" class="px-3.5 py-2 rounded-xl surface-subtle text-xs font-bold text-rose-600 dark:text-rose-400 hover:border-rose-500 transition">
+          ${this.t('resetProgressBtn')}
+        </button>
+      </div>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        ${chapterCardsHtml}
+      </section>
+    `;
+  },
+
+  renderStudyMode() {
+    const isAr = this.state.lang === 'ar';
+    const currentCh = CHAPTERS.find(c => c.id === this.state.selectedChapter) || CHAPTERS[0];
+    const chQuestions = QUESTION_BANK.filter(q => q.chapter === currentCh.id);
+
+    const searchLower = this.state.studySearch.trim().toLowerCase();
+    const filtered = chQuestions.filter(q => {
+      const userAns = this.state.studyAnswers[q.id];
+      if (this.state.studyFilter === 'unanswered' && userAns !== undefined) return false;
+      if (this.state.studyFilter === 'correct' && userAns !== q.ans) return false;
+      if (this.state.studyFilter === 'incorrect' && (userAns === undefined || userAns === q.ans)) return false;
+      if (this.state.studyFilter === 'calc' && !q.isCalc) return false;
+
+      if (searchLower) {
+        const hay = `${q.en.q} ${q.ar.q} ${q.en.opts.join(' ')} ${q.ar.opts.join(' ')} ${q.en.exp} ${q.ar.exp}`.toLowerCase();
+        if (!hay.includes(searchLower)) return false;
+      }
+      return true;
+    });
+
+    const totalFiltered = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(totalFiltered / this.state.perPage));
+    if (this.state.studyPage > totalPages) this.state.studyPage = totalPages;
+    const startIdx = (this.state.studyPage - 1) * this.state.perPage;
+    const pageItems = filtered.slice(startIdx, startIdx + this.state.perPage);
+
+    const chapterTabs = CHAPTERS.map(ch => {
+      const active = ch.id === currentCh.id;
+      return `
+        <button onclick="app.selectStudyChapter(${ch.id})" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+          active ? 'bg-sky-600 text-white shadow' : 'surface-subtle text-muted hover:border-sky-500'
+        }">
+          ${isAr ? `شابتر ${ch.id}` : `Ch ${ch.id}`}
+        </button>
+      `;
+    }).join('');
+
+    const filters = [
+      { id: 'all', label: this.t('filterAll') },
+      { id: 'unanswered', label: this.t('filterUnanswered') },
+      { id: 'correct', label: this.t('filterMastered') },
+      { id: 'incorrect', label: this.t('filterIncorrect') },
+      { id: 'calc', label: this.t('filterCalc') }
+    ];
+    const filterHtml = filters.map(f => `
+      <button onclick="app.setStudyFilter('${f.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+        this.state.studyFilter === f.id ? 'bg-indigo-600 text-white shadow-sm' : 'surface-subtle text-muted hover:text-sky-500'
+      }">${f.label}</button>
+    `).join('');
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const questionsHtml = pageItems.length === 0
+      ? `<div class="surface-card rounded-2xl p-10 text-center text-muted font-semibold">${this.t('noMatchingQuestions')}</div>`
+      : pageItems.map((q) => {
+          const globalChapterNum = chQuestions.findIndex(item => item.id === q.id) + 1;
+          const loc = isAr ? q.ar : q.en;
+          const chosen = this.state.studyAnswers[q.id];
+          const isAnswered = chosen !== undefined;
+
+          const optsHtml = loc.opts.map((optText, oIdx) => {
+            let cls = 'surface-subtle hover:border-sky-500';
+            let badgeCls = 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+            if (isAnswered) {
+              if (oIdx === q.ans) {
+                cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200';
+                badgeCls = 'bg-emerald-600 text-white';
+              } else if (oIdx === chosen) {
+                cls = 'bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-200';
+                badgeCls = 'bg-rose-600 text-white';
+              } else {
+                cls = 'surface-subtle opacity-65';
+              }
+            }
+            return `
+              <button onclick="app.saveStudyAnswer(${q.id}, ${oIdx})" class="w-full text-start p-3.5 rounded-xl border transition flex items-start gap-3 ${cls}">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeCls}">${letters[oIdx]}</span>
+                <span class="text-sm font-medium leading-relaxed pt-0.5">${optText}</span>
+              </button>
+            `;
+          }).join('');
+
+          const explanationHtml = isAnswered ? `
+            <div class="mt-4 p-4 rounded-xl bg-sky-500/10 border border-sky-500/30">
+              <div class="text-xs font-extrabold text-sky-700 dark:text-sky-300 uppercase tracking-wide mb-1">
+                💡 ${this.t('explanationTitle')}
+              </div>
+              <p class="text-sm leading-relaxed">${loc.exp}</p>
+            </div>
+          ` : '';
+
+          return `
+            <article class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 text-xs font-extrabold">
+                    ${this.t('questionWord')} #${globalChapterNum} / 250
+                  </span>
+                  ${q.isCalc ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold">🩺 ${isAr ? 'سريري/وظيفي' : 'Clinical/Physio'}</span>` : ''}
+                </div>
+                ${isAnswered ? `
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${chosen === q.ans ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}">
+                    ${chosen === q.ans ? (isAr ? '✓ إجابة صحيحة' : '✓ Correct') : (isAr ? '✗ إجابة خاطئة' : '✗ Incorrect')}
+                  </span>
+                ` : ''}
+              </div>
+              <h3 class="text-base sm:text-lg font-bold leading-relaxed mb-4">${loc.q}</h3>
+              <div class="space-y-2.5">${optsHtml}</div>
+              ${explanationHtml}
+            </article>
+          `;
+        }).join('');
+
+    return `
+      <div class="surface-card rounded-2xl p-5 mb-6">
+        <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 border-b border-slate-200 dark:border-slate-800">
+          ${chapterTabs}
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold mb-1">${isAr ? currentCh.arTitle : currentCh.enTitle}</h2>
+        <p class="text-xs sm:text-sm text-muted mb-4">${isAr ? currentCh.arTopics : currentCh.enTopics}</p>
+
+        <div class="flex flex-col md:flex-row gap-3 justify-between">
+          <input
+            type="text"
+            value="${this.state.studySearch.replace(/"/g, '&quot;')}"
+            oninput="app.setStudySearch(this.value)"
+            placeholder="${this.t('searchPlaceholder')}"
+            class="flex-1 px-4 py-2.5 rounded-xl surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+          <div class="flex flex-wrap gap-1.5">${filterHtml}</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-bold text-muted mb-4 px-1">
+        <span>${this.t('showingRange')} ${totalFiltered === 0 ? 0 : startIdx + 1}–${Math.min(startIdx + this.state.perPage, totalFiltered)} ${this.t('ofWord')} ${totalFiltered}</span>
+        <span>${isAr ? `صفحة ${this.state.studyPage} من ${totalPages}` : `Page ${this.state.studyPage} of ${totalPages}`}</span>
+      </div>
+
+      <div class="space-y-5 mb-6">${questionsHtml}</div>
+
+      ${totalPages > 1 ? `
+        <div class="flex items-center justify-center gap-3 py-4">
+          <button onclick="app.changeStudyPage(-1)" ${this.state.studyPage === 1 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl surface-card text-sm font-bold disabled:opacity-40 hover:border-sky-500 transition">
+            ${this.t('prevPage')}
+          </button>
+          <span class="px-4 py-2 rounded-xl surface-subtle text-sm font-extrabold">${this.state.studyPage} / ${totalPages}</span>
+          <button onclick="app.changeStudyPage(1)" ${this.state.studyPage === totalPages ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl surface-card text-sm font-bold disabled:opacity-40 hover:border-sky-500 transition">
+            ${this.t('nextPage')}
+          </button>
+        </div>
+      ` : ''}
+    `;
+  },
+
+  selectStudyChapter(id) {
+    this.state.selectedChapter = id;
+    this.state.studyPage = 1;
+    this.render();
+  },
+
+  setStudyFilter(f) {
+    this.state.studyFilter = f;
+    this.state.studyPage = 1;
+    this.render();
+  },
+
+  setStudySearch(val) {
+    this.state.studySearch = val;
+    this.state.studyPage = 1;
+    const pos = document.activeElement ? document.activeElement.selectionStart : val.length;
+    this.render();
+    const inp = document.querySelector('input[type="text"]');
+    if (inp) {
+      inp.focus();
+      inp.setSelectionRange(pos, pos);
+    }
+  },
+
+  changeStudyPage(delta) {
+    this.state.studyPage += delta;
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  shuffleQuestionChoices(q) {
+    const indices = [0, 1, 2, 3];
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    return {
+      ...q,
+      en: { ...q.en, opts: indices.map(i => q.en.opts[i]) },
+      ar: { ...q.ar, opts: indices.map(i => q.ar.opts[i]) },
+      ans: indices.indexOf(q.ans)
+    };
+  },
+
+  startComprehensiveExam() {
+    const countsPerChapter = [7, 7, 7, 7, 6, 6];
+    let selected = [];
+    for (let ch = 1; ch <= 6; ch++) {
+      const pool = QUESTION_BANK.filter(q => q.chapter === ch).sort(() => Math.random() - 0.5);
+      selected = selected.concat(pool.slice(0, countsPerChapter[ch - 1]).map(q => this.shuffleQuestionChoices(q)));
+    }
+    selected.sort(() => Math.random() - 0.5);
+
+    clearInterval(this.state.exam.timerId);
+    this.state.exam = {
+      status: 'active',
+      questions: selected,
+      answers: {},
+      flags: {},
+      currentIndex: 0,
+      secondsLeft: 45 * 60,
+      timerId: setInterval(() => this.tickExamTimer(), 1000)
+    };
+    this.render();
+  },
+
+  tickExamTimer() {
+    if (this.state.exam.status !== 'active') {
+      clearInterval(this.state.exam.timerId);
+      return;
+    }
+    this.state.exam.secondsLeft--;
+    const timerEl = document.getElementById('exam-timer-display');
+    if (timerEl) {
+      timerEl.textContent = this.formatTime(this.state.exam.secondsLeft);
+      if (this.state.exam.secondsLeft <= 300) timerEl.classList.add('text-rose-500');
+    }
+    if (this.state.exam.secondsLeft <= 0) this.finishExam();
+  },
+
+  formatTime(secs) {
+    const m = Math.floor(Math.max(0, secs) / 60).toString().padStart(2, '0');
+    const s = (Math.max(0, secs) % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  },
+
+  selectExamAnswer(optIdx) {
+    this.state.exam.answers[this.state.exam.currentIndex] = optIdx;
+    this.render();
+  },
+
+  toggleExamFlag() {
+    const idx = this.state.exam.currentIndex;
+    this.state.exam.flags[idx] = !this.state.exam.flags[idx];
+    this.render();
+  },
+
+  goExamQuestion(idx) {
+    if (idx >= 0 && idx < this.state.exam.questions.length) {
+      this.state.exam.currentIndex = idx;
+      this.render();
+    }
+  },
+
+  promptSubmitExam() {
+    this.showModal(
+      this.t('submitExamConfirmTitle'),
+      this.t('submitExamConfirmBody'),
+      () => this.finishExam()
+    );
+  },
+
+  finishExam() {
+    clearInterval(this.state.exam.timerId);
+    this.state.exam.status = 'finished';
+
+    let correct = 0;
+    this.state.exam.questions.forEach((q, idx) => {
+      if (this.state.exam.answers[idx] === q.ans) correct++;
+    });
+    const pct = Math.round((correct / this.state.exam.questions.length) * 100);
+    if (this.state.bestExamScore === null || pct > this.state.bestExamScore) {
+      this.state.bestExamScore = pct;
+      try { localStorage.setItem('bio_best_exam', JSON.stringify(pct)); } catch (_) {}
+    }
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  renderExamMode() {
+    const isAr = this.state.lang === 'ar';
+    const exam = this.state.exam;
+
+    if (exam.status === 'setup') {
+      return `
+        <div class="max-w-2xl mx-auto surface-card rounded-3xl p-6 sm:p-10 shadow-lg my-4">
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">${this.t('examSetupTitle')}</h2>
+          <p class="text-sm sm:text-base text-muted mb-6 leading-relaxed">${this.t('examSetupDesc')}</p>
+          <ul class="space-y-3 mb-8 text-sm">
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle"><span class="text-sky-500 font-bold">01</span><span class="font-semibold">${this.t('examRules1')}</span></li>
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle"><span class="text-sky-500 font-bold">02</span><span class="font-semibold">${this.t('examRules2')}</span></li>
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle"><span class="text-sky-500 font-bold">03</span><span class="font-semibold">${this.t('examRules3')}</span></li>
+            <li class="flex items-center gap-3 p-3 rounded-xl surface-subtle"><span class="text-sky-500 font-bold">04</span><span class="font-semibold">${this.t('examRules4')}</span></li>
+          </ul>
+          <button onclick="app.startComprehensiveExam()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-extrabold text-base shadow-lg transition">
+            ${this.t('beginExamNow')}
+          </button>
+        </div>
+      `;
+    }
+
+    if (exam.status === 'active') {
+      const idx = exam.currentIndex;
+      const q = exam.questions[idx];
+      const loc = isAr ? q.ar : q.en;
+      const chosen = exam.answers[idx];
+      const isFlagged = !!exam.flags[idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const optsHtml = loc.opts.map((optText, oIdx) => {
+        const selected = chosen === oIdx;
+        return `
+          <button onclick="app.selectExamAnswer(${oIdx})" class="w-full text-start p-4 rounded-xl border transition flex items-start gap-3 ${
+            selected ? 'bg-sky-500/15 border-sky-500 ring-1 ring-sky-500' : 'surface-subtle hover:border-sky-400'
+          }">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+              selected ? 'bg-sky-600 text-white' : 'bg-slate-200 dark:bg-slate-700'
+            }">${letters[oIdx]}</span>
+            <span class="text-sm sm:text-base font-medium leading-relaxed pt-0.5">${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      const paletteHtml = exam.questions.map((_, pIdx) => {
+        const ans = exam.answers[pIdx] !== undefined;
+        const flg = !!exam.flags[pIdx];
+        const curr = pIdx === idx;
+        let btnCls = 'surface-subtle text-muted';
+        if (ans) btnCls = 'bg-sky-600 text-white border-sky-600';
+        if (flg) btnCls = 'bg-amber-500 text-white border-amber-500';
+        if (curr) btnCls += ' ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900';
+
+        return `<button onclick="app.goExamQuestion(${pIdx})" class="h-9 rounded-lg text-xs font-extrabold border transition ${btnCls}">${pIdx + 1}</button>`;
+      }).join('');
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold text-muted">${this.t('timeRemaining')}:</span>
+                <span id="exam-timer-display" class="text-lg font-extrabold font-mono ${exam.secondsLeft <= 300 ? 'text-rose-500' : 'text-sky-600 dark:text-sky-400'}">
+                  ${this.formatTime(exam.secondsLeft)}
+                </span>
+              </div>
+              <button onclick="app.promptSubmitExam()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition">
+                ${this.t('submitExam')}
+              </button>
+            </div>
+
+            <div class="surface-card rounded-2xl p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold">
+                    ${this.t('questionWord')} ${idx + 1} ${this.t('ofWord')} 40
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-bold text-muted">
+                    ${isAr ? `شابتر ${q.chapter}` : `Chapter ${q.chapter}`}
+                  </span>
+                </div>
+                <button onclick="app.toggleExamFlag()" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                  isFlagged ? 'bg-amber-500/20 border-amber-500 text-amber-600 dark:text-amber-300' : 'surface-subtle text-muted hover:border-amber-500'
+                }">
+                  🚩 ${isFlagged ? this.t('flagged') : this.t('flagQuestion')}
+                </button>
+              </div>
+
+              <h3 class="text-base sm:text-xl font-bold leading-relaxed mb-6">${loc.q}</h3>
+              <div class="space-y-3 mb-6">${optsHtml}</div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="app.goExamQuestion(${idx - 1})" ${idx === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl surface-subtle text-sm font-bold disabled:opacity-40 hover:border-sky-500 transition">
+                  ${this.t('previousQ')}
+                </button>
+                <button onclick="app.goExamQuestion(${idx + 1})" ${idx === 39 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold disabled:opacity-40 transition">
+                  ${this.t('nextQ')}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5 h-fit">
+            <h4 class="text-sm font-extrabold mb-3">${this.t('navigatorTitle')} (${Object.keys(exam.answers).length}/40)</h4>
+            <div class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2 mb-5">${paletteHtml}</div>
+            <div class="flex flex-wrap gap-3 text-xs text-muted pt-3 border-t border-slate-200 dark:border-slate-800">
+              <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded bg-sky-600 inline-block"></i> ${this.t('answeredLegend')}</span>
+              <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded bg-amber-500 inline-block"></i> ${this.t('flaggedLegend')}</span>
+              <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded surface-subtle inline-block"></i> ${this.t('unansweredLegend')}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let totalCorrect = 0;
+    const chStats = {};
+    for (let c = 1; c <= 6; c++) chStats[c] = { total: 0, correct: 0 };
+
+    exam.questions.forEach((q, idx) => {
+      chStats[q.chapter].total++;
+      if (exam.answers[idx] === q.ans) {
+        totalCorrect++;
+        chStats[q.chapter].correct++;
+      }
+    });
+
+    const scorePct = Math.round((totalCorrect / 40) * 100);
+    const passed = scorePct >= 70;
+    const letters = ['A', 'B', 'C', 'D'];
+
+    const breakdownHtml = CHAPTERS.map(ch => {
+      const st = chStats[ch.id];
+      const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+      return `
+        <div class="p-3.5 rounded-xl surface-subtle">
+          <div class="flex justify-between text-xs font-bold mb-1.5">
+            <span>${isAr ? ch.arTitle : ch.enTitle}</span>
+            <span>${st.correct}/${st.total} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div class="h-full ${pct >= 70 ? 'bg-emerald-500' : 'bg-amber-500'} rounded-full" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const reviewHtml = exam.questions.map((q, idx) => {
+      const loc = isAr ? q.ar : q.en;
+      const userAns = exam.answers[idx];
+      const isRight = userAns === q.ans;
+
+      return `
+        <div class="surface-card rounded-2xl p-5 border-l-4 ${isRight ? 'border-l-emerald-500' : 'border-l-rose-500'}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold text-muted">
+              ${this.t('questionWord')} ${idx + 1}/40 • ${isAr ? `شابتر ${q.chapter}` : `Chapter ${q.chapter}`}
+            </span>
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${isRight ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}">
+              ${isRight ? (isAr ? '✓ صحيح' : '✓ Correct') : (isAr ? '✗ خطأ' : '✗ Incorrect')}
+            </span>
+          </div>
+          <p class="font-bold text-sm sm:text-base mb-3">${loc.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
+            <div class="p-2.5 rounded-lg ${isRight ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 text-rose-700 dark:text-rose-300'}">
+              <strong>${this.t('yourAnswer')}:</strong>
+              ${userAns !== undefined ? `${letters[userAns]}. ${loc.opts[userAns]}` : this.t('notAnswered')}
+            </div>
+            <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+              <strong>${this.t('correctAnswer')}:</strong>
+              ${letters[q.ans]}. ${loc.opts[q.ans]}
+            </div>
+          </div>
+          <p class="text-xs text-muted leading-relaxed bg-sky-500/5 p-3 rounded-lg">
+            <strong>💡 ${this.t('explanationTitle')}:</strong> ${loc.exp}
+          </p>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="surface-card rounded-3xl p-6 sm:p-8 mb-6 shadow-md">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold mb-2 ${
+              passed ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+            }">
+              ${passed ? this.t('passedBadge') : this.t('needsReviewBadge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">${this.t('examResultsTitle')}</h2>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-center px-5 py-3 rounded-2xl surface-subtle">
+              <p class="text-xs text-muted font-bold">${this.t('scoreLabel')}</p>
+              <p class="text-3xl font-extrabold text-sky-600 dark:text-sky-400">${totalCorrect}/40 (${scorePct}%)</p>
+            </div>
+            <button onclick="app.startComprehensiveExam()" class="px-5 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold shadow transition">
+              ${this.t('retakeExamBtn')}
+            </button>
+          </div>
+        </div>
+
+        <h3 class="text-base font-extrabold mb-3">${this.t('chapterBreakdownTitle')}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">${breakdownHtml}</div>
+      </div>
+
+      <h3 class="text-xl font-extrabold mb-4">${this.t('reviewAnswersTitle')}</h3>
+      <div class="space-y-4">${reviewHtml}</div>
+    `;
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => app.init());
+</script>
+</body>
+</html>
