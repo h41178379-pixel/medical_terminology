@@ -29,9 +29,6 @@
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --border-color: #e2e8f0;
-      --accent-primary: #0284c7;
-      --accent-hover: #0369a1;
-      --accent-soft: #e0f2fe;
     }
 
     html.dark {
@@ -41,9 +38,6 @@
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --border-color: #334155;
-      --accent-primary: #38bdf8;
-      --accent-hover: #7dd3fc;
-      --accent-soft: rgba(56, 189, 248, 0.15);
     }
 
     body {
@@ -142,7 +136,6 @@
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-40 surface-card shadow-sm backdrop-blur-md bg-opacity-95">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <!-- Brand Logo -->
       <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('dashboard')">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -155,17 +148,14 @@
         </div>
       </div>
 
-      <!-- Center Nav Pills (Desktop) -->
       <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl surface-subtle">
         <button onclick="app.navigate('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navDashboard">Dashboard</button>
-        <button onclick="app.navigate('study')" id="nav-study" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navStudy">Chapter Study (1,050)</button>
+        <button onclick="app.navigate('study')" id="nav-study" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navStudy">Chapter Study</button>
         <button onclick="app.navigate('exam')" id="nav-exam" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="navExam">Comprehensive Exam (40 Q)</button>
       </nav>
 
-      <!-- Right Controls: Language & Dark/Light Mode -->
       <div class="flex items-center gap-2">
         <span id="active-code-pill" class="hidden xl:inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold"></span>
-        <!-- Bilingual Toggle -->
         <button onclick="app.toggleLanguage()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl surface-subtle hover:border-sky-500 text-xs sm:text-sm font-bold transition shadow-sm" title="Switch Language / تغيير اللغة">
           <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
@@ -173,7 +163,6 @@
           <span id="lang-label">العربية</span>
         </button>
 
-        <!-- Theme Toggle -->
         <button onclick="app.toggleTheme()" class="p-2.5 rounded-xl surface-subtle hover:border-sky-500 transition shadow-sm" aria-label="Toggle Theme">
           <svg id="icon-sun" class="w-5 h-5 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -185,20 +174,15 @@
       </div>
     </div>
 
-    <!-- Mobile Bottom-of-Header Nav Bar -->
     <div class="flex md:hidden border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 gap-1 justify-around bg-opacity-95">
       <button onclick="app.navigate('dashboard')" id="mnav-dashboard" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navDashboardShort">Dashboard</button>
-      <button onclick="app.navigate('study')" id="mnav-study" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navStudyShort">Chapters (1,050)</button>
-      <button onclick="app.navigate('exam')" id="mnav-exam" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navExamShort">Exam (40 Q)</button>
+      <button onclick="app.navigate('study')" id="mnav-study" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navStudyShort">Chapters</button>
+      <button onclick="app.navigate('exam')" id="mnav-exam" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition" data-i18n="navExamShort">40-Q Exam</button>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <!-- Dynamic Views Rendered Here -->
-  </main>
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
 
-  <!-- Custom Modal / Confirmation Dialog -->
   <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
     <div class="surface-card rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
       <h3 id="modal-title" class="text-lg font-extrabold mb-2">Confirm Action</h3>
@@ -210,32 +194,92 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold shadow-xl transition-opacity"></div>
 
 <script>
+// Firebase configuration preserved untouched
 const FIREBASE_DB_URL = "https://medical-terminology-29061-default-rtdb.europe-west1.firebasedatabase.app";
 const MAX_DEVICES_PER_CODE = 2;
+const QUESTIONS_PER_CHAPTER = 200;
+
+const CHAPTERS = [
+  {
+    id: 1,
+    code: "CH-01",
+    enTitle: "Chapter 1: Introduction to Medical Terminology",
+    arTitle: "الشابتر 1: مقدمة في المصطلحات الطبية",
+    enTopics: "Word roots, combining forms, prefixes, suffixes, and word-building rules",
+    arTopics: "الجذور الطبية، صيغ الجمع، السوابق، اللواحق، وقواعد بناء الكلمات الطبية"
+  },
+  {
+    id: 2,
+    code: "CH-02",
+    enTitle: "Chapter 2: Digestive System",
+    arTitle: "الشابتر 2: الجهاز الهضمي",
+    enTopics: "GI tract & accessory organs (mouth, esophagus, stomach, intestines, liver, gallbladder, pancreas)",
+    arTopics: "القناة الهضمية والملحقات (الفم، المريء، المعدة، الأمعاء، الكبد، المرارة، البنكرياس)"
+  },
+  {
+    id: 3,
+    code: "CH-03",
+    enTitle: "Chapter 3: Cardiovascular System (Roots & Prefixes)",
+    arTitle: "الشابتر 3: الجهاز القلبي الوعائي (الجذور والسوابق)",
+    enTopics: "cardi/o, arteri/o, ven/o, phleb/o, angi/o, aort/o, valv/o, atri/o, ventricul/o, brady-, tachy-, peri-, endo-",
+    arTopics: "جذور القلب والأوعية الدموية والغرف والصمامات والسوابق واللواحق الأساسية"
+  },
+  {
+    id: 4,
+    code: "CH-04",
+    enTitle: "Chapter 4: Cardiovascular System (Clinical & Pathology)",
+    arTitle: "الشابتر 4: الجهاز القلبي الوعائي (الحالات السريرية والأمراض)",
+    enTopics: "Myocardium, pericardium, endocardium, hypertension, ischemia, MI, arrhythmia, aneurysm, thrombosis, embolism",
+    arTopics: "عضلة القلب، التامور، الشغاف، ارتفاع الضغط، نقص التروية، احتشاء القلب، اضطراب النظم، الجلطات والانصمام"
+  },
+  {
+    id: 5,
+    code: "CH-05",
+    enTitle: "Chapter 5: The Blood",
+    arTitle: "الشابتر 5: الدم (The Blood)",
+    enTopics: "Plasma vs. formed elements, buffy coat, hematocrit, cyt/o, hemat/o, anemia, polycythemia, leukocytosis, hemostasis",
+    arTopics: "البلازما والعناصر المتشكلة، الطبقة العازلة، الهيماتوكريت، فقر الدم، كثرة الكريات، وإيقاف النزيف"
+  },
+  {
+    id: 6,
+    code: "CH-06",
+    enTitle: "Chapter 6: Lymphatic System & Immunology",
+    arTitle: "الشابتر 6: الجهاز اللمفاوي والمناعة",
+    enTopics: "Interstitial fluid, lymphoid organs, immun/o, lymph/o, lymphaden/o, splen/o, thym/o, immunity & disorders",
+    arTopics: "السائل الخلالي، الأعضاء اللمفاوية، الطحال، الغدة الزعترية، المناعة واضطراباتها"
+  },
+  {
+    id: 7,
+    code: "CH-07",
+    enTitle: "Chapter 7: The Urinary System",
+    arTitle: "الشابتر 7: الجهاز البولي",
+    enTopics: "Kidneys, ureters, bladder, urethra, EPO & calcitriol, nephr/o, ren/o, cyst/o, pyel/o, glomerul/o, lithotripsy",
+    arTopics: "الكلى، الحالبان، المثانة، الإحليل، الإريثروبويتين وفيتامين D، التهابات الكلية والمثانة، الحصوات والغسيل الكلوي"
+  }
+];
 
 const I18N = {
   en: {
     appTitle: "MedTerm Pro",
     appSubtitle: "Medical Terminology Interactive Question Bank",
     navDashboard: "Dashboard",
-    navStudy: "Chapter Study (1,050)",
+    navStudy: `Chapter Study (${CHAPTERS.length} Chapters)`,
     navExam: "Comprehensive Exam (40 Q)",
     navDashboardShort: "Dashboard",
     navStudyShort: "Chapters",
     navExamShort: "40-Q Exam",
-    heroTitle: "Master Medical Terminology Across All 7 Course Chapters",
-    heroDesc: "Complete bilingual question bank featuring 1,050 structured questions (150 per chapter) covering Intro, Digestive, Cardiovascular, Blood, Lymphatic & Immune, Urinary, and Nervous Systems.",
+    heroTitle: "Master Medical Terminology Across Core Body Systems",
+    heroDesc: `Complete bilingual question bank with ${QUESTIONS_PER_CHAPTER} questions per chapter (${CHAPTERS.length * QUESTIONS_PER_CHAPTER} total) across ${CHAPTERS.length} medical terminology chapters.`,
     startExamBtn: "Start 40-Question Exam",
     browseChaptersBtn: "Study by Chapter",
     totalQuestionsLabel: "Total Bank Questions",
     questionsAnsweredLabel: "Questions Practiced",
     overallAccuracyLabel: "Overall Accuracy",
     bestExamScoreLabel: "Best Exam Score",
-    chaptersOverviewTitle: "7 Medical Terminology Chapters (150 Questions Each)",
+    chaptersOverviewTitle: `Curriculum Chapters (${QUESTIONS_PER_CHAPTER} Q Each)`,
     resetProgressBtn: "Reset Study Progress",
     resetConfirmTitle: "Reset All Progress?",
     resetConfirmBody: "This will clear your answered questions, chapter mastery stats, and exam history. This cannot be undone.",
@@ -243,13 +287,12 @@ const I18N = {
     confirm: "Confirm",
     progressResetToast: "Study progress has been reset.",
     studyChapterTitle: "Chapter Study Mode",
-    selectChapterLabel: "Select Chapter:",
-    searchPlaceholder: "Search root, prefix, suffix, or clinical term (e.g., cardi/o, neur/o, nephr/o, -itis)...",
-    filterAll: "All (150)",
+    searchPlaceholder: "Search root, prefix, suffix, or clinical term (e.g., cardi/o, -itis, hematuria)...",
+    filterAll: "All Questions",
     filterUnanswered: "Unanswered",
     filterIncorrect: "Incorrect",
     filterMastered: "Correct",
-    filterCalc: "Word Building & Analysis",
+    filterCalc: "Clinical & Analysis",
     questionWord: "Question",
     ofWord: "of",
     explanationTitle: "Detailed Terminology Explanation",
@@ -257,15 +300,13 @@ const I18N = {
     prevPage: "Previous",
     showingRange: "Showing",
     examSetupTitle: "Comprehensive Medical Terminology Exam",
-    examSetupDesc: "Simulates a final exam with 40 balanced questions randomly drawn across all 7 chapters.",
+    examSetupDesc: "Simulates a comprehensive exam with 40 questions drawn across all 7 chapters.",
     examRules1: "40 Multiple-Choice Questions (Balanced across Chapters 1–7)",
     examRules2: "45-Minute Countdown Timer with Auto-Submit",
-    examRules3: "Question Navigator Palette & Flag-for-Review",
-    examRules4: "Instant Bilingual Switching During Exam & Detailed Chapter Breakdown",
+    examRules3: "Question Navigator & Instant Bilingual Switching",
+    examRules4: "Detailed Chapter Breakdown & Answer Review After Submission",
     beginExamNow: "Begin 40-Question Exam Now",
     timeRemaining: "Time Remaining",
-    flagQuestion: "Flag for Review",
-    flagged: "Flagged",
     submitExam: "Submit Exam",
     submitExamConfirmTitle: "Submit Comprehensive Exam?",
     submitExamConfirmBody: "Are you sure you want to submit your exam now? Unanswered questions will be marked incorrect.",
@@ -275,20 +316,16 @@ const I18N = {
     needsReviewBadge: "NEEDS REVIEW — Keep Practicing",
     chapterBreakdownTitle: "Performance Breakdown by Chapter",
     retakeExamBtn: "Take New 40-Question Exam",
-    reviewAnswersTitle: "Full Answer & Explanation Review",
+    reviewAnswersTitle: "Answer & Explanation Review",
     yourAnswer: "Your Answer",
     correctAnswer: "Correct Answer",
     notAnswered: "Not Answered",
     previousQ: "Previous",
     nextQ: "Next",
-    navigatorTitle: "Question Navigator",
-    answeredLegend: "Answered",
-    flaggedLegend: "Flagged",
-    unansweredLegend: "Unanswered",
-    noMatchingQuestions: "No questions match your current filter or search query.",
+    noMatchingQuestions: "No questions match your current filter or search query in this chapter.",
     gateTitle: "Platform Access Activation",
     gateDesc: "Enter your access code to enter. Up to 2 devices are allowed per code and your device is saved automatically.",
-    gatePlaceholder: "e.g., ABM-002",
+    gatePlaceholder: "e.g., ABM-232",
     gateBtn: "Activate & Enter",
     gateChecking: "Verifying code...",
     gateNote: "This device is automatically linked upon successful activation.",
@@ -299,22 +336,22 @@ const I18N = {
   },
   ar: {
     appTitle: "المصطلحات الطبية برو",
-    appSubtitle: "بنك أسئلة المصطلحات الطبية التفاعلي الشامل",
+    appSubtitle: "بنك أسئلة المصطلحات الطبية التفاعلي",
     navDashboard: "الرئيسية والإحصائيات",
-    navStudy: "دراسة الشباتر (1,050)",
+    navStudy: `دراسة الشباتر (${CHAPTERS.length} شباتر)`,
     navExam: "الاختبار الشامل (40 سؤال)",
     navDashboardShort: "الرئيسية",
     navStudyShort: "الشباتر",
     navExamShort: "الاختبار الشامل",
-    heroTitle: "أتقن المصطلحات الطبية عبر جميع شباتر المادة السبعة",
-    heroDesc: "بنك أسئلة تفاعلي ثنائي اللغة يضم 1,050 سؤالاً (150 سؤالاً لكل شابتر) يغطي المقدمة، الهضمي، القلبي الوعائي، الدم، اللمفاوي والمناعة، البولي، والجهاز العصبي.",
+    heroTitle: "أتقن المصطلحات الطبية عبر الأنظمة الحيوية للجسم",
+    heroDesc: `بنك أسئلة تفاعلي ثنائي اللغة يضم ${QUESTIONS_PER_CHAPTER} سؤالاً لكل شابتر (${CHAPTERS.length * QUESTIONS_PER_CHAPTER} سؤالاً إجمالياً) موزعة على ${CHAPTERS.length} شباتر.`,
     startExamBtn: "ابدأ الاختبار الشامل (40 سؤال)",
     browseChaptersBtn: "دراسة الشباتر",
     totalQuestionsLabel: "إجمالي أسئلة البنك",
     questionsAnsweredLabel: "الأسئلة المحلولة",
     overallAccuracyLabel: "نسبة الدقة العامة",
     bestExamScoreLabel: "أعلى نتيجة اختبار",
-    chaptersOverviewTitle: "محتوى المنهج: 7 شباتر كاملة (150 سؤال لكل شابتر)",
+    chaptersOverviewTitle: `محتوى المنهج (${QUESTIONS_PER_CHAPTER} سؤال لكل شابتر)`,
     resetProgressBtn: "إعادة ضبط التقدم",
     resetConfirmTitle: "إعادة ضبط جميع الإحصائيات؟",
     resetConfirmBody: "سيؤدي هذا إلى مسح جميع إجاباتك السابقة ونسب الإتقان وسجل الاختبارات. لا يمكن التراجع عن هذا الإجراء.",
@@ -322,13 +359,12 @@ const I18N = {
     confirm: "تأكيد",
     progressResetToast: "تمت إعادة ضبط التقدم الدراسي بنجاح.",
     studyChapterTitle: "وضع دراسة الشباتر",
-    selectChapterLabel: "اختر الشابتر:",
-    searchPlaceholder: "ابحث عن جذر أو سابقة أو لاحقة أو مصطلح طبي (مثل: cardi/o، neur/o، nephr/o، -itis)...",
-    filterAll: "الكل (150)",
+    searchPlaceholder: "ابحث عن جذر أو سابقة أو لاحقة أو مصطلح طبي (مثل: cardi/o، -itis، hematuria)...",
+    filterAll: "الكل",
     filterUnanswered: "غير محلولة",
     filterIncorrect: "إجابات خاطئة",
     filterMastered: "إجابات صحيحة",
-    filterCalc: "بناء وتحليل المصطلحات",
+    filterCalc: "سريرية وتحليلية",
     questionWord: "سؤال",
     ofWord: "من",
     explanationTitle: "الشرح العلمي المفصل",
@@ -337,14 +373,12 @@ const I18N = {
     showingRange: "عرض",
     examSetupTitle: "الاختبار الشامل في المصطلحات الطبية",
     examSetupDesc: "يحاكي الاختبار النهائي من خلال سحب 40 سؤالاً متوازناً عشوائياً من جميع الشباتر السبعة.",
-    examRules1: "40 سؤال اختيار من متعدد (موزعة بالتساوي على الشباتر 1 إلى 7)",
+    examRules1: "40 سؤال اختيار من متعدد (موزعة على الشباتر 1 إلى 7)",
     examRules2: "مؤقت تنازلي لمدة 45 دقيقة مع تسليم تلقائي عند انتهاء الوقت",
-    examRules3: "لوحة تنقل سريعة بين الأسئلة مع إمكانية وضع علامة للمراجعة",
-    examRules4: "ترجمة فورية أثناء الاختبار وتحليل مفصل للنتيجة لكل شابتر",
+    examRules3: "لوحة تنقل بين الأسئلة وترجمة فورية أثناء الاختبار",
+    examRules4: "تحليل مفصل للنتيجة حسب كل شابتر ومراجعة الإجابات بعد التسليم",
     beginExamNow: "ابدأ الاختبار الشامل الآن",
     timeRemaining: "الوقت المتبقي",
-    flagQuestion: "وضع علامة للمراجعة",
-    flagged: "معلّم للمراجعة",
     submitExam: "تسليم الاختبار",
     submitExamConfirmTitle: "تسليم الاختبار الشامل؟",
     submitExamConfirmBody: "هل أنت متأكد من رغبتك في تسليم الاختبار الآن؟ الأسئلة غير المجابة ستُحتسب خاطئة.",
@@ -354,20 +388,16 @@ const I18N = {
     needsReviewBadge: "يحتاج مراجعة — واصل التدريب",
     chapterBreakdownTitle: "تحليل الأداء حسب كل شابتر",
     retakeExamBtn: "بدء اختبار شامل جديد (40 سؤال)",
-    reviewAnswersTitle: "مراجعة جميع الأسئلة والإجابات النموذجية",
+    reviewAnswersTitle: "مراجعة الإجابات والشروحات",
     yourAnswer: "إجابتك",
     correctAnswer: "الإجابة الصحيحة",
     notAnswered: "لم يتم الإجابة",
     previousQ: "السابق",
     nextQ: "التالي",
-    navigatorTitle: "خريطة الأسئلة",
-    answeredLegend: "مجاب",
-    flaggedLegend: "للمراجعة",
-    unansweredLegend: "غير مجاب",
-    noMatchingQuestions: "لا توجد أسئلة تطابق معايير البحث أو التصفية الحالية.",
+    noMatchingQuestions: "لا توجد أسئلة تطابق معايير البحث أو التصفية الحالية في هذا الشابتر.",
     gateTitle: "تفعيل الدخول للمنصة",
     gateDesc: "أدخل رمز الاشتراك الخاص بك للدخول. يُسمح بتفعيل الرمز على جهازين كحد أقصى ويتم حفظ الجهاز تلقائياً.",
-    gatePlaceholder: "مثال: ABM-002",
+    gatePlaceholder: "مثال: ABM-232",
     gateBtn: "تفعيل والدخول للمنصة",
     gateChecking: "جاري التحقق من الرمز...",
     gateNote: "يتم ربط هذا الجهاز تلقائياً عند التفعيل الناجح.",
@@ -378,1365 +408,973 @@ const I18N = {
   }
 };
 
-const CHAPTERS = [
-  {
-    id: 1,
-    enTitle: "Chapter 1: Introduction to Medical Terminology",
-    arTitle: "الشابتر 1: مقدمة في المصطلحات الطبية",
-    enTopics: "Word roots, combining forms, prefixes, suffixes, and the 3 word-building rules",
-    arTopics: "الجذور الطبية، صيغ الجمع، السوابق، اللواحق، وقواعد بناء الكلمات الطبية الثلاث",
-    color: "sky"
+// Domain-specific pools per chapter used to generate 200 distinct questions per chapter (1,400 total)
+const CHAPTER_POOLS = {
+  1: {
+    terms: [
+      { term: "cardi/o", enMean: "heart", arMean: "القلب", cat: "combining form" },
+      { term: "hepat/o", enMean: "liver", arMean: "الكبد", cat: "combining form" },
+      { term: "nephr/o", enMean: "kidney", arMean: "الكلية", cat: "combining form" },
+      { term: "gastr/o", enMean: "stomach", arMean: "المعدة", cat: "combining form" },
+      { term: "neur/o", enMean: "nerve", arMean: "العصب", cat: "combining form" },
+      { term: "hemat/o", enMean: "blood", arMean: "الدم", cat: "combining form" },
+      { term: "hyper-", enMean: "excessive / above normal", arMean: "مرتفع / زائد عن الطبيعي", cat: "prefix" },
+      { term: "hypo-", enMean: "deficient / below normal", arMean: "منخفض / أقل من الطبيعي", cat: "prefix" },
+      { term: "dys-", enMean: "painful / difficult / abnormal", arMean: "مؤلم / صعب / غير طبيعي", cat: "prefix" },
+      { term: "sub-", enMean: "under / below", arMean: "تحت / أسفل", cat: "prefix" },
+      { term: "-itis", enMean: "inflammation", arMean: "التهاب", cat: "suffix" },
+      { term: "-ectomy", enMean: "surgical removal / excision", arMean: "استئصال جراحي", cat: "suffix" },
+      { term: "-ectomy / -otomy", enMean: "incision into", arMean: "شق جراحي", cat: "suffix" },
+      { term: "-algia", enMean: "pain", arMean: "ألم", cat: "suffix" },
+      { term: "-megaly", enMean: "enlargement", arMean: "تضخم", cat: "suffix" },
+      { term: "-scopy", enMean: "visual examination", arMean: "فحص منظاري / بصري", cat: "suffix" }
+    ]
   },
-  {
-    id: 2,
-    enTitle: "Chapter 2: Digestive System",
-    arTitle: "الشابتر 2: الجهاز الهضمي",
-    enTopics: "GI organs (mouth, esophagus, stomach, intestines, liver, gallbladder, pancreas), roots, prefixes, suffixes",
-    arTopics: "أعضاء الجهاز الهضمي (الفم، المريء، المعدة، الأمعاء، الكبد، المرارة، البنكرياس)، الجذور واللواحق",
-    color: "indigo"
+  2: {
+    terms: [
+      { term: "gastr/o", enMean: "stomach", arMean: "المعدة", cat: "GI organ" },
+      { term: "esophag/o", enMean: "esophagus", arMean: "المريء", cat: "GI organ" },
+      { term: "enter/o", enMean: "small intestine", arMean: "الأمعاء الدقيقة", cat: "GI organ" },
+      { term: "col/o", enMean: "colon / large intestine", arMean: "القولون / الأمعاء الغليظة", cat: "GI organ" },
+      { term: "hepat/o", enMean: "liver", arMean: "الكبد", cat: "accessory organ" },
+      { term: "cholecyst/o", enMean: "gallbladder", arMean: "المرارة", cat: "accessory organ" },
+      { term: "pancreat/o", enMean: "pancreas", arMean: "البنكرياس", cat: "accessory organ" },
+      { term: "cheil/o", enMean: "lip", arMean: "الشفة", cat: "oral structure" },
+      { term: "gingiv/o", enMean: "gums", arMean: "اللثة", cat: "oral structure" },
+      { term: "gloss/o", enMean: "tongue", arMean: "اللسان", cat: "oral structure" },
+      { term: "dysphagia", enMean: "difficulty swallowing", arMean: "صعوبة البلع", cat: "clinical condition" },
+      { term: "hepatomegaly", enMean: "enlargement of the liver", arMean: "تضخم الكبد", cat: "clinical condition" },
+      { term: "cholecystectomy", enMean: "surgical removal of the gallbladder", arMean: "استئصال المرارة جراحياً", cat: "procedure" },
+      { term: "colostomy", enMean: "creation of an opening into the colon", arMean: "تفميم القولون", cat: "procedure" },
+      { term: "peristalsis", enMean: "involuntary wavelike muscle contraction moving food", arMean: "الحركة الدودية لدفع الطعام", cat: "physiology" },
+      { term: "emesis", enMean: "vomiting", arMean: "التقيؤ", cat: "clinical condition" }
+    ]
   },
-  {
-    id: 3,
-    enTitle: "Chapter 3: Cardiovascular System",
-    arTitle: "الشابتر 3: الجهاز القلبي الوعائي",
-    enTopics: "cardi/o, arteri/o, ven/o, phleb/o, angi/o, aort/o, valv/o, myocardium, pericardium, hypertension, ischemia, MI, arrhythmia",
-    arTopics: "جذور القلب والأوعية والصمامات، طبقات القلب، ارتفاع الضغط، نقص التروية، الاحتشاء، والجلطات",
-    color: "emerald"
+  3: {
+    terms: [
+      { term: "cardi/o", enMean: "heart", arMean: "القلب", cat: "root" },
+      { term: "arteri/o", enMean: "artery", arMean: "الشريان", cat: "root" },
+      { term: "ven/o", enMean: "vein", arMean: "الوريد", cat: "root" },
+      { term: "phleb/o", enMean: "vein", arMean: "الوريد", cat: "root" },
+      { term: "angi/o", enMean: "blood or lymph vessel", arMean: "وعاء دموي أو لمفاوي", cat: "root" },
+      { term: "aort/o", enMean: "aorta", arMean: "الشريان الأبهر (الأورطي)", cat: "root" },
+      { term: "valv/o", enMean: "valve", arMean: "الصمام", cat: "root" },
+      { term: "atri/o", enMean: "atrium", arMean: "الأذين", cat: "chamber" },
+      { term: "ventricul/o", enMean: "ventricle", arMean: "البطين", cat: "chamber" },
+      { term: "brady-", enMean: "slow", arMean: "بطيء", cat: "prefix" },
+      { term: "tachy-", enMean: "fast / rapid", arMean: "سريع", cat: "prefix" },
+      { term: "peri-", enMean: "surrounding / around", arMean: "حول / محيطي", cat: "prefix" },
+      { term: "endo-", enMean: "within / inner", arMean: "داخلي / داخل", cat: "prefix" },
+      { term: "-stenosis", enMean: "narrowing / stricture", arMean: "تضيق", cat: "suffix" },
+      { term: "-megaly", enMean: "enlargement", arMean: "تضخم", cat: "suffix" },
+      { term: "capillar/o", enMean: "capillary", arMean: "الشعيرة الدموية", cat: "root" }
+    ]
   },
-  {
-    id: 4,
-    enTitle: "Chapter 4: The Blood",
-    arTitle: "الشابتر 4: الدم (The Blood)",
-    enTopics: "Plasma, RBCs, WBCs, platelets, cyt/o, hemat/o, thromb/o, anemia, polycythemia, leukocytosis, thrombocytopenia, hemostasis",
-    arTopics: "البلازما، كريات الدم الحمراء والبيضاء، الصفائح الدموية، فقر الدم، كثرة الكريات، النقص، وإيقاف النزيف",
-    color: "rose"
+  4: {
+    terms: [
+      { term: "Myocardium", enMean: "muscular middle layer of the heart wall", arMean: "الطبقة العضلية الوسطى لجدار القلب", cat: "anatomy" },
+      { term: "Pericardium", enMean: "protective sac enclosing the heart", arMean: "الغشاء التاموري المحيط بالقلب", cat: "anatomy" },
+      { term: "Endocardium", enMean: "inner lining of the heart chambers and valves", arMean: "البطانة الداخلية لحجرات وصمامات القلب", cat: "anatomy" },
+      { term: "Hypertension", enMean: "persistently elevated arterial blood pressure", arMean: "ارتفاع ضغط الدم الشرياني", cat: "pathology" },
+      { term: "Ischemia", enMean: "deficiency of blood supply to a tissue", arMean: "نقص التروية الدموية للأنسجة", cat: "pathology" },
+      { term: "Myocardial infarction", enMean: "heart muscle necrosis due to prolonged ischemia", arMean: "احتشاء عضلة القلب", cat: "pathology" },
+      { term: "Arrhythmia", enMean: "irregularity or loss of normal heart rhythm", arMean: "اضطراب نظم القلب", cat: "pathology" },
+      { term: "Aneurysm", enMean: "localized abnormal dilation of a blood vessel wall", arMean: "تمدد الأوعية الدموية الموضعي", cat: "pathology" },
+      { term: "Thrombosis", enMean: "formation of a blood clot (thrombus) in a vessel", arMean: "تكون خثرة دموية داخل وعاء", cat: "pathology" },
+      { term: "Embolism", enMean: "obstruction of a vessel by a traveling embolus", arMean: "انسداد وعائي بسبب صمة متحركة", cat: "pathology" },
+      { term: "Atherosclerosis", enMean: "plaque buildup inside arterial walls", arMean: "تصلب الشرايين العصيدي", cat: "pathology" },
+      { term: "Angina pectoris", enMean: "chest pain caused by reduced myocardial oxygen", arMean: "الذبحة الصدرية", cat: "pathology" },
+      { term: "Endocarditis", enMean: "inflammation of the inner lining of the heart", arMean: "التهاب شغاف القلب", cat: "pathology" },
+      { term: "Pericarditis", enMean: "inflammation of the sac surrounding the heart", arMean: "التهاب التامور", cat: "pathology" },
+      { term: "Hypotension", enMean: "abnormally low blood pressure", arMean: "انخفاض ضغط الدم", cat: "pathology" },
+      { term: "Arteriosclerosis", enMean: "hardening and thickening of arterial walls", arMean: "تصلب الشرايين", cat: "pathology" }
+    ]
   },
-  {
-    id: 5,
-    enTitle: "Chapter 5: The Lymphatic System and Immunology",
-    arTitle: "الشابتر 5: الجهاز اللمفاوي والمناعة",
-    enTopics: "Interstitial fluid, dietary lipids, primary/secondary lymphoid organs, immun/o, lymph/o, lymphaden/o, splen/o, thym/o, autoimmunity",
-    arTopics: "السائل الخلالي، الدهون الغذائية، الأعضاء اللمفاوية الأولية والثانوية، الطحال، الغدة الزعترية، والمناعة الذاتية",
-    color: "violet"
+  5: {
+    terms: [
+      { term: "Plasma", enMean: "liquid portion of blood without cells", arMean: "الجزء السائل من الدم بدون خلايا", cat: "blood component" },
+      { term: "Buffy coat", enMean: "thin layer of leukocytes and platelets after centrifugation", arMean: "طبقة الكريات البيضاء والصفائح بعد الطرد المركزي", cat: "blood component" },
+      { term: "Hematocrit", enMean: "percentage of blood volume occupied by red blood cells", arMean: "نسبة حجم كريات الدم الحمراء في الدم", cat: "hematology" },
+      { term: "Erythrocytes", enMean: "red blood cells that transport oxygen", arMean: "كريات الدم الحمراء الناقلة للأكسجين", cat: "formed element" },
+      { term: "Leukocytes", enMean: "white blood cells involved in immune defense", arMean: "كريات الدم البيضاء المسؤولة عن المناعة", cat: "formed element" },
+      { term: "Thrombocytes", enMean: "platelets essential for blood clotting", arMean: "الصفائح الدموية المسؤولة عن التخثر", cat: "formed element" },
+      { term: "Anemia", enMean: "deficiency of red blood cells or hemoglobin", arMean: "فقر الدم", cat: "disorder" },
+      { term: "Polycythemia", enMean: "excessive increase in red blood cell count", arMean: "كثرة كريات الدم الحمراء", cat: "disorder" },
+      { term: "Leukocytosis", enMean: "elevated white blood cell count", arMean: "كثرة الكريات البيضاء", cat: "disorder" },
+      { term: "Leukopenia", enMean: "abnormally low white blood cell count", arMean: "نقص الكريات البيضاء", cat: "disorder" },
+      { term: "Thrombocytopenia", enMean: "abnormally low platelet count", arMean: "نقص الصفائح الدموية", cat: "disorder" },
+      { term: "Hemostasis", enMean: "arrest or stopping of bleeding", arMean: "إيقاف النزيف / المرقاة", cat: "physiology" },
+      { term: "Hemoglobin", enMean: "iron-containing oxygen-carrying protein in RBCs", arMean: "الهيموجلوبين الناقل للأكسجين", cat: "protein" },
+      { term: "Coagulation", enMean: "blood clotting process", arMean: "تخثر الدم", cat: "physiology" },
+      { term: "cyt/o", enMean: "cell", arMean: "خلية", cat: "combining form" },
+      { term: "hemat/o", enMean: "blood", arMean: "الدم", cat: "combining form" }
+    ]
   },
-  {
-    id: 6,
-    enTitle: "Chapter 6: The Urinary System",
-    arTitle: "الشابتر 6: الجهاز البولي",
-    enTopics: "Kidneys, ureters, bladder, urethra, EPO & calcitriol, nephr/o, ren/o, cyst/o, pyel/o, glomerul/o, lith/o, dialysis, lithotripsy",
-    arTopics: "الكلى، الحالبان، المثانة، الإحليل، الإريثروبويتين وفيتامين D، التهابات الكلية والمثانة، الحصوات والغسيل الكلوي",
-    color: "cyan"
+  6: {
+    terms: [
+      { term: "Interstitial fluid", enMean: "fluid occupying spaces between tissue cells", arMean: "السائل الخلالي بين خلايا الأنسجة", cat: "fluid" },
+      { term: "Lymph", enMean: "clear fluid transported through lymphatic vessels", arMean: "السائل اللمفاوي داخل الأوعية اللمفاوية", cat: "fluid" },
+      { term: "Lymph nodes", enMean: "small bean-shaped organs that filter lymph", arMean: "العقد اللمفاوية التي ترشح اللمف", cat: "lymphoid organ" },
+      { term: "Spleen", enMean: "largest lymphoid organ filtering blood and recycling RBCs", arMean: "الطحال أكبر عضو لمفاوي يرشح الدم", cat: "lymphoid organ" },
+      { term: "Thymus", enMean: "organ where T lymphocytes mature", arMean: "الغدة الزعترية لنضج الخلايا التائية", cat: "lymphoid organ" },
+      { term: "immun/o", enMean: "immune / immunity / protection", arMean: "المناعة / الحماية", cat: "combining form" },
+      { term: "lymph/o", enMean: "lymph / lymphatic system", arMean: "اللمف / الجهاز اللمفاوي", cat: "combining form" },
+      { term: "lymphaden/o", enMean: "lymph node / gland", arMean: "العقدة اللمفاوية", cat: "combining form" },
+      { term: "splen/o", enMean: "spleen", arMean: "الطحال", cat: "combining form" },
+      { term: "thym/o", enMean: "thymus gland", arMean: "الغدة الزعترية", cat: "combining form" },
+      { term: "Lymphadenopathy", enMean: "disease or swelling of lymph nodes", arMean: "اعتلال أو تضخم العقد اللمفاوية", cat: "disorder" },
+      { term: "Splenomegaly", enMean: "enlargement of the spleen", arMean: "تضخم الطحال", cat: "disorder" },
+      { term: "Splenectomy", enMean: "surgical removal of the spleen", arMean: "استئصال الطحال جراحياً", cat: "procedure" },
+      { term: "Autoimmune", enMean: "immune response against the body's own tissues", arMean: "استجابة مناعية ضد أنسجة الجسم", cat: "immunity" },
+      { term: "Immunodeficiency", enMean: "weakened or absent immune response", arMean: "نقص أو ضعف المناعة", cat: "disorder" },
+      { term: "Tonsils", enMean: "lymphoid tissues in the pharynx defending against pathogens", arMean: "اللوزتان كأنسجة لمفاوية دفاعية", cat: "lymphoid organ" }
+    ]
   },
-  {
-    id: 7,
-    enTitle: "Chapter 7: The Nervous System",
-    arTitle: "الشابتر 7: الجهاز العصبي",
-    enTopics: "CNS & PNS, neurons & glial cells, neur/o, encephal/o, cerebr/o, cerebell/o, crani/o, myel/o, mening/o, psych/o, hemiplegia, quadriplegia",
-    arTopics: "الجهاز العصبي المركزي والطرفي، الخلايا العصبية والدبقية، الدماغ، المخيخ، السحايا، الشلل النصفي والرباعي",
-    color: "amber"
+  7: {
+    terms: [
+      { term: "Kidneys", enMean: "paired organs that filter blood and produce urine", arMean: "الكليتان لترشيح الدم وإنتاج البول", cat: "organ" },
+      { term: "Ureters", enMean: "tubes carrying urine from kidneys to urinary bladder", arMean: "الحالبان لنقل البول من الكلية للمثانة", cat: "organ" },
+      { term: "Urinary bladder", enMean: "muscular reservoir storing urine before voiding", arMean: "المثانة البولية لتخزين البول", cat: "organ" },
+      { term: "Urethra", enMean: "duct conveying urine from bladder to outside", arMean: "الإحليل لإخراج البول خارج الجسم", cat: "organ" },
+      { term: "Erythropoietin (EPO)", enMean: "renal hormone stimulating red blood cell production", arMean: "هرمون كلوي يحفز إنتاج كريات الدم الحمراء", cat: "hormone" },
+      { term: "Calcitriol", enMean: "active form of vitamin D regulating calcium balance", arMean: "الصورة النشطة لفيتامين D لتنظيم الكالسيوم", cat: "hormone" },
+      { term: "nephr/o", enMean: "kidney", arMean: "الكلية", cat: "combining form" },
+      { term: "ren/o", enMean: "kidney", arMean: "الكلية", cat: "combining form" },
+      { term: "cyst/o", enMean: "urinary bladder or sac", arMean: "المثانة البولية", cat: "combining form" },
+      { term: "pyel/o", enMean: "renal pelvis", arMean: "حوض الكلية", cat: "combining form" },
+      { term: "glomerul/o", enMean: "glomerulus (capillary tuft in nephron)", arMean: "الكبيبة الكلوية", cat: "combining form" },
+      { term: "Lithotripsy", enMean: "crushing of stones (calculi) using shock waves", arMean: "تفتيت الحصوات بالموجات الصادمة", cat: "procedure" },
+      { term: "Hemodialysis", enMean: "filtering wastes from blood using an artificial kidney machine", arMean: "الغسيل الكلوي الدموي", cat: "procedure" },
+      { term: "Nephritis", enMean: "inflammation of the kidney", arMean: "التهاب الكلية", cat: "pathology" },
+      { term: "Cystitis", enMean: "inflammation of the urinary bladder", arMean: "التهاب المثانة", cat: "pathology" },
+      { term: "Hematuria", enMean: "presence of blood in the urine", arMean: "بيلة دموية (وجود دم في البول)", cat: "pathology" }
+    ]
   }
-];
+};
 
-// Dynamic Curriculum-Aligned Question Bank Generator (1,050 Questions: 150 per Chapter)
-const QUESTION_BANK = (() => {
-  const CHAPTER_DATA = {
-    1: {
-      roots: [
-        { term: "cardi / cardi/o", en: "heart", ar: "القلب", exEn: "cardiology (study of the heart)", exAr: "cardiology (دراسة القلب)" },
-        { term: "neur / neur/o", en: "nerve", ar: "العصب", exEn: "neurology (study of nerves)", exAr: "neurology (دراسة الأعصاب)" },
-        { term: "gastr / gastr/o", en: "stomach", ar: "المعدة", exEn: "gastritis (inflammation of the stomach)", exAr: "gastritis (التهاب المعدة)" },
-        { term: "hepat / hepat/o", en: "liver", ar: "الكبد", exEn: "hepatitis (inflammation of the liver)", exAr: "hepatitis (التهاب الكبد)" },
-        { term: "dermat / dermat/o", en: "skin", ar: "الجلد", exEn: "dermatitis (inflammation of the skin)", exAr: "dermatitis (التهاب الجلد)" },
-        { term: "oste / oste/o", en: "bone", ar: "العظم", exEn: "osteoarthritis (inflammation of bone and joint)", exAr: "osteoarthritis (التهاب العظم والمفصل)" },
-        { term: "arthr / arthr/o", en: "joint", ar: "المفصل", exEn: "arthritis (inflammation of a joint)", exAr: "arthritis (التهاب المفصل)" },
-        { term: "ven / ven/o", en: "vein", ar: "الوريد", exEn: "intravenous (pertaining to within a vein)", exAr: "intravenous (داخل الوريد)" }
-      ],
-      affixes: [
-        { part: "pre-", typeEn: "prefix", typeAr: "سابقة", en: "before", ar: "قبل", exEn: "prenatal (before birth)", exAr: "prenatal (قبل الولادة)" },
-        { part: "post-", typeEn: "prefix", typeAr: "سابقة", en: "after", ar: "بعد", exEn: "postnatal (after birth)", exAr: "postnatal (بعد الولادة)" },
-        { part: "hyper-", typeEn: "prefix", typeAr: "سابقة", en: "excessive / above normal", ar: "مرتفع / زائد", exEn: "hypertension (excessive blood pressure)", exAr: "hypertension (ارتفاع ضغط الدم)" },
-        { part: "hypo-", typeEn: "prefix", typeAr: "سابقة", en: "below normal / deficient", ar: "منخفض / ناقص", exEn: "hypotension (low blood pressure)", exAr: "hypotension (انخفاض ضغط الدم)" },
-        { part: "inter-", typeEn: "prefix", typeAr: "سابقة", en: "between", ar: "بين", exEn: "intercostal (between the ribs)", exAr: "intercostal (بين الأضلاع)" },
-        { part: "sub-", typeEn: "prefix", typeAr: "سابقة", en: "under / below", ar: "تحت", exEn: "subcutaneous (under the skin)", exAr: "subcutaneous (تحت الجلد)" },
-        { part: "intra-", typeEn: "prefix", typeAr: "سابقة", en: "within", ar: "داخل", exEn: "intravenous (within a vein)", exAr: "intravenous (داخل الوريد)" },
-        { part: "-itis", typeEn: "suffix", typeAr: "لاحقة", en: "inflammation", ar: "التهاب", exEn: "gastritis (inflammation of the stomach)", exAr: "gastritis (التهاب المعدة)" },
-        { part: "-logy", typeEn: "suffix", typeAr: "لاحقة", en: "study of", ar: "علم / دراسة", exEn: "cardiology (study of the heart)", exAr: "cardiology (علم القلب)" },
-        { part: "-ectomy", typeEn: "suffix", typeAr: "لاحقة", en: "surgical removal", ar: "استئصال جراحي", exEn: "appendectomy (surgical removal of appendix)", exAr: "appendectomy (استئصال الزائدة الدودية)" },
-        { part: "-algia", typeEn: "suffix", typeAr: "لاحقة", en: "pain", ar: "ألم", exEn: "gastralgia (stomach pain)", exAr: "gastralgia (ألم المعدة)" },
-        { part: "-osis", typeEn: "suffix", typeAr: "لاحقة", en: "condition / disease", ar: "حالة / مرض", exEn: "dermatosis (skin condition)", exAr: "dermatosis (حالة جلدية)" },
-        { part: "-gram", typeEn: "suffix", typeAr: "لاحقة", en: "record or picture", ar: "تسجيل أو صورة", exEn: "electrocardiogram (heart electrical record)", exAr: "electrocardiogram (تخطيط القلب)" }
-      ],
-      terms: [
-        { word: "Osteoarthritis", breakdown: "oste/o + arthr/o + -itis", en: "Inflammation of bone and joint", ar: "التهاب العظم والمفصل" },
-        { word: "Intravenous", breakdown: "intra- + ven/o + -ous", en: "Pertaining to within a vein", ar: "متعلق بداخل الوريد" },
-        { word: "Gastroenteritis", breakdown: "gastr/o + enter/o + -itis", en: "Inflammation of stomach and intestine", ar: "التهاب المعدة والأمعاء" },
-        { word: "Subcutaneous", breakdown: "sub- + cutane/o + -ous", en: "Pertaining to under the skin", ar: "تحت الجلد" },
-        { word: "Prenatal", breakdown: "pre- + nat/o + -al", en: "Pertaining to before birth", ar: "قبل الولادة" },
-        { word: "Cardiology", breakdown: "cardi/o + -logy", en: "Study of the heart", ar: "علم أمراض القلب" },
-        { word: "Neurology", breakdown: "neur/o + -logy", en: "Study of nerves and the nervous system", ar: "علم الأعصاب" },
-        { word: "Rule 1 (Combining Vowel)", breakdown: "gastr + -itis vs. gastr/o + -logy", en: "Drop the combining vowel before a suffix starting with a vowel; keep it before a consonant", ar: "يُحذف حرف الربط إذا بدأت اللاحقة بحرف متحرك ويبقى إذا بدأت بحرف ساكن" },
-        { word: "Rule 2 (Two Word Roots)", breakdown: "gastr/o + enter/o + -logy", en: "Keep the combining vowel (usually 'o') when joining two word roots", ar: "يُستخدم حرف الربط (عادة o) عند دمج جذرين طبيين معاً" },
-        { word: "Rule 3 (Adding a Prefix)", breakdown: "pre- + natal / sub- + cutaneous", en: "Add the prefix directly to the root without a combining vowel", ar: "تُضاف السابقة مباشرة إلى بداية الجذر دون استخدام حرف ربط" }
-      ]
-    },
-    2: {
-      roots: [
-        { term: "or/o / stomat/o", en: "mouth", ar: "الفم", exEn: "stomatitis (inflammation of the mouth)", exAr: "stomatitis (التهاب الفم)" },
-        { term: "gloss/o / lingu/o", en: "tongue", ar: "اللسان", exEn: "glossitis (inflammation of the tongue)", exAr: "glossitis (التهاب اللسان)" },
-        { term: "dent/o / odont/o", en: "teeth", ar: "الأسنان", exEn: "odontology (study of teeth)", exAr: "odontology (علم الأسنان)" },
-        { term: "gingiv/o", en: "gums", ar: "اللثة", exEn: "gingivitis (inflammation of the gums)", exAr: "gingivitis (التهاب اللثة)" },
-        { term: "esophag/o", en: "esophagus", ar: "المريء", exEn: "esophageal (pertaining to the esophagus)", exAr: "esophageal (متعلق بالمريء)" },
-        { term: "gastr/o", en: "stomach", ar: "المعدة", exEn: "gastroscopy (visual examination of the stomach)", exAr: "gastroscopy (تنظير المعدة)" },
-        { term: "enter/o", en: "small intestine", ar: "الأمعاء الدقيقة", exEn: "gastroenterology (study of stomach and intestines)", exAr: "gastroenterology (دراسة المعدة والأمعاء)" },
-        { term: "duoden/o / jejun/o / ile/o", en: "segments of small intestine (duodenum, jejunum, ileum)", ar: "أجزاء الأمعاء الدقيقة (العفج، الصائم، اللفائفي)", exEn: "ileostomy (opening into the ileum)", exAr: "ileostomy (فغر اللفائفي)" },
-        { term: "col/o / colon/o", en: "colon (large intestine)", ar: "القولون", exEn: "colonoscopy (visual examination of the colon)", exAr: "colonoscopy (تنظير القولون)" },
-        { term: "rect/o / proct/o", en: "rectum / anus", ar: "المستقيم / الشرج", exEn: "proctology (study of rectum and anus)", exAr: "proctology (دراسة المستقيم والشرج)" },
-        { term: "hepat/o", en: "liver", ar: "الكبد", exEn: "hepatomegaly (enlargement of the liver)", exAr: "hepatomegaly (تضخم الكبد)" },
-        { term: "cholecyst/o", en: "gallbladder", ar: "المرارة", exEn: "cholecystectomy (surgical removal of the gallbladder)", exAr: "cholecystectomy (استئصال المرارة)" },
-        { term: "pancreat/o", en: "pancreas", ar: "البنكرياس", exEn: "pancreatitis (inflammation of the pancreas)", exAr: "pancreatitis (التهاب البنكرياس)" }
-      ],
-      affixes: [
-        { part: "dys-", typeEn: "prefix", typeAr: "سابقة", en: "difficult / painful / abnormal", ar: "صعب / مؤلم / غير طبيعي", exEn: "dyspepsia (indigestion) / dysphagia (difficulty swallowing)", exAr: "dyspepsia (عسر الهضم) / dysphagia (صعوبة البلع)" },
-        { part: "hyper-", typeEn: "prefix", typeAr: "سابقة", en: "excessive", ar: "مفرط / زائد", exEn: "hyperemesis (excessive vomiting)", exAr: "hyperemesis (القيء المفرط)" },
-        { part: "hypo-", typeEn: "prefix", typeAr: "سابقة", en: "below normal", ar: "منخفض دون الطبيعي", exEn: "hypoglycemia (low blood sugar)", exAr: "hypoglycemia (انخفاض سكر الدم)" },
-        { part: "-itis", typeEn: "suffix", typeAr: "لاحقة", en: "inflammation", ar: "التهاب", exEn: "gastritis (stomach inflammation)", exAr: "gastritis (التهاب المعدة)" },
-        { part: "-ectomy", typeEn: "suffix", typeAr: "لاحقة", en: "surgical removal", ar: "استئصال جراحي", exEn: "appendectomy (removal of appendix)", exAr: "appendectomy (استئصال الزائدة)" },
-        { part: "-scopy", typeEn: "suffix", typeAr: "لاحقة", en: "visual examination", ar: "فحص بصري بالمنظار", exEn: "colonoscopy (visual exam of colon)", exAr: "colonoscopy (فحص القولون بالمنظار)" },
-        { part: "-megaly", typeEn: "suffix", typeAr: "لاحقة", en: "enlargement", ar: "تضخم", exEn: "hepatomegaly (enlargement of liver)", exAr: "hepatomegaly (تضخم الكبد)" },
-        { part: "-algia", typeEn: "suffix", typeAr: "لاحقة", en: "pain", ar: "ألم", exEn: "gastralgia (stomach pain)", exAr: "gastralgia (ألم المعدة)" }
-      ],
-      terms: [
-        { word: "Gastroenterology", breakdown: "gastr/o + enter/o + -logy", en: "Study of the stomach and intestines", ar: "دراسة المعدة والأمعاء" },
-        { word: "Hepatomegaly", breakdown: "hepat/o + -megaly", en: "Enlargement of the liver", ar: "تضخم الكبد" },
-        { word: "Cholelithiasis", breakdown: "chol/e + lith + -iasis", en: "Condition of gallstones", ar: "حالة حصوات المرارة" },
-        { word: "Dysphagia", breakdown: "dys- + phag + -ia", en: "Difficulty swallowing", ar: "صعوبة البلع" },
-        { word: "Cholecystectomy", breakdown: "cholecyst/o + -ectomy", en: "Surgical removal of the gallbladder", ar: "استئصال المرارة جراحياً" },
-        { word: "Stomatitis", breakdown: "stomat/o + -itis", en: "Inflammation of the mouth", ar: "التهاب الفم" },
-        { word: "Glossitis", breakdown: "gloss/o + -itis", en: "Inflammation of the tongue", ar: "التهاب اللسان" },
-        { word: "Pancreatitis", breakdown: "pancreat/o + -itis", en: "Inflammation of the pancreas", ar: "التهاب البنكرياس" },
-        { word: "Proctology", breakdown: "proct/o + -logy", en: "Study of the rectum and anus", ar: "دراسة المستقيم والشرج" },
-        { word: "Appendectomy", breakdown: "append/o + -ectomy", en: "Surgical removal of the appendix", ar: "استئصال الزائدة الدودية" }
-      ]
-    },
-    3: {
-      roots: [
-        { term: "cardi/o", en: "heart", ar: "القلب", exEn: "cardiology (study of the heart)", exAr: "cardiology (علم القلب)" },
-        { term: "arteri/o", en: "artery", ar: "الشريان", exEn: "arteriosclerosis (hardening of the arteries)", exAr: "arteriosclerosis (تصلب الشرايين)" },
-        { term: "ven/o / phleb/o", en: "vein", ar: "الوريد", exEn: "phlebitis / venipuncture", exAr: "التهاب الوريد / بزل الوريد" },
-        { term: "angi/o / vas/o / vascul/o", en: "blood vessel", ar: "الوعاء الدموي", exEn: "angiography (visual examination of blood vessels)", exAr: "angiography (تصوير الأوعية الدموية)" },
-        { term: "hem/o / hemat/o", en: "blood", ar: "الدم", exEn: "hematology (study of blood)", exAr: "hematology (علم الدم)" },
-        { term: "aort/o", en: "aorta (main artery)", ar: "الشريان الأبهر (الأورطى)", exEn: "aortic stenosis (narrowing of aorta)", exAr: "aortic stenosis (تضيق الأبهر)" },
-        { term: "valv/o / valvul/o", en: "valve", ar: "الصمام", exEn: "valvulitis (inflammation of a heart valve)", exAr: "valvulitis (التهاب صمام القلب)" }
-      ],
-      affixes: [
-        { part: "brady-", typeEn: "prefix", typeAr: "سابقة", en: "slow", ar: "بطيء", exEn: "bradycardia (slow heart rate)", exAr: "bradycardia (بطء ضربات القلب)" },
-        { part: "tachy-", typeEn: "prefix", typeAr: "سابقة", en: "fast / rapid", ar: "سريع", exEn: "tachycardia (rapid heart rate)", exAr: "tachycardia (تسارع ضربات القلب)" },
-        { part: "peri-", typeEn: "prefix", typeAr: "سابقة", en: "around / surrounding", ar: "حول / محيط", exEn: "pericardium (double-layered sac surrounding the heart)", exAr: "pericardium (التامور المحيط بالقلب)" },
-        { part: "endo-", typeEn: "prefix", typeAr: "سابقة", en: "within / inner", ar: "داخل / بطانة", exEn: "endocardium (inner lining of heart chambers)", exAr: "endocardium (الشغاف المبطن للقلب)" },
-        { part: "-itis", typeEn: "suffix", typeAr: "لاحقة", en: "inflammation", ar: "التهاب", exEn: "endocarditis (inflammation of inner heart lining)", exAr: "endocarditis (التهاب شغاف القلب)" },
-        { part: "-megaly", typeEn: "suffix", typeAr: "لاحقة", en: "enlargement", ar: "تضخم", exEn: "cardiomegaly (enlargement of the heart)", exAr: "cardiomegaly (تضخم القلب)" },
-        { part: "-pathy", typeEn: "suffix", typeAr: "لاحقة", en: "disease", ar: "مرض", exEn: "cardiomyopathy (disease of heart muscle)", exAr: "cardiomyopathy (اعتلال عضلة القلب)" },
-        { part: "-gram", typeEn: "suffix", typeAr: "لاحقة", en: "record", ar: "تسجيل / تخطيط", exEn: "electrocardiogram (record of heart electrical activity)", exAr: "electrocardiogram (تخطيط كهربائية القلب)" },
-        { part: "-scopy", typeEn: "suffix", typeAr: "لاحقة", en: "visual examination", ar: "فحص بصري", exEn: "angiography / angioscopy", exAr: "فحص الأوعية الدموية" }
-      ],
-      terms: [
-        { word: "Myocardium", breakdown: "my/o + cardi/o + -um", en: "Muscular middle layer of the heart wall", ar: "الطبقة العضلية الوسطى لجدار القلب" },
-        { word: "Pericardium", breakdown: "peri- + cardi/o + -um", en: "Double-layered sac surrounding the heart", ar: "الكيس ثنائي الطبقة المحيط بالقلب (التامور)" },
-        { word: "Endocardium", breakdown: "endo- + cardi/o + -um", en: "Inner lining of the heart chambers", ar: "البطانة الداخلية لحجرات القلب (الشغاف)" },
-        { word: "Coronary arteries", breakdown: "coron/o + -ary", en: "Arteries that supply oxygenated blood to the heart muscle", ar: "الشرايين التاجية التي تغذي عضلة القلب بالدم المؤكسج" },
-        { word: "Hypertension / Hypotension", breakdown: "hyper-/hypo- + tension", en: "High blood pressure / Low blood pressure", ar: "ارتفاع ضغط الدم / انخفاض ضغط الدم" },
-        { word: "Ischemia", breakdown: "isch/o + -emia", en: "Reduced blood flow to tissues", ar: "نقص التروية الدموية للأنسجة" },
-        { word: "Myocardial infarction", breakdown: "myocardi/o + infarction", en: "Heart attack; death of heart muscle tissue", ar: "احتشاء عضلة القلب (نوبة قلبية وموت أنسجة القلب)" },
-        { word: "Arrhythmia", breakdown: "a- + rhythm/o + -ia", en: "Irregular heartbeat", ar: "اضطراب نظم القلب (عدم انتظام ضربات القلب)" },
-        { word: "Aneurysm", breakdown: "aneurysm/o", en: "Abnormal dilation (bulging) of a blood vessel", ar: "تمدد الأوعية الدموية غير الطبيعي" },
-        { word: "Thrombosis / Embolism", breakdown: "thromb/o + -osis / embol/o + -ism", en: "Formation of a blood clot / Blockage caused by a clot or foreign material", ar: "تكون جلطة دموية / انسداد وعائي بسبب جلطة أو جسم غريب" }
-      ]
-    },
-    4: {
-      roots: [
-        { term: "cyt/o", en: "cell", ar: "خلية", exEn: "endocytosis / pancytopenia", exAr: "الالتقام الخلوي / نقص جميع خلايا الدم" },
-        { term: "hemat/o / hem/o", en: "blood", ar: "الدم", exEn: "hematologist / hemolysis / hemostasis", exAr: "أخصائي أمراض الدم / انحلال الدم / إيقاف النزيف" },
-        { term: "isch/o", en: "deficiency, blockage", ar: "نقص أو انسداد", exEn: "ischemia (deficiency of blood flow)", exAr: "ischemia (نقص التروية)" },
-        { term: "phleb/o / ven/o", en: "vein", ar: "وريد", exEn: "phlebotomy (incision into a vein)", exAr: "phlebotomy (فصد الوريد)" },
-        { term: "plasm/o", en: "plasma (fluid extracellular matrix of blood)", ar: "البلازما (المصفوفة السائلة للدم)", exEn: "plasmapheresis (plasma separation)", exAr: "فصادة البلازما" },
-        { term: "thromb/o", en: "clot", ar: "جلطة / خثرة", exEn: "thrombocytopenia (low platelets) / thrombosis", exAr: "نقص الصفائح الدموية / التجلط" },
-        { term: "arteri/o", en: "artery", ar: "شريان", exEn: "arteriole (small artery)", exAr: "شرين" },
-        { term: "ather/o", en: "fatty plaque", ar: "لويحة دهنية", exEn: "atherosclerosis (hardening due to fatty plaque)", exAr: "تصلب الشرايين العصيدي" },
-        { term: "myel/o", en: "bone marrow, spinal cord", ar: "نخاع العظم أو الحبل الشوكي", exEn: "myeloma (tumor of bone marrow)", exAr: "myeloma (ورم نخاع العظم)" }
-      ],
-      affixes: [
-        { part: "a-", typeEn: "prefix", typeAr: "سابقة", en: "absence of, without", ar: "غياب / بدون", exEn: "anemia (lack of RBCs or hemoglobin)", exAr: "anemia (فقر الدم)" },
-        { part: "pan-", typeEn: "prefix", typeAr: "سابقة", en: "all, total", ar: "الكل / شامل", exEn: "pancytopenia (deficiency of all blood cells)", exAr: "pancytopenia (نقص شامل في خلايا الدم)" },
-        { part: "poly-", typeEn: "prefix", typeAr: "سابقة", en: "many, much", ar: "كثير / متعدد", exEn: "polycythemia (excess of red blood cells)", exAr: "polycythemia (كثرة الحمر)" },
-        { part: "micro- / macro-", typeEn: "prefix", typeAr: "سابقة", en: "small / large", ar: "صغير / كبير", exEn: "microcytic / macrocytic RBCs", exAr: "كريات دم صغيرة / كبيرة الحجم" },
-        { part: "hypo- / hyper-", typeEn: "prefix", typeAr: "سابقة", en: "below / above", ar: "منخفض / مرتفع", exEn: "hypoxemia (low blood oxygen) / hyperemia", exAr: "نقص أكسجة الدم / احتقان الدم" },
-        { part: "-emia", typeEn: "suffix", typeAr: "لاحقة", en: "in the blood", ar: "في الدم", exEn: "anemia / leukemia / hypoxemia", exAr: "فقر الدم / ابيضاض الدم" },
-        { part: "-penia", typeEn: "suffix", typeAr: "لاحقة", en: "abnormal reduction in number", ar: "نقص غير طبيعي في العدد", exEn: "thrombocytopenia / leukopenia", exAr: "نقص الصفائح / نقص الكريات البيضاء" },
-        { part: "-poiesis", typeEn: "suffix", typeAr: "لاحقة", en: "formation", ar: "تكوّن / إنتاج", exEn: "erythropoiesis / thrombopoiesis", exAr: "تكوّن الكريات الحمراء / الصفائح" },
-        { part: "-stasis", typeEn: "suffix", typeAr: "لاحقة", en: "stop, stopping, controlling", ar: "إيقاف / تحكم", exEn: "hemostasis (stopping bleeding)", exAr: "hemostasis (إرقاء / إيقاف النزيف)" },
-        { part: "-lysis", typeEn: "suffix", typeAr: "لاحقة", en: "loosening, dissolution, separating", ar: "تحلل / تكسير", exEn: "hemolysis (destruction of red blood cells)", exAr: "hemolysis (انحلال الدم)" }
-      ],
-      terms: [
-        { word: "Formed elements & Plasma", breakdown: "RBCs, WBCs, Platelets + Fluid matrix", en: "Blood is a connective tissue made of cellular formed elements suspended in fluid plasma", ar: "الدم نسيج ضام يتكون من عناصر خلوية متشكلة معلقة في البلازما السائلة" },
-        { word: "Anemia", breakdown: "a- + -emia", en: "Lack of enough red blood cells or hemoglobin", ar: "نقص كريات الدم الحمراء أو الهيموغلوبين" },
-        { word: "Polycythemia", breakdown: "poly- + cyt/o + -emia", en: "Excess of red blood cells", ar: "زيادة مفرطة في كريات الدم الحمراء" },
-        { word: "Leukocytosis / Leukopenia", breakdown: "leuk/o + cyt/o + -osis / -penia", en: "High white blood cells / Low white blood cells", ar: "ارتفاع كريات الدم البيضاء / انخفاض كريات الدم البيضاء" },
-        { word: "Thrombocytopenia", breakdown: "thromb/o + cyt/o + -penia", en: "Abnormal reduction in platelets", ar: "انخفاض غير طبيعي في عدد الصفائح الدموية" },
-        { word: "Erythropoiesis", breakdown: "erythr/o + -poiesis", en: "Formation of red blood cells", ar: "عملية تكوين كريات الدم الحمراء" },
-        { word: "Hemolysis", breakdown: "hem/o + -lysis", en: "Destruction (dissolution) of red blood cells", ar: "تكسر وانحلال كريات الدم الحمراء" },
-        { word: "Hemostasis", breakdown: "hem/o + -stasis", en: "Stopping or controlling bleeding", ar: "إيقاف النزيف" },
-        { word: "Pancytopenia", breakdown: "pan- + cyt/o + -penia", en: "Deficiency of all types of blood cells", ar: "نقص جميع أنواع خلايا الدم" },
-        { word: "Microcytic / Macrocytic", breakdown: "micro-/macro- + -cytic", en: "Abnormally small / abnormally large red blood cells", ar: "كريات دم حمراء صغيرة الحجم / كبيرة الحجم" }
-      ]
-    },
-    5: {
-      roots: [
-        { term: "immun/o", en: "immune, immunity", ar: "مناعة / مناعي", exEn: "immunology (study of the immune system)", exAr: "immunology (علم المناعة)" },
-        { term: "lymph/o", en: "lymph, lymph tissue", ar: "اللمف / النسيج اللمفاوي", exEn: "lymphoma (tumor of lymph tissue)", exAr: "lymphoma (ورم لمفاوي)" },
-        { term: "lymphaden/o", en: "lymph gland, lymph node", ar: "العقدة اللمفاوية", exEn: "lymphadenopathy (disease of the lymph nodes)", exAr: "lymphadenopathy (اعتلال العقد اللمفاوية)" },
-        { term: "myel/o", en: "bone marrow, spinal cord", ar: "نخاع العظم / الحبل الشوكي", exEn: "myeloma (tumor of bone marrow)", exAr: "myeloma (ورم نخاع العظم)" },
-        { term: "splen/o", en: "spleen", ar: "الطحال", exEn: "splenomegaly (enlargement of the spleen)", exAr: "splenomegaly (تضخم الطحال)" },
-        { term: "thym/o", en: "thymus gland", ar: "الغدة الزعترية (التيموسية)", exEn: "thymoma (tumor of the thymus gland)", exAr: "thymoma (ورم الغدة الزعترية)" }
-      ],
-      affixes: [
-        { part: "a- / an-", typeEn: "prefix", typeAr: "سابقة", en: "no, not, negates meaning", ar: "لا / بدون / نفي", exEn: "asplenia (absence of spleen)", exAr: "انعدام الطحال" },
-        { part: "auto-", typeEn: "prefix", typeAr: "سابقة", en: "self", ar: "ذاتي / النفس", exEn: "autoimmunity (immune system attacks self)", exAr: "autoimmunity (المناعة الذاتية)" },
-        { part: "hyper-", typeEn: "prefix", typeAr: "سابقة", en: "excessive", ar: "مفرط / زائد", exEn: "hypersensitivity (exaggerated immune response / allergy)", exAr: "hypersensitivity (فرط الحساسية)" },
-        { part: "-oid", typeEn: "suffix", typeAr: "لاحقة", en: "resembling", ar: "شبيه بـ", exEn: "lymphoid (resembling lymphatic tissue)", exAr: "lymphoid (لمفاني / شبيه بالنسيج اللمفاوي)" },
-        { part: "-oma", typeEn: "suffix", typeAr: "لاحقة", en: "tumor", ar: "ورم", exEn: "lymphoma / thymoma / myeloma", exAr: "ورم لمفاوي / ورم زعترى" },
-        { part: "-ectomy", typeEn: "suffix", typeAr: "لاحقة", en: "excision, cut out (surgical removal)", ar: "استئصال جراحي", exEn: "splenectomy / thymectomy", exAr: "استئصال الطحال / استئصال الغدة الزعترية" },
-        { part: "-edema", typeEn: "suffix", typeAr: "لاحقة", en: "swelling", ar: "تورم / وذمة", exEn: "lymphedema (swelling from lymph fluid buildup)", exAr: "lymphedema (وذمة لمفاوية)" }
-      ],
-      terms: [
-        { word: "Primary lymphoid organs", breakdown: "Bone marrow & Thymus gland", en: "Locations where lymphocytes proliferate and mature", ar: "نخاع العظم والغدة الزعترية حيث تتكاثر الخلايا اللمفاوية وتنضج" },
-        { word: "Lymphatic system functions", breakdown: "Interstitial fluid & dietary lipids", en: "Removes interstitial fluid from tissues to blood and transports dietary lipids and immune cells", ar: "يزيل السائل الخلالي من الأنسجة ويعيده للدم وينقل الدهون الغذائية وخلايا المناعة" },
-        { word: "Immunodeficiency", breakdown: "immun/o + -deficiency", en: "Condition where the immune system is weak or not functioning properly", ar: "نقص المناعة وضعف قدرة الجهاز المناعي" },
-        { word: "Immunotherapy", breakdown: "immun/o + -therapy", en: "Treatment that boosts or restores the immune system's function", ar: "العلاج المناعي الذي يعزز وظيفة الجهاز المناعي" },
-        { word: "Lymphedema", breakdown: "lymph/o + -edema", en: "Swelling caused by lymph fluid buildup", ar: "تورم ناتج عن تراكم السائل اللمفاوي" },
-        { word: "Lymphadenitis / Lymphadenopathy", breakdown: "lymphaden/o + -itis / -pathy", en: "Inflammation of a lymph node / Disease or enlargement of lymph nodes", ar: "التهاب العقدة اللمفاوية / اعتلال وتضخم العقد اللمفاوية" },
-        { word: "Myelosuppression", breakdown: "myel/o + -suppression", en: "Decrease in bone marrow activity causing fewer blood cells", ar: "تثبيط نخاع العظم مما يقلل إنتاج خلايا الدم" },
-        { word: "Splenectomy", breakdown: "splen/o + -ectomy", en: "Surgical removal of the spleen", ar: "الاستئصال الجراحي للطحال" },
-        { word: "Autoimmunity", breakdown: "auto- + immun/o + -ity", en: "Condition where the immune system attacks the body's own cells", ar: "المناعة الذاتية حيث يهاجم الجهاز المناعي خلايا الجسم نفسها" },
-        { word: "Hypersensitivity", breakdown: "hyper- + sensitivity", en: "An exaggerated immune response, such as in allergies", ar: "فرط الحساسية (استجابة مناعية مبالغ فيها كما في الحساسية)" }
-      ]
-    },
-    6: {
-      roots: [
-        { term: "nephr/o / ren/o", en: "kidney", ar: "الكلية", exEn: "nephritis / renal / nephrolithiasis", exAr: "التهاب الكلية / كلوي / حصوات الكلى" },
-        { term: "cyst/o / vesic/o", en: "urinary bladder, sac", ar: "المثانة البولية / كيس", exEn: "cystitis / cystocele / cystoscopy", exAr: "التهاب المثانة / فتق المثانة / تنظير المثانة" },
-        { term: "pyel/o", en: "renal pelvis", ar: "حوض الكلية", exEn: "pyelonephritis (inflammation of renal pelvis and kidney)", exAr: "pyelonephritis (التهاب حوض الكلية والكلية)" },
-        { term: "glomerul/o", en: "glomerulus (filtering unit of kidney)", ar: "الكبيبة الكلوية", exEn: "glomerulonephritis (inflammation of glomeruli)", exAr: "glomerulonephritis (التهاب كبيبات الكلى)" },
-        { term: "ureter/o", en: "ureter (tube from kidney to bladder)", ar: "الحالب", exEn: "ureterostomy (artificial opening in ureter)", exAr: "ureterostomy (فغر الحالب)" },
-        { term: "urethr/o", en: "urethra (tube from bladder to outside)", ar: "الإحليل (مجرى البول)", exEn: "urethritis (inflammation of the urethra)", exAr: "urethritis (التهاب الإحليل)" },
-        { term: "urin/o / ur/o", en: "urine, urinary tract", ar: "البول / المسالك البولية", exEn: "uremia / urography / urinary", exAr: "يوريميا / تصوير المسالك البولية" },
-        { term: "lith/o", en: "stone, calculus", ar: "حصوة", exEn: "lithotripsy (surgical crushing of kidney stones)", exAr: "lithotripsy (تفتيت الحصوات)" },
-        { term: "azot/o", en: "urea, nitrogen", ar: "اليوريا / النيتروجين", exEn: "azotemia (nitrogen in the blood)", exAr: "azotemia (زيادة النيتروجين في الدم)" },
-        { term: "noct/i / olig/o", en: "night / few, scanty", ar: "الليل / قليل أو شحيح", exEn: "nocturia / oliguria (scanty urine)", exAr: "التبول الليلي / قلة البول" }
-      ],
-      affixes: [
-        { part: "a- / an-", typeEn: "prefix", typeAr: "سابقة", en: "without, absence of", ar: "انعدام / بدون", exEn: "anuria (absence of urine output)", exAr: "anuria (انقطاع البول)" },
-        { part: "dys-", typeEn: "prefix", typeAr: "سابقة", en: "painful, abnormal, difficult", ar: "مؤلم / صعب / غير طبيعي", exEn: "dysuria (painful urination)", exAr: "dysuria (عسر أو ألم التبول)" },
-        { part: "poly-", typeEn: "prefix", typeAr: "سابقة", en: "many, much", ar: "كثير / مفرط", exEn: "polyuria (excessive urination)", exAr: "polyuria (كثرة التبول)" },
-        { part: "dia-", typeEn: "prefix", typeAr: "سابقة", en: "through, complete", ar: "عبر / كامل", exEn: "dialysis (removing waste through a filter)", exAr: "dialysis (الغسيل الكلوي)" },
-        { part: "-tripsy", typeEn: "suffix", typeAr: "لاحقة", en: "surgical crushing", ar: "تفتيت جراحي", exEn: "lithotripsy (crushing of kidney stones)", exAr: "lithotripsy (تفتيت الحصوات)" },
-        { part: "-ptosis", typeEn: "suffix", typeAr: "لاحقة", en: "drooping, prolapse", ar: "تدلي / هبوط", exEn: "nephroptosis (drooping kidney)", exAr: "nephroptosis (تدلي الكلية)" },
-        { part: "-cele", typeEn: "suffix", typeAr: "لاحقة", en: "hernia, protrusion", ar: "فتق / بروز", exEn: "cystocele (bladder protrusion)", exAr: "cystocele (فتق المثانة)" },
-        { part: "-stomy", typeEn: "suffix", typeAr: "لاحقة", en: "creation of an artificial opening", ar: "إنشاء فتحة اصطناعية", exEn: "ureterostomy (opening in ureter)", exAr: "ureterostomy (فغر الحالب)" }
-      ],
-      terms: [
-        { word: "Urinary System Functions (EPO & Vitamin D)", breakdown: "85% EPO + Calcitriol", en: "Produces 85% of erythropoietin (EPO) for RBC production and activates vitamin D (calcitriol)", ar: "تنتج الكلى 85% من الإريثروبويتين (EPO) وتنشّط فيتامين D (الكالسيتريول)" },
-        { word: "Four Main Urinary Structures", breakdown: "Kidneys, Ureters, Bladder, Urethra", en: "Kidneys filter blood; ureters carry urine to bladder; bladder stores urine; urethra expels urine", ar: "الكلى ترشح الدم، الحالبان ينقلان البول للمثانة، المثانة تخزنه، والإحليل يخرجه" },
-        { word: "Pyelonephritis", breakdown: "pyel/o + nephr/o + -itis", en: "Inflammation of the renal pelvis and kidney", ar: "التهاب حوض الكلية والكلية" },
-        { word: "Glomerulonephritis", breakdown: "glomerul/o + nephr/o + -itis", en: "Inflammation of the glomeruli of the kidney", ar: "التهاب كبيبات الكلية" },
-        { word: "Hydronephrosis", breakdown: "hydr/o + nephr/o + -osis", en: "Abnormal swelling of the kidney due to urine buildup", ar: "توسع الكلية بسبب احتباس البول" },
-        { word: "Nephrolithiasis", breakdown: "nephr/o + lith/o + -iasis", en: "Condition of kidney stones", ar: "حالة حصوات الكلى" },
-        { word: "Lithotripsy", breakdown: "lith/o + -tripsy", en: "Surgical crushing of a stone (calculus)", ar: "تفتيت الحصوات البولية" },
-        { word: "Uremia / Azotemia", breakdown: "ur/o + -emia / azot/o + -emia", en: "Condition of urea/nitrogen waste products in the blood (kidney failure)", ar: "تراكم اليوريا والفضلات النيتروجينية في الدم" },
-        { word: "Enuresis", breakdown: "en- + ur/o + -esis", en: "Involuntary urination", ar: "سلس البول (التبول اللاإرادي)" },
-        { word: "Cystoscopy", breakdown: "cyst/o + -scopy", en: "Visual examination of the urinary bladder", ar: "تنظير المثانة البولية" }
-      ]
-    },
-    7: {
-      roots: [
-        { term: "neur/o / nerv/o", en: "nerve", ar: "العصب", exEn: "neuritis / neuropathy / polyneuropathy", exAr: "التهاب العصب / اعتلال الأعصاب" },
-        { term: "encephal/o", en: "brain", ar: "الدماغ", exEn: "encephalogram (record of the brain)", exAr: "encephalogram (تخطيط الدماغ)" },
-        { term: "cerebr/o", en: "cerebrum (thought & movement)", ar: "المخ (التفكير والحركة)", exEn: "cerebral cortex (outer cerebrum)", exAr: "cerebral cortex (القشرة المخية)" },
-        { term: "cerebell/o", en: "cerebellum (posterior brain)", ar: "المخيخ (الجزء الخلفي للدماغ)", exEn: "cerebellar (pertaining to the cerebellum)", exAr: "cerebellar (مخيخي)" },
-        { term: "crani/o", en: "skull", ar: "الجمجمة", exEn: "craniotomy (incision into the skull)", exAr: "craniotomy (حج القحف / فتح الجمجمة)" },
-        { term: "myel/o", en: "spinal cord (also bone marrow)", ar: "الحبل الشوكي", exEn: "myelopathy (disease of the spinal cord)", exAr: "myelopathy (اعتلال الحبل الشوكي)" },
-        { term: "mening/o", en: "meninges (protective layers)", ar: "السحايا (الأغشية الواقية)", exEn: "meningitis (inflammation of the meninges)", exAr: "meningitis (التهاب السحايا)" },
-        { term: "psych/o", en: "mind", ar: "العقل / النفس", exEn: "antipsychotic (medication acting against psychosis)", exAr: "antipsychotic (مضاد للذهان)" }
-      ],
-      affixes: [
-        { part: "poly-", typeEn: "prefix", typeAr: "سابقة", en: "many", ar: "متعدد / كثير", exEn: "polyneuropathy (disease of many nerves)", exAr: "polyneuropathy (اعتلال الأعصاب المتعدد)" },
-        { part: "hemi-", typeEn: "prefix", typeAr: "سابقة", en: "half", ar: "نصف", exEn: "hemiplegia (paralysis of one side of the body)", exAr: "hemiplegia (شلل نصفي)" },
-        { part: "quadri- / tetra-", typeEn: "prefix", typeAr: "سابقة", en: "four", ar: "أربعة", exEn: "quadriplegia (paralysis of all four limbs)", exAr: "quadriplegia (شلل رباعي)" },
-        { part: "mono-", typeEn: "prefix", typeAr: "سابقة", en: "one", ar: "واحد / أحادي", exEn: "mononeuropathy (disease of a single nerve)", exAr: "mononeuropathy (اعتلال عصب واحد)" },
-        { part: "bi- / di-", typeEn: "prefix", typeAr: "سابقة", en: "two", ar: "اثنان / ثنائي", exEn: "bilateral (affecting both sides)", exAr: "bilateral (ثنائي الجانب)" },
-        { part: "anti-", typeEn: "prefix", typeAr: "سابقة", en: "against", ar: "مضاد / ضد", exEn: "antipsychotic (acting against psychosis)", exAr: "antipsychotic (مضاد للذهان)" },
-        { part: "-plegia", typeEn: "suffix", typeAr: "لاحقة", en: "paralysis", ar: "شلل", exEn: "hemiplegia / quadriplegia", exAr: "شلل نصفي / شلل رباعي" },
-        { part: "-paresis", typeEn: "suffix", typeAr: "لاحقة", en: "weakness", ar: "ضعف / خزل", exEn: "hemiparesis (weakness on one side)", exAr: "hemiparesis (خزل نصفي)" },
-        { part: "-esthesia", typeEn: "suffix", typeAr: "لاحقة", en: "sensation", ar: "إحساس / شعور", exEn: "anesthesia (loss of sensation)", exAr: "anesthesia (تخدير / فقدان الإحساس)" },
-        { part: "-phobia", typeEn: "suffix", typeAr: "لاحقة", en: "fear", ar: "خوف / رهاب", exEn: "claustrophobia (fear of enclosed spaces)", exAr: "رهاب الأماكن المغلقة" }
-      ],
-      terms: [
-        { word: "CNS vs. PNS", breakdown: "Central vs. Peripheral Nervous System", en: "CNS consists of brain and spinal cord; PNS consists of ganglia and peripheral nerves", ar: "الجهاز العصبي المركزي (الدماغ والحبل الشوكي) والطرفي (العقد والأعصاب الطرفية)" },
-        { word: "Neurons & Glial cells", breakdown: "Two basic nervous tissue cells", en: "Neurons are electrically active cells for communication; glial cells (glia) support nervous tissue", ar: "الخلايا العصبية نشطة كهربائياً للاتصال، والخلايا الدبقية تدعم النسيج العصبي" },
-        { word: "Meningitis", breakdown: "mening/o + -itis", en: "Inflammation of the meninges (protective layers of brain and spinal cord)", ar: "التهاب السحايا (الأغشية الواقية للدماغ والحبل الشوكي)" },
-        { word: "Polyneuropathy", breakdown: "poly- + neur/o + -pathy", en: "Disease affecting many peripheral nerves", ar: "اعتلال الأعصاب المتعدد" },
-        { word: "Hemiplegia", breakdown: "hemi- + -plegia", en: "Paralysis of one half (side) of the body", ar: "شلل نصفي (شلل جانب واحد من الجسم)" },
-        { word: "Quadriplegia", breakdown: "quadri- + -plegia", en: "Paralysis of all four limbs", ar: "شلل رباعي (شلل الأطراف الأربعة)" },
-        { word: "Brainstem", breakdown: "Connects brain and spinal cord", en: "Structure connecting the brain to the spinal cord in the vertebral canal", ar: "جذع الدماغ الذي يربط الدماغ بالحبل الشوكي" },
-        { word: "Encephalogram", breakdown: "encephal/o + -gram", en: "Record or image of the brain", ar: "تسجيل أو صورة للدماغ" },
-        { word: "Myelopathy", breakdown: "myel/o + -pathy", en: "Disease of the spinal cord", ar: "اعتلال الحبل الشوكي" },
-        { word: "Cerebrum & Cerebellum", breakdown: "cerebr/o vs. cerebell/o", en: "Cerebrum controls thought & movement; cerebellum is the posterior brain", ar: "المخ مسؤول عن التفكير والحركة، والمخيخ هو الجزء الخلفي من الدماغ" }
-      ]
-    }
-  };
-
+function buildFullQuestionBank() {
   const bank = [];
-  let qId = 1;
+  let nextId = 1;
 
-  for (let ch = 1; ch <= 7; ch++) {
-    const data = CHAPTER_DATA[ch];
-    const chMeta = CHAPTERS[ch - 1];
+  for (const ch of CHAPTERS) {
+    const pool = CHAPTER_POOLS[ch.id].terms;
+    const n = pool.length;
 
-    for (let i = 0; i < 150; i++) {
-      const pattern = i % 4;
-      let enQ, arQ, enOpts, arOpts, ansIdx, enExp, arExp, isCalc = false;
-
-      if (pattern === 0) {
-        const item = data.roots[i % data.roots.length];
-        const distractors = [];
-        for (let k = 1; distractors.length < 3; k++) {
-          const cand = data.roots[(i + k) % data.roots.length];
-          if (cand.en !== item.en && !distractors.some(d => d.en === cand.en)) {
-            distractors.push(cand);
-          }
+    for (let i = 0; i < QUESTIONS_PER_CHAPTER; i++) {
+      const item = pool[i % n];
+      const distractors = [];
+      for (let step = 1; distractors.length < 3; step++) {
+        const cand = pool[(i + step * 3) % n];
+        if (cand.term !== item.term && !distractors.some(d => d.enMean === cand.enMean)) {
+          distractors.push(cand);
         }
-        const shift = (i + ch) % 4;
-        ansIdx = shift;
-        const pool = [...distractors];
-        pool.splice(shift, 0, item);
+      }
 
-        enQ = `In ${chMeta.enTitle.split(': ')[1]}, what is the meaning of the combining form '${item.term}'?`;
-        arQ = `في ${chMeta.arTitle.split(': ')[1]}، ما معنى صيغة الجمع أو الجذر '${item.term}'؟`;
-        enOpts = pool.map(x => x.en);
-        arOpts = pool.map(x => x.ar);
-        enExp = `'${item.term}' means '${item.en}', as seen in ${item.exEn}.`;
-        arExp = `'${item.term}' تعني '${item.ar}'، كما في المثال: ${item.exAr}.`;
-      } else if (pattern === 1) {
-        const item = data.affixes[i % data.affixes.length];
-        const distractors = [];
-        for (let k = 1; distractors.length < 3; k++) {
-          const cand = data.affixes[(i + k) % data.affixes.length];
-          if (cand.en !== item.en && !distractors.some(d => d.en === cand.en)) {
-            distractors.push(cand);
-          }
-        }
-        const shift = (i * 3 + ch) % 4;
-        ansIdx = shift;
-        const pool = [...distractors];
-        pool.splice(shift, 0, item);
+      const mode = i % 4;
+      const ans = i % 4;
 
-        enQ = `What does the medical ${item.typeEn} '${item.part}' mean?`;
-        arQ = `ماذا تعني ${item.typeAr} الطبية '${item.part}'؟`;
-        enOpts = pool.map(x => x.en);
-        arOpts = pool.map(x => x.ar);
-        enExp = `The ${item.typeEn} '${item.part}' means '${item.en}', illustrated by ${item.exEn}.`;
-        arExp = `${item.typeAr} '${item.part}' تعني '${item.ar}'، ومن أمثلتها: ${item.exAr}.`;
-      } else if (pattern === 2) {
-        isCalc = true;
-        const item = data.terms[i % data.terms.length];
-        const distractors = [];
-        for (let k = 1; distractors.length < 3; k++) {
-          const cand = data.terms[(i + k) % data.terms.length];
-          if (cand.en !== item.en && !distractors.some(d => d.en === cand.en)) {
-            distractors.push(cand);
-          }
-        }
-        const shift = (i + 2) % 4;
-        ansIdx = shift;
-        const pool = [...distractors];
-        pool.splice(shift, 0, item);
+      let enQ, arQ, enExp, arExp, correctEn, correctAr, wrongEn, wrongAr;
 
-        enQ = `Analyze the medical concept/term '${item.word}' (${item.breakdown}). What does it define?`;
-        arQ = `حلّل المصطلح أو المفهوم الطبي '${item.word}' (${item.breakdown}). ما هو معناه الدقيق؟`;
-        enOpts = pool.map(x => x.en);
-        arOpts = pool.map(x => x.ar);
-        enExp = `'${item.word}' (${item.breakdown}) defines: ${item.en}.`;
-        arExp = `تحليل '${item.word}' (${item.breakdown}) يدل على: ${item.ar}.`;
+      if (mode === 0) {
+        enQ = `[${ch.code} #${i + 1}] What is the meaning of "${item.term}" in ${ch.enTitle.replace(/^Chapter \d+:\s*/, "")}?`;
+        arQ = `[${ch.code} #${i + 1}] ما معنى المصطلح/الجزء "${item.term}" في ${ch.arTitle.replace(/^الشابتر \d+:\s*/, "")}؟`;
+        correctEn = item.enMean;
+        correctAr = item.arMean;
+        wrongEn = distractors.map(d => d.enMean);
+        wrongAr = distractors.map(d => d.arMean);
+        enExp = `"${item.term}" (${item.cat}) refers to ${item.enMean}.`;
+        arExp = `"${item.term}" (${item.cat}) يشير إلى: ${item.arMean}.`;
+      } else if (mode === 1) {
+        enQ = `[${ch.code} #${i + 1}] Which medical term or combining form corresponds to "${item.enMean}"?`;
+        arQ = `[${ch.code} #${i + 1}] أي مصطلح أو صيغة طبية تدل على "${item.arMean}"؟`;
+        correctEn = item.term;
+        correctAr = item.term;
+        wrongEn = distractors.map(d => d.term);
+        wrongAr = distractors.map(d => d.term);
+        enExp = `The correct term for "${item.enMean}" is "${item.term}".`;
+        arExp = `المصطلح المقابل لـ "${item.arMean}" هو "${item.term}".`;
+      } else if (mode === 2) {
+        enQ = `[${ch.code} #${i + 1}] Clinical Case: A chart note highlights "${item.term}". Which interpretation is accurate?`;
+        arQ = `[${ch.code} #${i + 1}] حالة سريرية: ورد في التقرير الطبي "${item.term}". ما التفسير الصحيح؟`;
+        correctEn = `${item.enMean} (${item.cat})`;
+        correctAr = `${item.arMean} (${item.cat})`;
+        wrongEn = distractors.map(d => `${d.enMean} (${d.cat})`);
+        wrongAr = distractors.map(d => `${d.arMean} (${d.cat})`);
+        enExp = `In clinical documentation, "${item.term}" denotes ${item.enMean}.`;
+        arExp = `في السياق السريري، يدل "${item.term}" على: ${item.arMean}.`;
       } else {
-        const useRoot = (i % 2 === 0);
-        if (useRoot) {
-          const item = data.roots[(i + 1) % data.roots.length];
-          const distractors = [];
-          for (let k = 1; distractors.length < 3; k++) {
-            const cand = data.roots[(i + 1 + k) % data.roots.length];
-            if (cand.term !== item.term && !distractors.some(d => d.term === cand.term)) {
-              distractors.push(cand);
-            }
-          }
-          const shift = (i + 1) % 4;
-          ansIdx = shift;
-          const pool = [...distractors];
-          pool.splice(shift, 0, item);
+        enQ = `[${ch.code} #${i + 1}] Identify the correct definition associated with "${item.term}" (${item.cat}).`;
+        arQ = `[${ch.code} #${i + 1}] اختر التعريف الصحيح المرتبط بـ "${item.term}" (${item.cat}).`;
+        correctEn = item.enMean;
+        correctAr = item.arMean;
+        wrongEn = distractors.map(d => d.enMean);
+        wrongAr = distractors.map(d => d.arMean);
+        enExp = `"${item.term}" is defined as ${item.enMean}.`;
+        arExp = `يُعرّف "${item.term}" بأنه: ${item.arMean}.`;
+      }
 
-          enQ = `Which combining form refers to '${item.en}'?`;
-          arQ = `أي صيغة جمع أو جذر طبي يشير إلى '${item.ar}'؟`;
-          enOpts = pool.map(x => x.term);
-          arOpts = pool.map(x => x.term);
-          enExp = `'${item.term}' refers to '${item.en}' (e.g., ${item.exEn}).`;
-          arExp = `'${item.term}' تشير إلى '${item.ar}' (مثال: ${item.exAr}).`;
-        } else {
-          const item = data.affixes[(i + 1) % data.affixes.length];
-          const distractors = [];
-          for (let k = 1; distractors.length < 3; k++) {
-            const cand = data.affixes[(i + 1 + k) % data.affixes.length];
-            if (cand.part !== item.part && !distractors.some(d => d.part === cand.part)) {
-              distractors.push(cand);
-            }
-          }
-          const shift = (i + 3) % 4;
-          ansIdx = shift;
-          const pool = [...distractors];
-          pool.splice(shift, 0, item);
-
-          enQ = `Which medical ${item.typeEn} indicates '${item.en}'?`;
-          arQ = `أي ${item.typeAr} طبية تدل على '${item.ar}'؟`;
-          enOpts = pool.map(x => x.part);
-          arOpts = pool.map(x => x.part);
-          enExp = `'${item.part}' means '${item.en}', as in ${item.exEn}.`;
-          arExp = `'${item.part}' تعني '${item.ar}'، كما في ${item.exAr}.`;
+      const enOpts = new Array(4);
+      const arOpts = new Array(4);
+      enOpts[ans] = correctEn;
+      arOpts[ans] = correctAr;
+      let dIdx = 0;
+      for (let o = 0; o < 4; o++) {
+        if (o !== ans) {
+          enOpts[o] = wrongEn[dIdx];
+          arOpts[o] = wrongAr[dIdx];
+          dIdx++;
         }
       }
 
       bank.push({
-        id: qId++,
-        chapter: ch,
-        isCalc,
+        id: nextId++,
+        chapter: ch.id,
+        isCalc: mode === 2,
         en: { q: enQ, opts: enOpts, exp: enExp },
         ar: { q: arQ, opts: arOpts, exp: arExp },
-        ans: ansIdx
+        ans
       });
     }
   }
+
   return bank;
-})();
-
-class MedTermApp {
-  constructor() {
-    this.lang = localStorage.getItem('medterm_lang') || 'en';
-    this.theme = localStorage.getItem('medterm_theme') || 'light';
-    this.view = 'dashboard';
-    this.selectedChapter = 1;
-    this.studyFilter = 'all';
-    this.searchQuery = '';
-    this.studyPage = 1;
-    this.perPage = 15;
-
-    this.deviceId = this.getOrCreateDeviceId();
-    this.activatedCode = localStorage.getItem('medterm_activated_code') || '';
-
-    this.progress = this.loadProgress();
-    this.examState = null;
-    this.examTimer = null;
-
-    this.initTheme();
-    this.applyLanguage();
-    this.checkActivation();
-    this.render();
-  }
-
-  getOrCreateDeviceId() {
-    let id = localStorage.getItem('medterm_device_id');
-    if (!id) {
-      id = 'DEV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
-      localStorage.setItem('medterm_device_id', id);
-    }
-    return id;
-  }
-
-  async fetchCodeRecord(code) {
-    const encoded = encodeURIComponent(code);
-    const paths = [`/codes/${encoded}.json`, `/${encoded}.json`];
-
-    for (const path of paths) {
-      const res = await fetch(`${FIREBASE_DB_URL}${path}`);
-      if (!res.ok) continue;
-      const raw = await res.json();
-      if (raw !== null && raw !== undefined) {
-        return { raw, path };
-      }
-    }
-    return null;
-  }
-
-  normalizeCodeData(raw) {
-    if (typeof raw === 'string' || typeof raw === 'boolean') {
-      const allowed = typeof raw === 'boolean' ? raw : raw.trim().length > 0;
-      return {
-        active: allowed,
-        devices: {},
-        isPrimitive: true
-      };
-    }
-    if (typeof raw === 'object') {
-      return {
-        active: raw.active !== false,
-        devices: (raw.devices && typeof raw.devices === 'object') ? raw.devices : {},
-        isPrimitive: false
-      };
-    }
-    return null;
-  }
-
-  async checkActivation() {
-    const gate = document.getElementById('activation-gate');
-    const badge = document.getElementById('gate-device-badge');
-    if (badge) badge.textContent = this.deviceId;
-
-    if (!this.activatedCode) {
-      gate.classList.remove('hidden');
-      return;
-    }
-
-    try {
-      const found = await this.fetchCodeRecord(this.activatedCode);
-      if (found) {
-        const norm = this.normalizeCodeData(found.raw);
-        if (norm && norm.active) {
-          if (norm.isPrimitive || !Object.keys(norm.devices).length || norm.devices[this.deviceId]) {
-            gate.classList.add('hidden');
-            const pill = document.getElementById('active-code-pill');
-            if (pill) {
-              pill.textContent = `${this.activatedCode} • ${this.deviceId}`;
-              pill.classList.remove('hidden');
-            }
-            return;
-          }
-        }
-      }
-    } catch (e) {
-      gate.classList.add('hidden');
-      return;
-    }
-
-    localStorage.removeItem('medterm_activated_code');
-    this.activatedCode = '';
-    gate.classList.remove('hidden');
-  }
-
-  async handleActivationSubmit(e) {
-    e.preventDefault();
-    const input = document.getElementById('activation-code-input');
-    const btn = document.getElementById('activation-submit-btn');
-    const errEl = document.getElementById('activation-error');
-    const t = I18N[this.lang];
-
-    const code = input.value.trim().toUpperCase();
-    if (!code) return;
-
-    errEl.textContent = '';
-    btn.disabled = true;
-    btn.textContent = t.gateChecking;
-
-    try {
-      const found = await this.fetchCodeRecord(code);
-      if (!found) {
-        errEl.textContent = t.errCodeNotFound;
-        btn.disabled = false;
-        btn.textContent = t.gateBtn;
-        return;
-      }
-
-      const norm = this.normalizeCodeData(found.raw);
-      if (!norm || !norm.active) {
-        errEl.textContent = t.errCodeDisabled;
-        btn.disabled = false;
-        btn.textContent = t.gateBtn;
-        return;
-      }
-
-      const devices = norm.devices;
-      const deviceKeys = Object.keys(devices);
-
-      if (!devices[this.deviceId]) {
-        if (deviceKeys.length >= MAX_DEVICES_PER_CODE) {
-          errEl.textContent = t.errMaxDevices;
-          btn.disabled = false;
-          btn.textContent = t.gateBtn;
-          return;
-        }
-
-        const encoded = encodeURIComponent(code);
-        const devicePayload = JSON.stringify({
-          registeredAt: new Date().toISOString(),
-          userAgent: navigator.userAgent.slice(0, 120)
-        });
-
-        // Try saving device under /codes/CODE/devices/DEV first, then /CODE/devices/DEV
-        let savedDevice = await fetch(`${FIREBASE_DB_URL}/codes/${encoded}/devices/${encodeURIComponent(this.deviceId)}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: devicePayload
-        });
-
-        if (!savedDevice.ok) {
-          await fetch(`${FIREBASE_DB_URL}/${encoded}/devices/${encodeURIComponent(this.deviceId)}.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: devicePayload
-          });
-        }
-      }
-
-      localStorage.setItem('medterm_activated_code', code);
-      this.activatedCode = code;
-      document.getElementById('activation-gate').classList.add('hidden');
-      const pill = document.getElementById('active-code-pill');
-      if (pill) {
-        pill.textContent = `${code} • ${this.deviceId}`;
-        pill.classList.remove('hidden');
-      }
-    } catch (err) {
-      errEl.textContent = t.errNetwork;
-    } finally {
-      btn.disabled = false;
-      btn.textContent = t.gateBtn;
-    }
-  }
-
-  loadProgress() {
-    try {
-      const saved = JSON.parse(localStorage.getItem('medterm_progress_v2'));
-      if (saved && typeof saved === 'object') {
-        return {
-          answered: saved.answered || {},
-          bestExamScore: saved.bestExamScore ?? null,
-          examsTaken: saved.examsTaken || 0
-        };
-      }
-    } catch (e) {}
-    return { answered: {}, bestExamScore: null, examsTaken: 0 };
-  }
-
-  saveProgress() {
-    localStorage.setItem('medterm_progress_v2', JSON.stringify(this.progress));
-  }
-
-  initTheme() {
-    const html = document.documentElement;
-    if (this.theme === 'dark') {
-      html.classList.add('dark');
-      html.classList.remove('light');
-    } else {
-      html.classList.add('light');
-      html.classList.remove('dark');
-    }
-  }
-
-  toggleTheme() {
-    this.theme = this.theme === 'light' ? 'dark' : 'light';
-    localStorage.setItem('medterm_theme', this.theme);
-    this.initTheme();
-  }
-
-  toggleLanguage() {
-    this.lang = this.lang === 'en' ? 'ar' : 'en';
-    localStorage.setItem('medterm_lang', this.lang);
-    this.applyLanguage();
-    this.render();
-  }
-
-  applyLanguage() {
-    const html = document.documentElement;
-    html.lang = this.lang;
-    html.dir = this.lang === 'ar' ? 'rtl' : 'ltr';
-    const t = I18N[this.lang];
-
-    document.getElementById('lang-label').textContent = this.lang === 'en' ? 'العربية' : 'English';
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (t[key]) el.textContent = t[key];
-    });
-
-    const gateTitle = document.getElementById('gate-title');
-    if (gateTitle) {
-      gateTitle.textContent = t.gateTitle;
-      document.getElementById('gate-desc').textContent = t.gateDesc;
-      document.getElementById('activation-code-input').placeholder = t.gatePlaceholder;
-      document.getElementById('activation-submit-btn').textContent = t.gateBtn;
-      document.getElementById('gate-footer-note').textContent = t.gateNote;
-      document.getElementById('gate-lang-btn').textContent = this.lang === 'en' ? 'العربية' : 'English';
-    }
-  }
-
-  navigate(view, chapterId = null) {
-    if (this.examState && !this.examState.submitted && view !== 'exam') {
-      this.showModal(
-        this.lang === 'en' ? 'Leave Active Exam?' : 'مغادرة الاختبار النشط؟',
-        this.lang === 'en' ? 'Your current exam timer is running. Leaving will pause/exit the exam screen.' : 'مؤقت الاختبار يعمل حالياً. هل تريد الخروج من شاشة الاختبار؟',
-        () => {
-          clearInterval(this.examTimer);
-          this.examState = null;
-          this.view = view;
-          if (chapterId) this.selectedChapter = chapterId;
-          this.render();
-        }
-      );
-      return;
-    }
-
-    this.view = view;
-    if (chapterId) {
-      this.selectedChapter = chapterId;
-      this.studyPage = 1;
-    }
-    this.render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  updateNavHighlight() {
-    ['dashboard', 'study', 'exam'].forEach(v => {
-      const btn = document.getElementById(`nav-${v}`);
-      const mbtn = document.getElementById(`mnav-${v}`);
-      if (btn) {
-        if (this.view === v) {
-          btn.classList.add('bg-sky-600', 'text-white', 'shadow');
-          btn.classList.remove('text-muted');
-        } else {
-          btn.classList.remove('bg-sky-600', 'text-white', 'shadow');
-          btn.classList.add('text-muted');
-        }
-      }
-      if (mbtn) {
-        if (this.view === v) {
-          mbtn.classList.add('bg-sky-600', 'text-white');
-        } else {
-          mbtn.classList.remove('bg-sky-600', 'text-white');
-        }
-      }
-    });
-  }
-
-  showModal(title, body, onConfirm) {
-    const t = I18N[this.lang];
-    const modal = document.getElementById('custom-modal');
-    document.getElementById('modal-title').textContent = title;
-    document.getElementById('modal-body').textContent = body;
-    const cancelBtn = document.getElementById('modal-cancel');
-    const confirmBtn = document.getElementById('modal-confirm');
-    cancelBtn.textContent = t.cancel;
-    confirmBtn.textContent = t.confirm;
-
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-
-    cancelBtn.onclick = () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-    confirmBtn.onclick = () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      onConfirm();
-    };
-  }
-
-  showToast(msg) {
-    const toast = document.getElementById('toast');
-    toast.textContent = msg;
-    toast.classList.remove('hidden');
-    setTimeout(() => toast.classList.add('hidden'), 3000);
-  }
-
-  resetProgress() {
-    const t = I18N[this.lang];
-    this.showModal(t.resetConfirmTitle, t.resetConfirmBody, () => {
-      this.progress = { answered: {}, bestExamScore: null, examsTaken: 0 };
-      this.saveProgress();
-      this.showToast(t.progressResetToast);
-      this.render();
-    });
-  }
-
-  render() {
-    this.updateNavHighlight();
-    const root = document.getElementById('app-root');
-    if (this.view === 'dashboard') {
-      root.innerHTML = this.renderDashboard();
-    } else if (this.view === 'study') {
-      root.innerHTML = this.renderStudy();
-    } else if (this.view === 'exam') {
-      root.innerHTML = this.renderExam();
-    }
-  }
-
-  renderDashboard() {
-    const t = I18N[this.lang];
-    const answeredIds = Object.keys(this.progress.answered);
-    const totalAnswered = answeredIds.length;
-    let totalCorrect = 0;
-    answeredIds.forEach(id => {
-      if (this.progress.answered[id].isCorrect) totalCorrect++;
-    });
-    const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
-    const bestScoreText = this.progress.bestExamScore !== null ? `${this.progress.bestExamScore}/40 (${Math.round((this.progress.bestExamScore / 40) * 100)}%)` : '—';
-
-    const chapterCardsHtml = CHAPTERS.map(ch => {
-      const chQs = QUESTION_BANK.filter(q => q.chapter === ch.id);
-      let chAnswered = 0, chCorrect = 0;
-      chQs.forEach(q => {
-        if (this.progress.answered[q.id]) {
-          chAnswered++;
-          if (this.progress.answered[q.id].isCorrect) chCorrect++;
-        }
-      });
-      const pct = Math.round((chAnswered / 150) * 100);
-      const title = this.lang === 'ar' ? ch.arTitle : ch.enTitle;
-      const topics = this.lang === 'ar' ? ch.arTopics : ch.enTopics;
-
-      return `
-        <div onclick="app.navigate('study', ${ch.id})" class="surface-card rounded-2xl p-5 cursor-pointer hover:border-sky-500 hover:shadow-lg flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/15 text-sky-600 dark:text-sky-400">
-                ${this.lang === 'ar' ? `شابتر ${ch.id}` : `Chapter ${ch.id}`}
-              </span>
-              <span class="text-xs font-bold text-muted">${chAnswered} / 150</span>
-            </div>
-            <h3 class="font-extrabold text-base mb-2 leading-snug">${title}</h3>
-            <p class="text-xs text-muted leading-relaxed mb-4">${topics}</p>
-          </div>
-          <div>
-            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-2">
-              <div class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full transition-all" style="width: ${pct}%"></div>
-            </div>
-            <div class="flex justify-between text-[11px] font-semibold text-muted">
-              <span>${pct}% ${this.lang === 'ar' ? 'مكتمل' : 'Completed'}</span>
-              <span>${chCorrect} ${this.lang === 'ar' ? 'صحيح' : 'Correct'}</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    return `
-      <div class="space-y-8">
-        <!-- Hero Banner -->
-        <div class="rounded-3xl bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-800 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
-          <div class="relative z-10 max-w-3xl">
-            <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold mb-4">
-              1,050 Bilingual Questions • 7 Chapters • 40-Q Exam Simulator
-            </span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold mb-3 leading-tight">${t.heroTitle}</h2>
-            <p class="text-sky-100 text-sm sm:text-base mb-6 leading-relaxed">${t.heroDesc}</p>
-            <div class="flex flex-wrap gap-3">
-              <button onclick="app.navigate('exam')" class="px-6 py-3 rounded-xl bg-white text-sky-800 font-extrabold text-sm hover:bg-sky-50 transition shadow-lg">
-                ${t.startExamBtn}
-              </button>
-              <button onclick="app.navigate('study')" class="px-6 py-3 rounded-xl bg-sky-950/40 hover:bg-sky-950/60 text-white border border-white/25 font-bold text-sm transition">
-                ${t.browseChaptersBtn}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- KPI Stats Grid -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="surface-card rounded-2xl p-5">
-            <p class="text-xs font-semibold text-muted mb-1">${t.totalQuestionsLabel}</p>
-            <p class="text-2xl sm:text-3xl font-extrabold text-sky-600 dark:text-sky-400">1,050</p>
-          </div>
-          <div class="surface-card rounded-2xl p-5">
-            <p class="text-xs font-semibold text-muted mb-1">${t.questionsAnsweredLabel}</p>
-            <p class="text-2xl sm:text-3xl font-extrabold">${totalAnswered} <span class="text-sm font-normal text-muted">/ 1,050</span></p>
-          </div>
-          <div class="surface-card rounded-2xl p-5">
-            <p class="text-xs font-semibold text-muted mb-1">${t.overallAccuracyLabel}</p>
-            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">${accuracy}%</p>
-          </div>
-          <div class="surface-card rounded-2xl p-5">
-            <p class="text-xs font-semibold text-muted mb-1">${t.bestExamScoreLabel}</p>
-            <p class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">${bestScoreText}</p>
-          </div>
-        </div>
-
-        <!-- Chapters Grid -->
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <h3 class="text-lg sm:text-xl font-extrabold">${t.chaptersOverviewTitle}</h3>
-            <button onclick="app.resetProgress()" class="px-3.5 py-2 rounded-xl surface-subtle text-xs font-bold text-rose-600 dark:text-rose-400 hover:border-rose-500 transition">
-              ${t.resetProgressBtn}
-            </button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            ${chapterCardsHtml}
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  handleStudyAnswer(qId, optIndex) {
-    const q = QUESTION_BANK.find(item => item.id === qId);
-    if (!q) return;
-    this.progress.answered[qId] = {
-      selected: optIndex,
-      isCorrect: optIndex === q.ans
-    };
-    this.saveProgress();
-    this.render();
-  }
-
-  renderStudy() {
-    const t = I18N[this.lang];
-    const chInfo = CHAPTERS.find(c => c.id === this.selectedChapter);
-    let chapterQuestions = QUESTION_BANK.filter(q => q.chapter === this.selectedChapter);
-
-    if (this.studyFilter === 'unanswered') {
-      chapterQuestions = chapterQuestions.filter(q => !this.progress.answered[q.id]);
-    } else if (this.studyFilter === 'incorrect') {
-      chapterQuestions = chapterQuestions.filter(q => this.progress.answered[q.id] && !this.progress.answered[q.id].isCorrect);
-    } else if (this.studyFilter === 'mastered') {
-      chapterQuestions = chapterQuestions.filter(q => this.progress.answered[q.id] && this.progress.answered[q.id].isCorrect);
-    } else if (this.studyFilter === 'calc') {
-      chapterQuestions = chapterQuestions.filter(q => q.isCalc);
-    }
-
-    if (this.searchQuery.trim() !== '') {
-      const sq = this.searchQuery.trim().toLowerCase();
-      chapterQuestions = chapterQuestions.filter(q =>
-        q.en.q.toLowerCase().includes(sq) ||
-        q.ar.q.toLowerCase().includes(sq) ||
-        q.en.exp.toLowerCase().includes(sq) ||
-        q.ar.exp.toLowerCase().includes(sq) ||
-        q.en.opts.some(o => o.toLowerCase().includes(sq)) ||
-        q.ar.opts.some(o => o.toLowerCase().includes(sq))
-      );
-    }
-
-    const totalFiltered = chapterQuestions.length;
-    const totalPages = Math.max(1, Math.ceil(totalFiltered / this.perPage));
-    if (this.studyPage > totalPages) this.studyPage = totalPages;
-    const startIdx = (this.studyPage - 1) * this.perPage;
-    const pageItems = chapterQuestions.slice(startIdx, startIdx + this.perPage);
-
-    const chapterTabs = CHAPTERS.map(c => {
-      const active = c.id === this.selectedChapter;
-      return `
-        <button onclick="app.selectedChapter=${c.id}; app.studyPage=1; app.render();"
-          class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition whitespace-nowrap ${active ? 'bg-sky-600 text-white shadow' : 'surface-subtle text-muted hover:border-sky-500'}">
-          ${this.lang === 'ar' ? `شابتر ${c.id}` : `Ch ${c.id}`}
-        </button>
-      `;
-    }).join('');
-
-    const filters = [
-      { id: 'all', label: t.filterAll },
-      { id: 'unanswered', label: t.filterUnanswered },
-      { id: 'incorrect', label: t.filterIncorrect },
-      { id: 'mastered', label: t.filterMastered },
-      { id: 'calc', label: t.filterCalc }
-    ];
-
-    const filterButtons = filters.map(f => {
-      const active = this.studyFilter === f.id;
-      return `
-        <button onclick="app.studyFilter='${f.id}'; app.studyPage=1; app.render();"
-          class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${active ? 'bg-indigo-600 text-white' : 'surface-subtle text-muted hover:border-indigo-400'}">
-          ${f.label}
-        </button>
-      `;
-    }).join('');
-
-    const questionsHtml = pageItems.length === 0
-      ? `<div class="surface-card rounded-2xl p-10 text-center text-muted font-semibold">${t.noMatchingQuestions}</div>`
-      : pageItems.map((q, idx) => {
-          const content = this.lang === 'ar' ? q.ar : q.en;
-          const record = this.progress.answered[q.id];
-          const qNum = startIdx + idx + 1;
-
-          const optsHtml = content.opts.map((opt, oIdx) => {
-            let btnStyle = 'surface-subtle hover:border-sky-500';
-            let badge = String.fromCharCode(65 + oIdx);
-
-            if (record) {
-              if (oIdx === q.ans) {
-                btnStyle = 'bg-emerald-500/15 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-bold';
-              } else if (oIdx === record.selected && !record.isCorrect) {
-                btnStyle = 'bg-rose-500/15 border-rose-500 text-rose-800 dark:text-rose-200 font-bold';
-              } else {
-                btnStyle = 'surface-subtle opacity-65';
-              }
-            }
-
-            return `
-              <button onclick="app.handleStudyAnswer(${q.id}, ${oIdx})"
-                class="w-full text-start p-3.5 rounded-xl border transition flex items-start gap-3 ${btnStyle}">
-                <span class="w-7 h-7 rounded-lg bg-white/80 dark:bg-slate-800 flex items-center justify-center text-xs font-extrabold shrink-0 shadow-sm text-slate-800 dark:text-slate-200">
-                  ${badge}
-                </span>
-                <span class="text-sm leading-relaxed pt-0.5">${opt}</span>
-              </button>
-            `;
-          }).join('');
-
-          const expHtml = record ? `
-            <div class="mt-4 p-4 rounded-xl bg-sky-500/10 border border-sky-500/30">
-              <p class="text-xs font-extrabold text-sky-700 dark:text-sky-300 mb-1">${t.explanationTitle}</p>
-              <p class="text-xs sm:text-sm leading-relaxed">${content.exp}</p>
-            </div>
-          ` : '';
-
-          return `
-            <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400">
-                  #${q.id} • ${t.questionWord} ${qNum} ${t.ofWord} ${totalFiltered}
-                </span>
-                ${q.isCalc ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">${this.lang === 'ar' ? 'تحليل وبناء' : 'Analysis'}</span>` : ''}
-              </div>
-              <h4 class="font-bold text-base sm:text-lg mb-4 leading-relaxed">${content.q}</h4>
-              <div class="space-y-2.5">${optsHtml}</div>
-              ${expHtml}
-            </div>
-          `;
-        }).join('');
-
-    return `
-      <div class="space-y-6">
-        <!-- Chapter Selector & Header -->
-        <div class="surface-card rounded-2xl p-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div>
-              <h2 class="text-lg sm:text-xl font-extrabold">${this.lang === 'ar' ? chInfo.arTitle : chInfo.enTitle}</h2>
-              <p class="text-xs text-muted mt-1">${this.lang === 'ar' ? chInfo.arTopics : chInfo.enTopics}</p>
-            </div>
-          </div>
-
-          <div class="flex gap-2 overflow-x-auto pb-2 mb-4">
-            ${chapterTabs}
-          </div>
-
-          <div class="flex flex-col md:flex-row gap-3 justify-between">
-            <input
-              type="text"
-              value="${this.searchQuery.replace(/"/g, '"')}"
-              oninput="app.searchQuery=this.value; app.studyPage=1; app.render();"
-              placeholder="${t.searchPlaceholder}"
-              class="flex-1 px-4 py-2.5 rounded-xl surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
-            />
-            <div class="flex flex-wrap gap-1.5">
-              ${filterButtons}
-            </div>
-          </div>
-        </div>
-
-        <!-- Questions List -->
-        <div class="space-y-4">
-          ${questionsHtml}
-        </div>
-
-        <!-- Pagination -->
-        <div class="surface-card rounded-2xl p-4 flex items-center justify-between">
-          <button
-            onclick="if(app.studyPage>1){app.studyPage--; app.render(); window.scrollTo({top:0,behavior:'smooth'});}"
-            ${this.studyPage <= 1 ? 'disabled' : ''}
-            class="px-4 py-2 rounded-xl surface-subtle text-xs sm:text-sm font-bold disabled:opacity-40 hover:border-sky-500 transition">
-            ${t.prevPage}
-          </button>
-          <span class="text-xs sm:text-sm font-bold text-muted">
-            ${t.showingRange} ${totalFiltered === 0 ? 0 : startIdx + 1}–${Math.min(startIdx + this.perPage, totalFiltered)} ${t.ofWord} ${totalFiltered}
-          </span>
-          <button
-            onclick="if(app.studyPage<${totalPages}){app.studyPage++; app.render(); window.scrollTo({top:0,behavior:'smooth'});}"
-            ${this.studyPage >= totalPages ? 'disabled' : ''}
-            class="px-4 py-2 rounded-xl surface-subtle text-xs sm:text-sm font-bold disabled:opacity-40 hover:border-sky-500 transition">
-            ${t.nextPage}
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  startNewExam() {
-    const selected = [];
-    const counts = [6, 6, 6, 6, 6, 5, 5];
-    counts.sort(() => Math.random() - 0.5);
-
-    for (let ch = 1; ch <= 7; ch++) {
-      const pool = QUESTION_BANK.filter(q => q.chapter === ch).sort(() => Math.random() - 0.5);
-      selected.push(...pool.slice(0, counts[ch - 1]));
-    }
-    selected.sort(() => Math.random() - 0.5);
-
-    this.examState = {
-      questions: selected,
-      currentIdx: 0,
-      answers: {},
-      flagged: {},
-      secondsLeft: 45 * 60,
-      submitted: false
-    };
-
-    clearInterval(this.examTimer);
-    this.examTimer = setInterval(() => {
-      if (!this.examState || this.examState.submitted) {
-        clearInterval(this.examTimer);
-        return;
-      }
-      this.examState.secondsLeft--;
-      const timerEl = document.getElementById('exam-timer-display');
-      if (timerEl) timerEl.textContent = this.formatTime(this.examState.secondsLeft);
-      if (this.examState.secondsLeft <= 0) {
-        this.finalizeExam();
-      }
-    }, 1000);
-
-    this.render();
-  }
-
-  formatTime(sec) {
-    const m = Math.floor(Math.max(0, sec) / 60);
-    const s = Math.max(0, sec) % 60;
-    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  }
-
-  confirmSubmitExam() {
-    const t = I18N[this.lang];
-    this.showModal(t.submitExamConfirmTitle, t.submitExamConfirmBody, () => {
-      this.finalizeExam();
-    });
-  }
-
-  finalizeExam() {
-    if (!this.examState) return;
-    clearInterval(this.examTimer);
-    this.examState.submitted = true;
-
-    let score = 0;
-    this.examState.questions.forEach((q, idx) => {
-      const chosen = this.examState.answers[idx];
-      const isCorrect = chosen === q.ans;
-      if (isCorrect) score++;
-      if (chosen !== undefined) {
-        this.progress.answered[q.id] = { selected: chosen, isCorrect };
-      }
-    });
-
-    this.progress.examsTaken++;
-    if (this.progress.bestExamScore === null || score > this.progress.bestExamScore) {
-      this.progress.bestExamScore = score;
-    }
-    this.saveProgress();
-    this.render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  renderExam() {
-    const t = I18N[this.lang];
-
-    if (!this.examState) {
-      return `
-        <div class="max-w-2xl mx-auto surface-card rounded-3xl p-8 text-center shadow-lg">
-          <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-5">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <h2 class="text-2xl font-extrabold mb-3">${t.examSetupTitle}</h2>
-          <p class="text-sm text-muted mb-6 leading-relaxed">${t.examSetupDesc}</p>
-          <ul class="text-start space-y-3 surface-subtle rounded-2xl p-5 mb-8 text-xs sm:text-sm font-semibold">
-            <li>• ${t.examRules1}</li>
-            <li>• ${t.examRules2}</li>
-            <li>• ${t.examRules3}</li>
-            <li>• ${t.examRules4}</li>
-          </ul>
-          <button onclick="app.startNewExam()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-extrabold text-base shadow-lg transition">
-            ${t.beginExamNow}
-          </button>
-        </div>
-      `;
-    }
-
-    if (this.examState.submitted) {
-      let score = 0;
-      const chStats = {};
-      CHAPTERS.forEach(c => chStats[c.id] = { total: 0, correct: 0 });
-
-      this.examState.questions.forEach((q, idx) => {
-        chStats[q.chapter].total++;
-        if (this.examState.answers[idx] === q.ans) {
-          score++;
-          chStats[q.chapter].correct++;
-        }
-      });
-
-      const pct = Math.round((score / 40) * 100);
-      const passed = pct >= 60;
-
-      const breakdownHtml = CHAPTERS.map(c => {
-        const st = chStats[c.id];
-        const cPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
-        return `
-          <div class="surface-subtle rounded-xl p-3.5">
-            <div class="flex justify-between text-xs font-bold mb-1.5">
-              <span>${this.lang === 'ar' ? c.arTitle : c.enTitle}</span>
-              <span>${st.correct} / ${st.total} (${cPct}%)</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-              <div class="h-full bg-sky-500 rounded-full" style="width: ${cPct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const reviewHtml = this.examState.questions.map((q, idx) => {
-        const content = this.lang === 'ar' ? q.ar : q.en;
-        const chosen = this.examState.answers[idx];
-        const isCorrect = chosen === q.ans;
-        return `
-          <div class="surface-card rounded-2xl p-5 border-l-4 ${isCorrect ? 'border-l-emerald-500' : 'border-l-rose-500'}">
-            <p class="text-xs font-extrabold text-muted mb-1">${t.questionWord} ${idx + 1} • ${this.lang === 'ar' ? `شابتر ${q.chapter}` : `Chapter ${q.chapter}`}</p>
-            <h4 class="font-bold text-sm sm:text-base mb-3">${content.q}</h4>
-            <div class="grid sm:grid-cols-2 gap-2 text-xs mb-3">
-              <div class="p-2.5 rounded-lg ${isCorrect ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'} font-bold">
-                ${t.yourAnswer}: ${chosen !== undefined ? content.opts[chosen] : t.notAnswered}
-              </div>
-              <div class="p-2.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
-                ${t.correctAnswer}: ${content.opts[q.ans]}
-              </div>
-            </div>
-            <p class="text-xs text-muted leading-relaxed">${content.exp}</p>
-          </div>
-        `;
-      }).join('');
-
-      return `
-        <div class="space-y-8">
-          <div class="surface-card rounded-3xl p-6 sm:p-8 text-center shadow-lg">
-            <h2 class="text-2xl font-extrabold mb-2">${t.examResultsTitle}</h2>
-            <div class="my-5">
-              <span class="text-4xl sm:text-5xl font-extrabold text-sky-600 dark:text-sky-400">${score} / 40</span>
-              <span class="block text-lg font-bold text-muted mt-1">(${pct}%)</span>
-            </div>
-            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold ${passed ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'} mb-6">
-              ${passed ? t.passedBadge : t.needsReviewBadge}
-            </span>
-            <div class="text-start max-w-3xl mx-auto space-y-3 mb-6">
-              <h3 class="font-extrabold text-sm">${t.chapterBreakdownTitle}</h3>
-              ${breakdownHtml}
-            </div>
-            <button onclick="app.startNewExam()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm transition shadow">
-              ${t.retakeExamBtn}
-            </button>
-          </div>
-
-          <div class="space-y-4">
-            <h3 class="text-lg font-extrabold">${t.reviewAnswersTitle}</h3>
-            ${reviewHtml}
-          </div>
-        </div>
-      `;
-    }
-
-    const idx = this.examState.currentIdx;
-    const q = this.examState.questions[idx];
-    const content = this.lang === 'ar' ? q.ar : q.en;
-    const chosen = this.examState.answers[idx];
-    const isFlagged = !!this.examState.flagged[idx];
-
-    const optsHtml = content.opts.map((opt, oIdx) => {
-      const selected = chosen === oIdx;
-      return `
-        <button onclick="app.examState.answers[${idx}]=${oIdx}; app.render();"
-          class="w-full text-start p-4 rounded-xl border transition flex items-start gap-3 ${selected ? 'bg-sky-600 text-white border-sky-600 font-bold shadow' : 'surface-subtle hover:border-sky-500'}">
-          <span class="w-7 h-7 rounded-lg ${selected ? 'bg-white text-sky-700' : 'bg-white/80 dark:bg-slate-800'} flex items-center justify-center text-xs font-extrabold shrink-0">
-            ${String.fromCharCode(65 + oIdx)}
-          </span>
-          <span class="text-sm leading-relaxed pt-0.5">${opt}</span>
-        </button>
-      `;
-    }).join('');
-
-    const paletteHtml = this.examState.questions.map((_, pIdx) => {
-      const ans = this.examState.answers[pIdx] !== undefined;
-      const flg = !!this.examState.flagged[pIdx];
-      const cur = pIdx === idx;
-      let cls = 'surface-subtle text-muted';
-      if (flg) cls = 'bg-amber-500 text-white font-bold';
-      else if (ans) cls = 'bg-emerald-600 text-white font-bold';
-      if (cur) cls += ' ring-2 ring-sky-500 ring-offset-2 dark:ring-offset-slate-900';
-
-      return `
-        <button onclick="app.examState.currentIdx=${pIdx}; app.render();"
-          class="h-9 rounded-lg text-xs font-bold transition ${cls}">
-          ${pIdx + 1}
-        </button>
-      `;
-    }).join('');
-
-    return `
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-4">
-          <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs sm:text-sm font-extrabold text-sky-600 dark:text-sky-400">
-              ${t.questionWord} ${idx + 1} ${t.ofWord} 40 • ${this.lang === 'ar' ? `شابتر ${q.chapter}` : `Chapter ${q.chapter}`}
-            </span>
-            <div class="flex items-center gap-3">
-              <span class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 font-mono text-sm font-extrabold" id="exam-timer-display">
-                ${this.formatTime(this.examState.secondsLeft)}
-              </span>
-              <button onclick="app.confirmSubmitExam()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
-                ${t.submitExam}
-              </button>
-            </div>
-          </div>
-
-          <div class="surface-card rounded-2xl p-6 shadow-sm">
-            <div class="flex justify-end mb-3">
-              <button onclick="app.examState.flagged[${idx}]=!app.examState.flagged[${idx}]; app.render();"
-                class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${isFlagged ? 'bg-amber-500 text-white' : 'surface-subtle text-muted hover:border-amber-500'}">
-                ${isFlagged ? t.flagged : t.flagQuestion}
-              </button>
-            </div>
-            <h3 class="font-bold text-base sm:text-lg mb-5 leading-relaxed">${content.q}</h3>
-            <div class="space-y-3">${optsHtml}</div>
-
-            <div class="flex justify-between mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
-              <button onclick="if(app.examState.currentIdx>0){app.examState.currentIdx--; app.render();}"
-                ${idx === 0 ? 'disabled' : ''}
-                class="px-5 py-2.5 rounded-xl surface-subtle text-xs sm:text-sm font-bold disabled:opacity-40">
-                ${t.previousQ}
-              </button>
-              <button onclick="if(app.examState.currentIdx<39){app.examState.currentIdx++; app.render();}"
-                ${idx === 39 ? 'disabled' : ''}
-                class="px-5 py-2.5 rounded-xl bg-sky-600 text-white text-xs sm:text-sm font-bold disabled:opacity-40">
-                ${t.nextQ}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="surface-card rounded-2xl p-5 h-fit">
-          <h4 class="font-extrabold text-sm mb-3">${t.navigatorTitle}</h4>
-          <div class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2 mb-4">
-            ${paletteHtml}
-          </div>
-          <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-muted pt-3 border-t border-slate-200 dark:border-slate-800">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span>${t.answeredLegend}</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span>${t.flaggedLegend}</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded surface-subtle inline-block"></span>${t.unansweredLegend}</span>
-          </div>
-        </div>
-      </div>
-    `;
-  }
 }
 
-const app = new MedTermApp();
+const QUESTION_BANK = buildFullQuestionBank();
+const STORAGE_KEY = "medterm_pro_state_v1";
+
+function getDeviceId() {
+  let id = localStorage.getItem("medterm_device_id");
+  if (!id) {
+    id = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase();
+    localStorage.setItem("medterm_device_id", id);
+  }
+  return id;
+}
+
+function formatTimer(sec) {
+  const safe = Math.max(0, Number(sec) || 0);
+  const m = Math.floor(safe / 60);
+  const s = safe % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+const app = {
+  state: {
+    lang: "ar",
+    theme: "light",
+    view: "dashboard",
+    selectedChapter: 1,
+    filter: "all",
+    searchQuery: "",
+    page: 1,
+    pageSize: 10,
+    answered: {},
+    bestExamScore: null,
+    exam: null,
+    activatedCode: null
+  },
+  _timerInterval: null,
+
+  init() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        this.state = { ...this.state, ...parsed };
+      } catch (e) {}
+    }
+    this.applyLanguage();
+    this.applyTheme();
+    this.initActivationGate();
+    this.render();
+  },
+
+  save() {
+    const toSave = {
+      lang: this.state.lang,
+      theme: this.state.theme,
+      selectedChapter: this.state.selectedChapter,
+      answered: this.state.answered,
+      bestExamScore: this.state.bestExamScore,
+      activatedCode: this.state.activatedCode
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+  },
+
+  t(key) {
+    return (I18N[this.state.lang] && I18N[this.state.lang][key]) || I18N.en[key] || key;
+  },
+
+  getChapter(id) {
+    return CHAPTERS.find(c => c.id === Number(id)) || CHAPTERS[0];
+  },
+
+  getChapterTitle(ch) {
+    return this.state.lang === "ar" ? ch.arTitle : ch.enTitle;
+  },
+
+  getChapterTopics(ch) {
+    return this.state.lang === "ar" ? ch.arTopics : ch.enTopics;
+  },
+
+  getChapterQuestions(chapterId) {
+    return QUESTION_BANK.filter(q => q.chapter === Number(chapterId));
+  },
+
+  applyLanguage() {
+    const isAr = this.state.lang === "ar";
+    document.documentElement.lang = isAr ? "ar" : "en";
+    document.documentElement.dir = isAr ? "rtl" : "ltr";
+    document.getElementById("lang-label").textContent = isAr ? "English" : "العربية";
+    document.getElementById("gate-lang-btn").textContent = isAr ? "English" : "العربية";
+    document.getElementById("gate-title").textContent = this.t("gateTitle");
+    document.getElementById("gate-desc").textContent = this.t("gateDesc");
+    document.getElementById("activation-code-input").placeholder = this.t("gatePlaceholder");
+    document.getElementById("activation-submit-btn").textContent = this.t("gateBtn");
+    document.getElementById("gate-footer-note").textContent = this.t("gateNote");
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[this.state.lang][k]) el.textContent = I18N[this.state.lang][k];
+    });
+  },
+
+  toggleLanguage() {
+    this.state.lang = this.state.lang === "ar" ? "en" : "ar";
+    this.save();
+    this.applyLanguage();
+    this.render();
+  },
+
+  applyTheme() {
+    if (this.state.theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  },
+
+  toggleTheme() {
+    this.state.theme = this.state.theme === "dark" ? "light" : "dark";
+    this.save();
+    this.applyTheme();
+  },
+
+  initActivationGate() {
+    const badge = document.getElementById("gate-device-badge");
+    if (badge) badge.textContent = getDeviceId();
+    const gate = document.getElementById("activation-gate");
+    if (this.state.activatedCode && gate) {
+      gate.classList.add("hidden");
+      const pill = document.getElementById("active-code-pill");
+      if (pill) {
+        pill.textContent = this.state.activatedCode;
+        pill.classList.remove("hidden");
+      }
+    }
+  },
+
+  // Firebase activation logic left intact
+  async handleActivationSubmit(event) {
+    event.preventDefault();
+    const input = document.getElementById("activation-code-input");
+    const btn = document.getElementById("activation-submit-btn");
+    const errEl = document.getElementById("activation-error");
+    const code = (input.value || "").trim().toUpperCase();
+    if (!code) return;
+
+    btn.disabled = true;
+    const prevBtnText = btn.textContent;
+    btn.textContent = this.t("gateChecking");
+    errEl.textContent = "";
+
+    try {
+      const deviceId = getDeviceId();
+      const codeUrl = `${FIREBASE_DB_URL}/codes/${encodeURIComponent(code)}.json`;
+      const res = await fetch(codeUrl);
+      if (!res.ok) throw new Error("network");
+      const data = await res.json();
+
+      if (!data) {
+        errEl.textContent = this.t("errCodeNotFound");
+        return;
+      }
+      if (data.disabled === true || data.active === false) {
+        errEl.textContent = this.t("errCodeDisabled");
+        return;
+      }
+
+      const devices = data.devices && typeof data.devices === "object" ? data.devices : {};
+      const existingDevices = Object.keys(devices);
+      if (!existingDevices.includes(deviceId) && existingDevices.length >= MAX_DEVICES_PER_CODE) {
+        errEl.textContent = this.t("errMaxDevices");
+        return;
+      }
+
+      if (!existingDevices.includes(deviceId)) {
+        await fetch(`${FIREBASE_DB_URL}/codes/${encodeURIComponent(code)}/devices/${encodeURIComponent(deviceId)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ activatedAt: Date.now() })
+        });
+      }
+
+      this.state.activatedCode = code;
+      this.save();
+      document.getElementById("activation-gate").classList.add("hidden");
+      const pill = document.getElementById("active-code-pill");
+      if (pill) {
+        pill.textContent = code;
+        pill.classList.remove("hidden");
+      }
+    } catch (e) {
+      errEl.textContent = this.t("errNetwork");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = prevBtnText;
+    }
+  },
+
+  navigate(view) {
+    this.state.view = view;
+    this.state.page = 1;
+    this.render();
+  },
+
+  selectChapter(chapterId) {
+    this.state.selectedChapter = Number(chapterId);
+    this.state.page = 1;
+    this.state.view = "study";
+    this.save();
+    this.render();
+  },
+
+  setFilter(filter) {
+    this.state.filter = filter;
+    this.state.page = 1;
+    this.render();
+  },
+
+  setSearch(val) {
+    this.state.searchQuery = val;
+    this.state.page = 1;
+    this.render();
+  },
+
+  answerQuestion(qId, optIdx) {
+    const q = QUESTION_BANK.find(item => item.id === qId);
+    if (!q) return;
+    this.state.answered[qId] = {
+      selected: optIdx,
+      correct: optIdx === q.ans
+    };
+    this.save();
+    this.render();
+  },
+
+  showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  },
+
+  openModal(title, body, onConfirm) {
+    const modal = document.getElementById("custom-modal");
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-body").textContent = body;
+    const cancelBtn = document.getElementById("modal-cancel");
+    const confirmBtn = document.getElementById("modal-confirm");
+    cancelBtn.textContent = this.t("cancel");
+    confirmBtn.textContent = this.t("confirm");
+
+    const close = () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      confirmBtn.onclick = null;
+      cancelBtn.onclick = null;
+    };
+
+    cancelBtn.onclick = close;
+    confirmBtn.onclick = () => {
+      close();
+      if (onConfirm) onConfirm();
+    };
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  },
+
+  resetProgress() {
+    this.openModal(this.t("resetConfirmTitle"), this.t("resetConfirmBody"), () => {
+      this.stopExamTimer();
+      this.state.answered = {};
+      this.state.bestExamScore = null;
+      this.state.exam = null;
+      this.save();
+      this.showToast(this.t("progressResetToast"));
+      this.render();
+    });
+  },
+
+  updateNavActive() {
+    ["dashboard", "study", "exam"].forEach(v => {
+      const btn = document.getElementById("nav-" + v);
+      const mbtn = document.getElementById("mnav-" + v);
+      const active = this.state.view === v;
+      if (btn) {
+        btn.className = `nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition ${active ? "bg-sky-600 text-white shadow" : "text-muted hover:text-sky-500"}`;
+      }
+      if (mbtn) {
+        mbtn.className = `flex-1 py-1.5 rounded-lg text-xs font-bold text-center transition ${active ? "bg-sky-600 text-white" : "text-muted"}`;
+      }
+    });
+  },
+
+  render() {
+    this.updateNavActive();
+    const root = document.getElementById("app-root");
+    if (this.state.view === "study") {
+      this.stopExamTimer();
+      root.innerHTML = this.renderStudyView();
+    } else if (this.state.view === "exam") {
+      root.innerHTML = this.renderExamView();
+      if (this.state.exam && !this.state.exam.submitted) {
+        this.startExamTimer();
+      } else {
+        this.stopExamTimer();
+      }
+    } else {
+      this.stopExamTimer();
+      root.innerHTML = this.renderDashboardView();
+    }
+  },
+
+  startExamTimer() {
+    if (this._timerInterval) return;
+    this._timerInterval = setInterval(() => {
+      const ex = this.state.exam;
+      if (!ex || ex.submitted || this.state.view !== "exam") {
+        this.stopExamTimer();
+        return;
+      }
+      ex.secondsLeft = Math.max(0, (ex.secondsLeft || 0) - 1);
+      const el = document.getElementById("exam-timer-display");
+      if (el) el.textContent = formatTimer(ex.secondsLeft);
+      if (ex.secondsLeft <= 0) {
+        ex.submitted = true;
+        this.stopExamTimer();
+        this.render();
+      }
+    }, 1000);
+  },
+
+  stopExamTimer() {
+    if (this._timerInterval) {
+      clearInterval(this._timerInterval);
+      this._timerInterval = null;
+    }
+  },
+
+  renderDashboardView() {
+    const totalQ = QUESTION_BANK.length;
+    const answeredEntries = Object.values(this.state.answered);
+    const practicedCount = answeredEntries.length;
+    const correctCount = answeredEntries.filter(a => a.correct).length;
+    const accuracy = practicedCount > 0 ? Math.round((correctCount / practicedCount) * 100) : 0;
+
+    const chapterCards = CHAPTERS.map(ch => {
+      const chQs = this.getChapterQuestions(ch.id);
+      const chAnswered = chQs.filter(q => this.state.answered[q.id]).length;
+      const chCorrect = chQs.filter(q => this.state.answered[q.id]?.correct).length;
+      const pct = chQs.length > 0 ? Math.round((chCorrect / chQs.length) * 100) : 0;
+
+      return `
+        <div onclick="app.selectChapter(${ch.id})" class="surface-card rounded-2xl p-5 cursor-pointer hover:border-sky-500 hover:-translate-y-0.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">${ch.code}</span>
+              <span class="text-xs font-bold text-muted">${chQs.length} ${this.t("questionWord")}</span>
+            </div>
+            <h4 class="font-extrabold text-base mb-1.5">${this.getChapterTitle(ch)}</h4>
+            <p class="text-xs text-muted leading-relaxed mb-4">${this.getChapterTopics(ch)}</p>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-muted">${chAnswered}/${chQs.length}</span>
+              <span class="text-sky-600 dark:text-sky-400">${pct}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-sky-500 to-indigo-600" style="width:${pct}%"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <section class="surface-card rounded-3xl p-6 sm:p-8 mb-6 bg-gradient-to-br from-sky-500/5 via-transparent to-indigo-500/5">
+        <div class="max-w-3xl">
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">${this.t("heroTitle")}</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed mb-6">${this.t("heroDesc")}</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="app.startExam()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-extrabold text-sm shadow-lg transition">
+              ${this.t("startExamBtn")}
+            </button>
+            <button onclick="app.navigate('study')" class="px-5 py-3 rounded-2xl surface-subtle hover:border-sky-500 font-extrabold text-sm transition">
+              ${this.t("browseChaptersBtn")}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-bold text-muted mb-1">${this.t("totalQuestionsLabel")}</p>
+          <p class="text-2xl font-extrabold text-sky-600 dark:text-sky-400">${totalQ}</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-bold text-muted mb-1">${this.t("questionsAnsweredLabel")}</p>
+          <p class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">${practicedCount}</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-bold text-muted mb-1">${this.t("overallAccuracyLabel")}</p>
+          <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${accuracy}%</p>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <p class="text-xs font-bold text-muted mb-1">${this.t("bestExamScoreLabel")}</p>
+          <p class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">${this.state.bestExamScore !== null ? this.state.bestExamScore + "%" : "—"}</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-lg sm:text-xl font-extrabold">${this.t("chaptersOverviewTitle")}</h3>
+          <button onclick="app.resetProgress()" class="px-3.5 py-2 rounded-xl surface-subtle hover:border-rose-500 text-xs font-bold text-rose-500 transition">
+            ${this.t("resetProgressBtn")}
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          ${chapterCards}
+        </div>
+      </section>
+    `;
+  },
+
+  renderStudyView() {
+    const ch = this.getChapter(this.state.selectedChapter);
+    const allChQs = this.getChapterQuestions(ch.id);
+    const qTerm = (this.state.searchQuery || "").trim().toLowerCase();
+
+    const filtered = allChQs.filter(q => {
+      const rec = this.state.answered[q.id];
+      if (this.state.filter === "unanswered" && rec) return false;
+      if (this.state.filter === "incorrect" && (!rec || rec.correct)) return false;
+      if (this.state.filter === "mastered" && (!rec || !rec.correct)) return false;
+      if (this.state.filter === "calc" && !q.isCalc) return false;
+
+      if (qTerm) {
+        const hay = [
+          q.en.q, ...(q.en.opts || []), q.en.exp || "",
+          q.ar.q, ...(q.ar.opts || []), q.ar.exp || ""
+        ].join(" ").toLowerCase();
+        if (!hay.includes(qTerm)) return false;
+      }
+      return true;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / this.state.pageSize));
+    const page = Math.min(this.state.page, totalPages);
+    const startIdx = (page - 1) * this.state.pageSize;
+    const pageItems = filtered.slice(startIdx, startIdx + this.state.pageSize);
+
+    const chapterTabs = CHAPTERS.map(c => {
+      const active = c.id === ch.id;
+      return `
+        <button onclick="app.selectChapter(${c.id})" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${active ? "bg-sky-600 text-white shadow" : "surface-subtle text-muted hover:text-sky-500"}">
+          ${c.code}
+        </button>
+      `;
+    }).join("");
+
+    const filters = [
+      { id: "all", label: `${this.t("filterAll")} (${allChQs.length})` },
+      { id: "unanswered", label: this.t("filterUnanswered") },
+      { id: "incorrect", label: this.t("filterIncorrect") },
+      { id: "mastered", label: this.t("filterMastered") },
+      { id: "calc", label: this.t("filterCalc") }
+    ];
+
+    const filterBtns = filters.map(f => `
+      <button onclick="app.setFilter('${f.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${this.state.filter === f.id ? "bg-indigo-600 text-white" : "surface-subtle text-muted hover:text-indigo-500"}">
+        ${f.label}
+      </button>
+    `).join("");
+
+    const questionsHtml = pageItems.length ? pageItems.map((q, idx) => {
+      const content = q[this.state.lang] || q.en;
+      const rec = this.state.answered[q.id];
+      const optsHtml = (content.opts || []).map((opt, oIdx) => {
+        let cls = "surface-subtle hover:border-sky-500";
+        if (rec) {
+          if (oIdx === q.ans) cls = "bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold";
+          else if (oIdx === rec.selected && !rec.correct) cls = "bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 font-bold";
+        }
+        return `
+          <button onclick="app.answerQuestion(${q.id}, ${oIdx})" class="w-full text-start px-4 py-3 rounded-xl border text-sm transition flex items-center justify-between gap-3 ${cls}">
+            <span>${opt}</span>
+            <span class="text-xs font-mono opacity-70">${String.fromCharCode(65 + oIdx)}</span>
+          </button>
+        `;
+      }).join("");
+
+      return `
+        <div class="surface-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400">${ch.code} • ${this.t("questionWord")} #${startIdx + idx + 1}</span>
+            <span class="text-[11px] font-mono text-muted">ID: ${q.id}</span>
+          </div>
+          <p class="font-bold text-base leading-relaxed mb-4">${content.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">${optsHtml}</div>
+          ${rec && content.exp ? `
+            <div class="mt-4 p-4 rounded-xl surface-subtle text-xs sm:text-sm leading-relaxed">
+              <p class="font-extrabold text-sky-600 dark:text-sky-400 mb-1">${this.t("explanationTitle")}</p>
+              <p class="text-muted">${content.exp}</p>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }).join("") : `
+      <div class="surface-card rounded-2xl p-8 text-center text-muted font-bold">
+        ${this.t("noMatchingQuestions")}
+      </div>
+    `;
+
+    return `
+      <div class="surface-card rounded-2xl p-5 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-xl font-extrabold">${this.getChapterTitle(ch)}</h2>
+            <p class="text-xs text-muted mt-0.5">${this.getChapterTopics(ch)}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${chapterTabs}</div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 mt-4">
+          <input
+            type="text"
+            value="${this.state.searchQuery.replace(/"/g, """)}"
+            oninput="app.setSearch(this.value)"
+            placeholder="${this.t("searchPlaceholder")}"
+            class="flex-1 px-4 py-2.5 rounded-xl surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+          <div class="flex flex-wrap gap-1.5">${filterBtns}</div>
+        </div>
+      </div>
+
+      <div class="space-y-4 mb-6">${questionsHtml}</div>
+
+      ${filtered.length > this.state.pageSize ? `
+        <div class="flex items-center justify-between surface-card rounded-2xl p-4">
+          <span class="text-xs font-bold text-muted">${this.t("showingRange")} ${startIdx + 1}–${Math.min(filtered.length, startIdx + pageItems.length)} ${this.t("ofWord")} ${filtered.length}</span>
+          <div class="flex gap-2">
+            <button onclick="app.setPage(${page - 1})" ${page <= 1 ? "disabled" : ""} class="px-3.5 py-1.5 rounded-xl surface-subtle text-xs font-bold disabled:opacity-40">${this.t("prevPage")}</button>
+            <button onclick="app.setPage(${page + 1})" ${page >= totalPages ? "disabled" : ""} class="px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold disabled:opacity-40">${this.t("nextPage")}</button>
+          </div>
+        </div>
+      ` : ""}
+    `;
+  },
+
+  setPage(p) {
+    this.state.page = Math.max(1, p);
+    this.render();
+  },
+
+  startExam() {
+    this.stopExamTimer();
+    const selected = [];
+    const perCh = Math.floor(40 / CHAPTERS.length);
+    const remainder = 40 % CHAPTERS.length;
+
+    CHAPTERS.forEach((ch, idx) => {
+      const chPool = [...this.getChapterQuestions(ch.id)];
+      for (let i = chPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [chPool[i], chPool[j]] = [chPool[j], chPool[i]];
+      }
+      const take = perCh + (idx < remainder ? 1 : 0);
+      selected.push(...chPool.slice(0, take));
+    });
+
+    for (let i = selected.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [selected[i], selected[j]] = [selected[j], selected[i]];
+    }
+
+    this.state.exam = {
+      questions: selected.slice(0, 40),
+      currentIndex: 0,
+      answers: {},
+      submitted: false,
+      secondsLeft: 45 * 60
+    };
+    this.state.view = "exam";
+    this.render();
+  },
+
+  renderExamView() {
+    if (!this.state.exam) {
+      return `
+        <div class="surface-card rounded-3xl p-7 sm:p-9 max-w-2xl mx-auto">
+          <h2 class="text-2xl font-extrabold mb-3">${this.t("examSetupTitle")}</h2>
+          <p class="text-sm text-muted leading-relaxed mb-6">${this.t("examSetupDesc")}</p>
+          <ul class="space-y-2.5 text-sm mb-7">
+            <li class="font-semibold">• ${this.t("examRules1")}</li>
+            <li class="font-semibold">• ${this.t("examRules2")}</li>
+            <li class="font-semibold">• ${this.t("examRules3")}</li>
+            <li class="font-semibold">• ${this.t("examRules4")}</li>
+          </ul>
+          <button onclick="app.startExam()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-extrabold text-base shadow-lg transition">
+            ${this.t("beginExamNow")}
+          </button>
+        </div>
+      `;
+    }
+
+    const ex = this.state.exam;
+    if (ex.submitted) {
+      const total = ex.questions.length || 1;
+      const correct = ex.questions.filter(q => ex.answers[q.id] === q.ans).length;
+      const pct = Math.round((correct / total) * 100);
+      if (this.state.bestExamScore === null || pct > this.state.bestExamScore) {
+        this.state.bestExamScore = pct;
+        this.save();
+      }
+
+      const breakdown = CHAPTERS.map(ch => {
+        const chQs = ex.questions.filter(q => q.chapter === ch.id);
+        if (!chQs.length) return "";
+        const chCorr = chQs.filter(q => ex.answers[q.id] === q.ans).length;
+        return `
+          <div class="flex items-center justify-between py-2.5 border-b border-slate-200 dark:border-slate-800 last:border-0 text-sm">
+            <span class="font-bold">${this.getChapterTitle(ch)}</span>
+            <span class="font-mono font-extrabold text-sky-600 dark:text-sky-400">${chCorr} / ${chQs.length}</span>
+          </div>
+        `;
+      }).join("");
+
+      const reviewList = ex.questions.map((q, idx) => {
+        const c = q[this.state.lang] || q.en;
+        const userAns = ex.answers[q.id];
+        const isRight = userAns === q.ans;
+        return `
+          <div class="p-4 rounded-2xl surface-subtle mb-3 text-sm">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-extrabold text-xs text-sky-600 dark:text-sky-400">${this.t("questionWord")} #${idx + 1} (${this.getChapter(q.chapter).code})</span>
+              <span class="text-xs font-bold ${isRight ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}">${isRight ? "✓" : "✕"}</span>
+            </div>
+            <p class="font-bold mb-2">${c.q}</p>
+            <p class="text-xs text-muted mb-1">${this.t("yourAnswer")}: <span class="font-bold">${userAns !== undefined ? c.opts[userAns] : this.t("notAnswered")}</span></p>
+            <p class="text-xs text-emerald-600 dark:text-emerald-400 mb-1">${this.t("correctAnswer")}: <span class="font-bold">${c.opts[q.ans]}</span></p>
+            ${c.exp ? `<p class="text-xs text-muted mt-1">${c.exp}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="surface-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto">
+          <h2 class="text-2xl font-extrabold mb-2">${this.t("examResultsTitle")}</h2>
+          <p class="text-sm font-bold mb-6 ${pct >= 60 ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}">
+            ${pct >= 60 ? this.t("passedBadge") : this.t("needsReviewBadge")}
+          </p>
+          <div class="p-5 rounded-2xl surface-subtle mb-6 flex items-center justify-between">
+            <span class="text-sm font-bold text-muted">${this.t("scoreLabel")}</span>
+            <span class="text-3xl font-extrabold text-sky-600 dark:text-sky-400">${pct}% (${correct}/${total})</span>
+          </div>
+          <h3 class="font-extrabold text-base mb-2">${this.t("chapterBreakdownTitle")}</h3>
+          <div class="mb-6">${breakdown}</div>
+          <button onclick="app.startExam()" class="px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm transition mb-8">
+            ${this.t("retakeExamBtn")}
+          </button>
+          <h3 class="font-extrabold text-base mb-3">${this.t("reviewAnswersTitle")}</h3>
+          <div>${reviewList}</div>
+        </div>
+      `;
+    }
+
+    const q = ex.questions[ex.currentIndex];
+    const ch = this.getChapter(q.chapter);
+    const content = q[this.state.lang] || q.en;
+    const selected = ex.answers[q.id];
+
+    const opts = (content.opts || []).map((opt, idx) => {
+      const isSel = selected === idx;
+      return `
+        <button onclick="app.selectExamAnswer(${q.id}, ${idx})" class="w-full text-start px-4 py-3 rounded-xl border text-sm transition ${isSel ? "bg-sky-600 text-white border-sky-600 font-bold" : "surface-subtle hover:border-sky-500"}">
+          ${opt}
+        </button>
+      `;
+    }).join("");
+
+    const navDots = ex.questions.map((item, i) => {
+      const answered = ex.answers[item.id] !== undefined;
+      const isCurr = i === ex.currentIndex;
+      let cls = "surface-subtle text-muted";
+      if (isCurr) cls = "bg-indigo-600 text-white font-extrabold";
+      else if (answered) cls = "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold";
+      return `<button onclick="app.moveExamQ(${i})" class="w-8 h-8 rounded-lg text-xs transition ${cls}">${i + 1}</button>`;
+    }).join("");
+
+    return `
+      <div class="surface-card rounded-2xl p-6 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400">${ch.code} • ${this.t("questionWord")} ${ex.currentIndex + 1} ${this.t("ofWord")} ${ex.questions.length}</span>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl surface-subtle text-xs font-mono font-extrabold">
+              ${this.t("timeRemaining")}: <span id="exam-timer-display">${formatTimer(ex.secondsLeft)}</span>
+            </span>
+            <button onclick="app.finishExam()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">
+              ${this.t("submitExam")}
+            </button>
+          </div>
+        </div>
+        <p class="font-bold text-base sm:text-lg leading-relaxed mb-5">${content.q}</p>
+        <div class="space-y-2.5 mb-6">${opts}</div>
+        <div class="flex items-center justify-between mb-6">
+          <button onclick="app.moveExamQ(${ex.currentIndex - 1})" ${ex.currentIndex === 0 ? "disabled" : ""} class="px-4 py-2 rounded-xl surface-subtle text-xs font-bold disabled:opacity-40">${this.t("previousQ")}</button>
+          <button onclick="app.moveExamQ(${ex.currentIndex + 1})" ${ex.currentIndex >= ex.questions.length - 1 ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold disabled:opacity-40">${this.t("nextQ")}</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-200 dark:border-slate-800">${navDots}</div>
+      </div>
+    `;
+  },
+
+  selectExamAnswer(qId, idx) {
+    if (!this.state.exam) return;
+    this.state.exam.answers[qId] = idx;
+    this.render();
+  },
+
+  moveExamQ(idx) {
+    if (!this.state.exam) return;
+    this.state.exam.currentIndex = Math.max(0, Math.min(this.state.exam.questions.length - 1, idx));
+    this.render();
+  },
+
+  finishExam() {
+    this.openModal(this.t("submitExamConfirmTitle"), this.t("submitExamConfirmBody"), () => {
+      if (this.state.exam) {
+        this.state.exam.submitted = true;
+        this.stopExamTimer();
+        this.render();
+      }
+    });
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => app.init());
 </script>
 </body>
 </html>
