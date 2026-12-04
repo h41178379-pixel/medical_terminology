@@ -288,7 +288,7 @@ const I18N = {
     noMatchingQuestions: "No questions match your current filter or search query.",
     gateTitle: "Platform Access Activation",
     gateDesc: "Enter your access code to enter. Up to 2 devices are allowed per code and your device is saved automatically.",
-    gatePlaceholder: "e.g., ABM-232",
+    gatePlaceholder: "e.g., ABM-002",
     gateBtn: "Activate & Enter",
     gateChecking: "Verifying code...",
     gateNote: "This device is automatically linked upon successful activation.",
@@ -367,7 +367,7 @@ const I18N = {
     noMatchingQuestions: "لا توجد أسئلة تطابق معايير البحث أو التصفية الحالية.",
     gateTitle: "تفعيل الدخول للمنصة",
     gateDesc: "أدخل رمز الاشتراك الخاص بك للدخول. يُسمح بتفعيل الرمز على جهازين كحد أقصى ويتم حفظ الجهاز تلقائياً.",
-    gatePlaceholder: "مثال: ABM-232",
+    gatePlaceholder: "مثال: ABM-002",
     gateBtn: "تفعيل والدخول للمنصة",
     gateChecking: "جاري التحقق من الرمز...",
     gateNote: "يتم ربط هذا الجهاز تلقائياً عند التفعيل الناجح.",
@@ -706,7 +706,6 @@ const QUESTION_BANK = (() => {
       let enQ, arQ, enOpts, arOpts, ansIdx, enExp, arExp, isCalc = false;
 
       if (pattern === 0) {
-        // Root / Combining form meaning
         const item = data.roots[i % data.roots.length];
         const distractors = [];
         for (let k = 1; distractors.length < 3; k++) {
@@ -727,7 +726,6 @@ const QUESTION_BANK = (() => {
         enExp = `'${item.term}' means '${item.en}', as seen in ${item.exEn}.`;
         arExp = `'${item.term}' تعني '${item.ar}'، كما في المثال: ${item.exAr}.`;
       } else if (pattern === 1) {
-        // Prefix or Suffix meaning
         const item = data.affixes[i % data.affixes.length];
         const distractors = [];
         for (let k = 1; distractors.length < 3; k++) {
@@ -748,7 +746,6 @@ const QUESTION_BANK = (() => {
         enExp = `The ${item.typeEn} '${item.part}' means '${item.en}', illustrated by ${item.exEn}.`;
         arExp = `${item.typeAr} '${item.part}' تعني '${item.ar}'، ومن أمثلتها: ${item.exAr}.`;
       } else if (pattern === 2) {
-        // Clinical term / Word-building analysis
         isCalc = true;
         const item = data.terms[i % data.terms.length];
         const distractors = [];
@@ -770,7 +767,6 @@ const QUESTION_BANK = (() => {
         enExp = `'${item.word}' (${item.breakdown}) defines: ${item.en}.`;
         arExp = `تحليل '${item.word}' (${item.breakdown}) يدل على: ${item.ar}.`;
       } else {
-        // Reverse identification: given meaning, select root/affix
         const useRoot = (i % 2 === 0);
         if (useRoot) {
           const item = data.roots[(i + 1) % data.roots.length];
@@ -861,6 +857,40 @@ class MedTermApp {
     return id;
   }
 
+  async fetchCodeRecord(code) {
+    const encoded = encodeURIComponent(code);
+    const paths = [`/codes/${encoded}.json`, `/${encoded}.json`];
+
+    for (const path of paths) {
+      const res = await fetch(`${FIREBASE_DB_URL}${path}`);
+      if (!res.ok) continue;
+      const raw = await res.json();
+      if (raw !== null && raw !== undefined) {
+        return { raw, path };
+      }
+    }
+    return null;
+  }
+
+  normalizeCodeData(raw) {
+    if (typeof raw === 'string' || typeof raw === 'boolean') {
+      const allowed = typeof raw === 'boolean' ? raw : raw.trim().length > 0;
+      return {
+        active: allowed,
+        devices: {},
+        isPrimitive: true
+      };
+    }
+    if (typeof raw === 'object') {
+      return {
+        active: raw.active !== false,
+        devices: (raw.devices && typeof raw.devices === 'object') ? raw.devices : {},
+        isPrimitive: false
+      };
+    }
+    return null;
+  }
+
   async checkActivation() {
     const gate = document.getElementById('activation-gate');
     const badge = document.getElementById('gate-device-badge');
@@ -872,17 +902,19 @@ class MedTermApp {
     }
 
     try {
-      const res = await fetch(`${FIREBASE_DB_URL}/codes/${encodeURIComponent(this.activatedCode)}.json`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.active !== false && data.devices && data.devices[this.deviceId]) {
-          gate.classList.add('hidden');
-          const pill = document.getElementById('active-code-pill');
-          if (pill) {
-            pill.textContent = `${this.activatedCode} • ${this.deviceId}`;
-            pill.classList.remove('hidden');
+      const found = await this.fetchCodeRecord(this.activatedCode);
+      if (found) {
+        const norm = this.normalizeCodeData(found.raw);
+        if (norm && norm.active) {
+          if (norm.isPrimitive || !Object.keys(norm.devices).length || norm.devices[this.deviceId]) {
+            gate.classList.add('hidden');
+            const pill = document.getElementById('active-code-pill');
+            if (pill) {
+              pill.textContent = `${this.activatedCode} • ${this.deviceId}`;
+              pill.classList.remove('hidden');
+            }
+            return;
           }
-          return;
         }
       }
     } catch (e) {
@@ -910,25 +942,23 @@ class MedTermApp {
     btn.textContent = t.gateChecking;
 
     try {
-      const res = await fetch(`${FIREBASE_DB_URL}/codes/${encodeURIComponent(code)}.json`);
-      if (!res.ok) throw new Error('network');
-      const data = await res.json();
-
-      if (!data) {
+      const found = await this.fetchCodeRecord(code);
+      if (!found) {
         errEl.textContent = t.errCodeNotFound;
         btn.disabled = false;
         btn.textContent = t.gateBtn;
         return;
       }
 
-      if (data.active === false) {
+      const norm = this.normalizeCodeData(found.raw);
+      if (!norm || !norm.active) {
         errEl.textContent = t.errCodeDisabled;
         btn.disabled = false;
         btn.textContent = t.gateBtn;
         return;
       }
 
-      const devices = data.devices || {};
+      const devices = norm.devices;
       const deviceKeys = Object.keys(devices);
 
       if (!devices[this.deviceId]) {
@@ -938,14 +968,27 @@ class MedTermApp {
           btn.textContent = t.gateBtn;
           return;
         }
-        await fetch(`${FIREBASE_DB_URL}/codes/${encodeURIComponent(code)}/devices/${encodeURIComponent(this.deviceId)}.json`, {
+
+        const encoded = encodeURIComponent(code);
+        const devicePayload = JSON.stringify({
+          registeredAt: new Date().toISOString(),
+          userAgent: navigator.userAgent.slice(0, 120)
+        });
+
+        // Try saving device under /codes/CODE/devices/DEV first, then /CODE/devices/DEV
+        let savedDevice = await fetch(`${FIREBASE_DB_URL}/codes/${encoded}/devices/${encodeURIComponent(this.deviceId)}.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            registeredAt: new Date().toISOString(),
-            userAgent: navigator.userAgent.slice(0, 120)
-          })
+          body: devicePayload
         });
+
+        if (!savedDevice.ok) {
+          await fetch(`${FIREBASE_DB_URL}/${encoded}/devices/${encodeURIComponent(this.deviceId)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: devicePayload
+          });
+        }
       }
 
       localStorage.setItem('medterm_activated_code', code);
@@ -1420,9 +1463,7 @@ class MedTermApp {
 
   startNewExam() {
     const selected = [];
-    // Draw 40 balanced questions across the 7 chapters (6 from 5 chapters + 5 from 2 chapters = 40)
     const counts = [6, 6, 6, 6, 6, 5, 5];
-    // Rotate which chapters get 6 vs 5 randomly
     counts.sort(() => Math.random() - 0.5);
 
     for (let ch = 1; ch <= 7; ch++) {
